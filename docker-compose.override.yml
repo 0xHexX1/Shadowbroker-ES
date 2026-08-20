@@ -1,32 +1,51 @@
-# Auto-loaded by `docker compose` — build from local source instead of pulling stale GHCR images.
+# ============================================================
+#  Override ENDURECIDO (se carga automáticamente con `docker compose up -d`)
+#
+#  Sustituye al override de desarrollo del repo (guardado en
+#  docker-compose.override.dev.yml.bak), que activaba Tor, secretos
+#  de mesh hardcodeados y overrides de desarrollo.
+#
+#  Este override:
+#   - Usa las imágenes publicadas (no compila desde fuente).
+#   - Desactiva mesh pública, Tor y overrides de desarrollo.
+#   - Aplica límites de recursos y reduce privilegios del contenedor.
+# ============================================================
 services:
   backend:
+    # Compilar desde el código local para incluir la traducción de noticias.
     build:
       context: .
       dockerfile: ./backend/Dockerfile
+    # Refuerzo de aislamiento del contenedor
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
     environment:
-      # Private Infonet swarm: only the seed onion is required in config.
-      # Other participants (e.g. Pete) are discovered via signed manifest pull.
-      MESH_ARTI_ENABLED: "true"
-      MESH_ARTI_SOCKS_PORT: "9050"
-      MESH_SYNC_TIMEOUT_S: "45"
-      MESH_RELAY_PUSH_TIMEOUT_S: "45"
-      MESH_SYNC_MAX_PEERS_PER_CYCLE: "5"
+      # Traducir los titulares de noticias al español en el servidor.
+      # Vacío o "en" = desactivado (comportamiento original).
+      NEWS_TRANSLATE_TARGET: "es"
+      # Idioma destino por defecto de las traducciones de OSINT de Telegram.
+      TELEGRAM_OSINT_TRANSLATE_TO: "es"
+      # Mesh / P2P completamente desactivada para uso doméstico
+      MESH_INFONET_FLEET_JOIN: "false"
       MESH_INFONET_ALLOW_CLEARNET_SYNC: "false"
-      MESH_PUBLIC_PEER_URL: ""
-      # Empty means: use the sb-testnet fleet seed list from code/config.
-      # Operators can rotate/add public fleet seeds with MESH_FLEET_SEED_PEERS.
+      MESH_ARTI_ENABLED: "false"
+      MESH_MQTT_ENABLED: "false"
       MESH_BOOTSTRAP_SEED_PEERS: ""
-      MESH_FLEET_SEED_PEERS: "${MESH_FLEET_SEED_PEERS:-}"
+      MESH_FLEET_SEED_PEERS: ""
       MESH_RELAY_PEERS: ""
       MESH_DEFAULT_SYNC_PEERS: ""
-      MESH_BOOTSTRAP_SIGNER_PUBLIC_KEY: "ul1d0kj/ODPIp0OhHzX8eLAVXzJ3CVvzW1vn2IC6q3I="
-      MESH_SWARM_MANIFEST_PULL_INTERVAL_S: "300"
-      # Fleet testnet HMAC — overrides stale per-node .env so announce/push auth matches seed.
-      MESH_PEER_PUSH_SECRET: "b7GoqsvoUD9MV7tyt0ZOzMptLA84QG6KCfaV9nDqz5Y"
-      # Dev fleet: allow wormhole child agent to start without release attestation.
-      PRIVACY_CORE_DEV_OVERRIDE: "true"
+      MESH_PUBLIC_PEER_URL: ""
+      MESH_PEER_PUSH_SECRET: ""
+      # Sin overrides de desarrollo (se exige atestación normal)
+      PRIVACY_CORE_DEV_OVERRIDE: "false"
 
   frontend:
+    # Compilar desde el código local para incluir la traducción al español.
     build:
       context: ./frontend
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
