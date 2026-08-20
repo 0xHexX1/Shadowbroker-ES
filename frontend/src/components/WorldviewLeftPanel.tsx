@@ -45,6 +45,7 @@ import {
   MapPin,
   Truck,
   RefreshCw,
+  X,
 } from 'lucide-react';
 import RoadCorridorLayerControls from '@/components/RoadCorridorLayerControls';
 import { API_BASE } from '@/lib/api';
@@ -217,6 +218,7 @@ function ScannerTracker({
   onRelease: () => void;
   onFlyTo: () => void;
 }) {
+  const { t } = useTranslation();
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const recentPlayedRef = useRef<Set<string>>(new Set());
   const fetchAndPlayRef = useRef<() => void>(() => undefined);
@@ -366,18 +368,12 @@ function ScannerTracker({
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-2">
           <Radio size={14} className="text-red-400" />
-          <span className="text-[12px] text-red-400 font-mono tracking-widest font-bold">
-            SCANNER TRACKER
-          </span>
+          <span className="text-[12px] text-red-400 font-mono tracking-widest font-bold">{t('panel.scannerTracker')}</span>
           {isPlaying && (
-            <span className="text-[9px] font-mono px-1.5 py-0.5 rounded-full bg-red-500/20 border border-red-500/40 text-red-400 animate-pulse">
-              LIVE
-            </span>
+            <span className="text-[9px] font-mono px-1.5 py-0.5 rounded-full bg-red-500/20 border border-red-500/40 text-red-400 animate-pulse">{t('panel.live')}</span>
           )}
           {isLoading && (
-            <span className="text-[9px] font-mono px-1.5 py-0.5 rounded-full bg-yellow-500/10 border border-yellow-500/30 text-yellow-300">
-              TUNING
-            </span>
+            <span className="text-[9px] font-mono px-1.5 py-0.5 rounded-full bg-yellow-500/10 border border-yellow-500/30 text-yellow-300">{t('panel.tuning')}</span>
           )}
         </div>
         <button
@@ -387,9 +383,7 @@ function ScannerTracker({
             onRelease();
           }}
           className="text-[11px] font-mono text-[var(--text-muted)] hover:text-red-400 border border-[var(--border-primary)] hover:border-red-400/40 px-1.5 py-0.5 transition-colors"
-        >
-          RELEASE
-        </button>
+        >{t('panel.release')}</button>
       </div>
 
       {/* System info */}
@@ -423,7 +417,7 @@ function ScannerTracker({
         <button
           onClick={toggleScan}
           className={`px-2 py-1.5 text-[9px] font-mono border tracking-wider flex items-center justify-center gap-1.5 ${isScanning ? 'bg-red-900/60 border-red-400 text-red-300 animate-pulse' : 'border-red-800/50 text-red-600 hover:border-red-500'} transition-colors`}
-          title="Auto-scan: continuously play intercepted bursts"
+          title={t('panel.autoScan')}
         >
           <FastForward size={10} />
           {isScanning ? 'SCANNING...' : 'AUTO SCAN'}
@@ -436,7 +430,7 @@ function ScannerTracker({
           value={volume}
           onChange={(e) => setVolume(parseFloat(e.target.value))}
           className="w-16 accent-red-500"
-          title="Volume"
+          title={t('panel.volume')}
         />
       </div>
 
@@ -468,8 +462,7 @@ function ScannerTracker({
           onClick={onFlyTo}
           className="flex-1 text-center px-2 py-1.5 border border-[var(--border-primary)] hover:border-red-400/50 hover:text-red-400 text-[var(--text-muted)] text-[9px] font-mono tracking-widest transition-colors flex items-center justify-center gap-1.5"
         >
-          <Globe size={10} /> RE-LOCK
-        </button>
+          <Globe size={10} />{t('panel.reLock')}</button>
       </div>
     </div>
   );
@@ -489,6 +482,7 @@ function SdrTracker({
   onRelease: () => void;
   onFlyTo: () => void;
 }) {
+  const { t } = useTranslation();
   const [isListening, setIsListening] = useState(false);
   const [consentDialogOpen, setConsentDialogOpen] = useState(false);
   const [consentDialogMode, setConsentDialogMode] = useState<'consent' | 'edit'>('consent');
@@ -577,13 +571,9 @@ function SdrTracker({
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-2">
           <Radio size={14} className="text-pink-400" />
-          <span className="text-[14px] text-pink-400 font-mono tracking-widest font-bold">
-            SDR TRACKER
-          </span>
+          <span className="text-[14px] text-pink-400 font-mono tracking-widest font-bold">{t('panel.sdrTracker')}</span>
           {isListening && (
-            <span className="text-[12px] font-mono px-1.5 py-0.5 rounded-full bg-pink-500/20 border border-pink-500/40 text-pink-400 animate-pulse">
-              LIVE
-            </span>
+            <span className="text-[12px] font-mono px-1.5 py-0.5 rounded-full bg-pink-500/20 border border-pink-500/40 text-pink-400 animate-pulse">{t('panel.live')}</span>
           )}
         </div>
         <button
@@ -593,9 +583,7 @@ function SdrTracker({
             onRelease();
           }}
           className="text-[11px] font-mono text-[var(--text-muted)] hover:text-red-400 border border-[var(--border-primary)] hover:border-red-400/40 px-1.5 py-0.5 transition-colors"
-        >
-          RELEASE
-        </button>
+        >{t('panel.release')}</button>
       </div>
 
       {/* System info */}
@@ -640,8 +628,7 @@ function SdrTracker({
           onClick={onFlyTo}
           className="flex-1 text-center px-2 py-1.5 border border-[var(--border-primary)] hover:border-pink-400/50 hover:text-pink-400 text-[var(--text-muted)] text-[12px] font-mono tracking-widest transition-colors flex items-center justify-center gap-1.5"
         >
-          <Globe size={10} /> RE-LOCK
-        </button>
+          <Globe size={10} />{t('panel.reLock')}</button>
         {sdr.url && (
           <button
             onClick={isListening ? closeReceiver : openReceiver}
@@ -653,12 +640,10 @@ function SdrTracker({
           >
             {isListening ? (
               <>
-                <Square size={10} /> CLOSE
-              </>
+                <Square size={10} />{t('panel.close')}</>
             ) : (
               <>
-                <Play size={10} /> TUNE IN
-              </>
+                <Play size={10} />{t('panel.tuneIn')}</>
             )}
           </button>
         )}
@@ -679,9 +664,7 @@ function SdrTracker({
             setConsentDialogOpen(true);
           }}
           className="text-pink-400/70 hover:text-pink-300 underline tracking-widest"
-        >
-          EDIT
-        </button>
+        >{t('panel.edit')}</button>
       </div>
 
       <KiwiSdrConsentDialog
@@ -1303,27 +1286,6 @@ const WorldviewLeftPanel = React.memo(function WorldviewLeftPanel({
           count: data?.sar_anomalies?.length || 0,
           icon: Radar,
         },
-      ],
-    },
-    {
-      id: 'uap',
-      label: t('layers.uapSightings').toUpperCase(),
-      icon: Eye,
-      layers: [
-        {
-          id: 'uap_sightings',
-          name: t('layers.uapSightings'),
-          source: 'NUFORC',
-          count: data?.uap_sightings?.length || 0,
-          icon: Eye,
-        },
-      ],
-    },
-    {
-      id: 'biosurveillance',
-      label: t('layers.biosurveillance').toUpperCase(),
-      icon: Droplets,
-      layers: [
         {
           id: 'wastewater',
           name: t('layers.wastewater'),
@@ -1408,13 +1370,6 @@ const WorldviewLeftPanel = React.memo(function WorldviewLeftPanel({
           count: data?.cyber_threats?.threats?.length || 0,
           icon: AlertTriangle,
         },
-      ],
-    },
-    {
-      id: 'shodan',
-      label: t('layers.shodanOverlay').toUpperCase(),
-      icon: Search,
-      layers: [
         {
           id: 'shodan_overlay',
           name: t('layers.shodanOverlay'),
@@ -1551,6 +1506,13 @@ const WorldviewLeftPanel = React.memo(function WorldviewLeftPanel({
           count: null,
           icon: Zap,
         },
+        {
+          id: 'uap_sightings',
+          name: t('layers.uapSightings'),
+          source: 'NUFORC',
+          count: data?.uap_sightings?.length || 0,
+          icon: Eye,
+        },
       ],
     },
   ];
@@ -1559,6 +1521,33 @@ const WorldviewLeftPanel = React.memo(function WorldviewLeftPanel({
     getDefaultLayerSectionExpanded,
   );
   const [sectionPrefsHydrated, setSectionPrefsHydrated] = useState(false);
+
+  // Layer search. With 40+ layers spread over collapsed accordions, finding
+  // one by clicking through groups is the slowest part of the panel — typing
+  // "ship"/"barco" should surface it directly.
+  const [layerQuery, setLayerQuery] = useState('');
+  const normalizedLayerQuery = layerQuery.trim().toLowerCase();
+  const isSearchingLayers = normalizedLayerQuery.length > 0;
+
+  const visibleSections = useMemo(() => {
+    if (!isSearchingLayers) return sections;
+    return sections
+      .map((section) => {
+        // A matching group label keeps the whole group, so searching
+        // "peligros" shows everything under Hazards.
+        if (section.label.toLowerCase().includes(normalizedLayerQuery)) return section;
+        const layers = section.layers.filter((layer) =>
+          String(layer.name || '').toLowerCase().includes(normalizedLayerQuery),
+        );
+        return layers.length ? { ...section, layers } : null;
+      })
+      .filter((section): section is (typeof sections)[number] => section !== null);
+  }, [sections, isSearchingLayers, normalizedLayerQuery]);
+
+  const layerMatchCount = useMemo(
+    () => visibleSections.reduce((sum, section) => sum + section.layers.length, 0),
+    [visibleSections],
+  );
 
   useEffect(() => {
     setExpandedSections(loadLayerSectionExpanded());
@@ -1620,7 +1609,7 @@ const WorldviewLeftPanel = React.memo(function WorldviewLeftPanel({
             <button
               onClick={onSettingsClick}
               className="w-8 h-8 border border-cyan-900/40 hover:border-cyan-500/50 flex items-center justify-center text-cyan-400/70 hover:text-cyan-300 transition-all hover:bg-cyan-950/30 group"
-              title="System Settings"
+              title={t('panel.systemSettings')}
             >
               <Settings
                 size={14}
@@ -1632,7 +1621,7 @@ const WorldviewLeftPanel = React.memo(function WorldviewLeftPanel({
             <button
               onClick={onLegendClick}
               className="h-8 px-2.5 border border-cyan-900/40 hover:border-cyan-500/50 flex items-center justify-center gap-1.5 text-cyan-400/70 hover:text-cyan-300 transition-all hover:bg-cyan-950/30"
-              title="Map Legend / Icon Key"
+              title={t('panel.mapLegend')}
             >
               <BookOpen size={12} />
               <span className="text-[10px] font-mono tracking-widest font-bold">KEY</span>
@@ -1655,9 +1644,7 @@ const WorldviewLeftPanel = React.memo(function WorldviewLeftPanel({
         >
           <div className="flex items-center gap-2">
             <Layers size={16} className="text-cyan-400" />
-            <span className="text-[12px] text-cyan-400 font-mono tracking-widest font-bold">
-              DATA LAYERS
-            </span>
+            <span className="text-[12px] text-cyan-400 font-mono tracking-widest font-bold">{t('panel.dataLayers')}</span>
           </div>
           <div className="flex items-center gap-2">
             {onResetLayers ? (
@@ -1731,9 +1718,7 @@ const WorldviewLeftPanel = React.memo(function WorldviewLeftPanel({
                     <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center gap-2">
                         <Shield size={14} className="text-[#ff1493]" />
-                        <span className="text-[12px] text-[#ff1493] font-mono tracking-widest font-bold">
-                          POTUS FLEET
-                        </span>
+                        <span className="text-[12px] text-[#ff1493] font-mono tracking-widest font-bold">{t('panel.potusFleet')}</span>
                         <span className="text-[11px] font-mono px-1.5 py-0.5 rounded-full bg-[#ff1493]/20 border border-[#ff1493]/40 text-[#ff1493] animate-pulse">
                           {potusFlights.length} ACTIVE
                         </span>
@@ -1744,10 +1729,8 @@ const WorldviewLeftPanel = React.memo(function WorldviewLeftPanel({
                           setPotusEnabled(false);
                         }}
                         className="text-[11px] font-mono text-[var(--text-muted)] hover:text-[#ff1493] border border-[var(--border-primary)] hover:border-[#ff1493]/40 px-1.5 py-0.5 transition-colors"
-                        title="Hide POTUS Fleet tracker"
-                      >
-                        HIDE
-                      </button>
+                        title={t('panel.hidePotus')}
+                      >{t('panel.hide')}</button>
                     </div>
                     <div className="flex flex-col gap-2">
                       {potusFlights.map((pf) => {
@@ -1787,9 +1770,7 @@ const WorldviewLeftPanel = React.memo(function WorldviewLeftPanel({
                                 className="w-1.5 h-1.5 rounded-full animate-pulse"
                                 style={{ backgroundColor: color }}
                               />
-                              <span className="text-[11px] font-mono" style={{ color }}>
-                                TRACK
-                              </span>
+                              <span className="text-[11px] font-mono" style={{ color }}>{t('panel.track')}</span>
                             </div>
                           </div>
                         );
@@ -1798,7 +1779,43 @@ const WorldviewLeftPanel = React.memo(function WorldviewLeftPanel({
                   </div>
                 )}
 
-                {sections.map((section) => {
+                {/* Layer search */}
+                <div className="flex flex-col gap-1 -mt-1">
+                  <div className="relative">
+                    <Search
+                      size={13}
+                      className="absolute left-2 top-1/2 -translate-y-1/2 text-[var(--text-muted)] pointer-events-none"
+                    />
+                    <input
+                      type="text"
+                      value={layerQuery}
+                      onChange={(e) => setLayerQuery(e.target.value)}
+                      placeholder={t('layers.searchPlaceholder')}
+                      aria-label={t('layers.searchPlaceholder')}
+                      className="w-full bg-[var(--bg-secondary)]/60 border border-[var(--border-primary)] focus:border-cyan-500/60 outline-none text-[11px] font-mono text-[var(--text-primary)] placeholder:text-[var(--text-muted)] pl-7 pr-7 py-1.5 transition-colors"
+                    />
+                    {isSearchingLayers && (
+                      <button
+                        type="button"
+                        onClick={() => setLayerQuery('')}
+                        title={t('layers.clearSearch')}
+                        aria-label={t('layers.clearSearch')}
+                        className="absolute right-2 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-cyan-400 transition-colors"
+                      >
+                        <X size={13} />
+                      </button>
+                    )}
+                  </div>
+                  {isSearchingLayers && (
+                    <span className="text-[10px] font-mono text-[var(--text-muted)] pl-1">
+                      {layerMatchCount === 0
+                        ? t('layers.noMatches')
+                        : `${layerMatchCount} ${layerMatchCount === 1 ? t('layers.matchOne') : t('layers.matchMany')}`}
+                    </span>
+                  )}
+                </div>
+
+                {visibleSections.map((section) => {
                   const SectionIcon = section.icon;
                   const sectionLayerIds = section.layers.map((l) => l.id);
                   const allOn = sectionLayerIds.every(
@@ -1807,8 +1824,11 @@ const WorldviewLeftPanel = React.memo(function WorldviewLeftPanel({
                   const anyOn = sectionLayerIds.some(
                     (id) => activeLayers[id as keyof typeof activeLayers],
                   );
-                  const expanded =
-                    expandedSections[section.id] ?? getDefaultLayerSectionExpanded()[section.id] ?? false;
+                  // While searching, every surviving group is expanded — the
+                  // point of a search result is to see it without extra clicks.
+                  const expanded = isSearchingLayers
+                    ? true
+                    : expandedSections[section.id] ?? getDefaultLayerSectionExpanded()[section.id] ?? false;
                   const totalCount = section.layers.reduce(
                     (sum, l) => sum + ((l.count as number) || 0),
                     0,
@@ -2127,9 +2147,7 @@ const WorldviewLeftPanel = React.memo(function WorldviewLeftPanel({
                                       onClick={onOpenSarAoiEditor}
                                       className="flex items-center gap-1.5 text-[9px] font-mono tracking-wide text-cyan-400 hover:text-cyan-200 border border-cyan-500/30 hover:border-cyan-500/50 bg-cyan-500/5 hover:bg-cyan-500/10 px-2.5 py-1 rounded transition"
                                     >
-                                      <MapPin size={10} />
-                                      EDIT AOIs
-                                    </button>
+                                      <MapPin size={10} />{t('panel.editAois')}</button>
                                   </div>
                                 )}
                                 {/* Sentinel Hub inline controls */}
@@ -2151,9 +2169,9 @@ const WorldviewLeftPanel = React.memo(function WorldviewLeftPanel({
                                           className="flex-1 bg-[var(--bg-primary)]/80 border border-purple-500/30 px-2 py-1 text-[9px] font-mono text-purple-300 outline-none focus:border-purple-500 cursor-pointer"
                                         >
                                           <option value="TRUE-COLOR">True Color (S2)</option>
-                                          <option value="FALSE-COLOR">False Color IR</option>
+                                          <option value="FALSE-COLOR">{t('panel.falseColorIr')}</option>
                                           <option value="NDVI">NDVI</option>
-                                          <option value="MOISTURE-INDEX">Moisture Index</option>
+                                          <option value="MOISTURE-INDEX">{t('panel.moistureIndex')}</option>
                                         </select>
                                         {sentinelInflight > 0 ? (
                                           <span className="text-[11px] font-mono text-purple-400 animate-pulse whitespace-nowrap">
@@ -2225,9 +2243,7 @@ const WorldviewLeftPanel = React.memo(function WorldviewLeftPanel({
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <Shield size={14} className="text-[var(--text-muted)]" />
-                        <span className="text-[10px] text-[var(--text-muted)] font-mono tracking-widest">
-                          POTUS FLEET
-                        </span>
+                        <span className="text-[10px] text-[var(--text-muted)] font-mono tracking-widest">{t('panel.potusFleet')}</span>
                       </div>
                       {!potusEnabled ? (
                         <button
@@ -2236,13 +2252,9 @@ const WorldviewLeftPanel = React.memo(function WorldviewLeftPanel({
                             setPotusEnabled(true);
                           }}
                           className="text-[11px] font-mono text-[var(--text-muted)] hover:text-[#ff1493] border border-[var(--border-primary)] hover:border-[#ff1493]/40 px-1.5 py-0.5 transition-colors"
-                        >
-                          SHOW
-                        </button>
+                        >{t('panel.show')}</button>
                       ) : (
-                        <span className="text-[11px] font-mono text-[var(--text-muted)]">
-                          NO ACTIVE AIRCRAFT
-                        </span>
+                        <span className="text-[11px] font-mono text-[var(--text-muted)]">{t('panel.noActiveAircraft')}</span>
                       )}
                     </div>
                   </div>
@@ -2270,7 +2282,7 @@ const WorldviewLeftPanel = React.memo(function WorldviewLeftPanel({
     )}
     <ConfirmDialog
       open={liveuamapModalOpen}
-      title="Enable LiveUAMap on this server?"
+      title={t('panel.enableLiveuamap')}
       message="Global Incidents includes LiveUAMap pins fetched by your Shadowbroker backend (Playwright). LiveUAMap will see this install's server IP. GDELT headlines load without this step. You can still disable the layer later; revoke server contact via Settings or SHADOWBROKER_ENABLE_LIVEUAMAP_SCRAPER=false."
       confirmLabel="Enable & turn on layer"
       cancelLabel="Cancel"

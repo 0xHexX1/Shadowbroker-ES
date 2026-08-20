@@ -7,15 +7,27 @@ export const DASHBOARD_PREFS_VERSION = 1;
 export const MAP_STYLES = ['DEFAULT', 'SATELLITE'] as const;
 export type MapStyle = (typeof MAP_STYLES)[number];
 
+/**
+ * Top-level groups in the Data Layers panel.
+ *
+ * The former single-layer sections ('uap', 'biosurveillance', 'shodan')
+ * were folded into the thematic group they belong to — a one-item
+ * accordion sitting next to a nine-item one just added clicks without
+ * adding structure. The layers themselves are unchanged; only their
+ * grouping moved:
+ *   wastewater      -> hazards
+ *   shodan_overlay  -> infrastructure
+ *   uap_sightings   -> overlays
+ *
+ * Saved preferences that still carry the removed ids are ignored by
+ * mergeLayerSectionExpanded (it only reads keys present in defaults).
+ */
 export const LAYER_SECTION_IDS = [
   'aircraft',
   'maritime',
-  'space',
   'hazards',
-  'uap',
-  'biosurveillance',
   'infrastructure',
-  'shodan',
+  'space',
   'sigint',
   'overlays',
 ] as const;

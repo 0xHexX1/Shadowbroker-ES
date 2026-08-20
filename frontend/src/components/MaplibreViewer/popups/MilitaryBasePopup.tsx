@@ -4,6 +4,7 @@ import React from 'react';
 import { Popup } from 'react-map-gl/maplibre';
 import WikiImage from '@/components/WikiImage';
 import type { MilitaryBase } from '@/types/dashboard';
+import { useTranslation } from '@/i18n';
 
 export interface OracleIntel {
   found: boolean;
@@ -51,6 +52,7 @@ const COLOR_MAP: Record<string, string> = {
 };
 
 export function MilitaryBasePopup({ base, oracleIntel, onClose }: MilitaryBasePopupProps) {
+  const { t } = useTranslation();
   const accent = COLOR_MAP[base.country] || '#ec4899';
   const wikiSlug = encodeURIComponent(base.name.replace(/ /g, '_'));
   const wikiUrl = `https://en.wikipedia.org/wiki/${wikiSlug}`;
@@ -94,8 +96,7 @@ export function MilitaryBasePopup({ base, oracleIntel, onClose }: MilitaryBasePo
             {base.operator}
           </a>
         </div>
-        <div className="map-popup-row">
-          Country: <span className="text-white">{base.country}</span>
+        <div className="map-popup-row">{t('commonUi.country')}<span className="text-white">{base.country}</span>
         </div>
 
         {/* Wikipedia image + link — same style as tracked aircraft */}
@@ -114,9 +115,7 @@ export function MilitaryBasePopup({ base, oracleIntel, onClose }: MilitaryBasePo
 
         {oracleIntel?.found && (
           <div className="mt-2 pt-2 border-t border-cyan-500/20">
-            <div className="text-[11px] font-mono text-cyan-400 tracking-wider mb-1">
-              ORACLE INTEL
-            </div>
+            <div className="text-[11px] font-mono text-cyan-400 tracking-wider mb-1">{t('commonUi.oracleIntel')}</div>
             <div className="text-[11px] font-mono text-cyan-300/80">
               <span
                 className={

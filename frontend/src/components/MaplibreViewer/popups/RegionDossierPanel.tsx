@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import ExternalImage from '@/components/ExternalImage';
+import { useTranslation } from '@/i18n';
 
 export interface Sentinel2Data {
   found: boolean;
@@ -55,6 +56,7 @@ const ACTION_BTN: React.CSSProperties = {
 };
 
 export function RegionDossierPanel({ sentinel2: s2, lat, lng, onClose }: RegionDossierPanelProps) {
+  const { t } = useTranslation();
   const scenes = s2.scenes?.length ? s2.scenes : [s2];
   const [idx, setIdx] = useState(0);
   const scene = scenes[idx] || s2;
@@ -130,9 +132,7 @@ export function RegionDossierPanel({ sentinel2: s2, lat, lng, onClose }: RegionD
                 letterSpacing: '0.2em',
                 fontWeight: 'bold',
               }}
-            >
-              SENTINEL-2 IMAGERY
-            </span>
+            >{t('commonUi.sentinel2Imagery')}</span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
             <span
@@ -195,9 +195,7 @@ export function RegionDossierPanel({ sentinel2: s2, lat, lng, onClose }: RegionD
                     onClick={() => idx < scenes.length - 1 && setIdx(idx + 1)}
                     disabled={idx === scenes.length - 1}
                     style={idx === scenes.length - 1 ? NAV_BTN_DISABLED : NAV_BTN}
-                  >
-                    NEXT →
-                  </button>
+                  >{t('commonUi.next')}</button>
                   <span style={{ color: 'rgba(134,239,172,0.5)', fontSize: 10 }}>
                     {idx + 1}/{scenes.length}
                   </span>
@@ -252,9 +250,7 @@ export function RegionDossierPanel({ sentinel2: s2, lat, lng, onClose }: RegionD
                   fontFamily: 'monospace',
                   textAlign: 'center',
                 }}
-              >
-                Scene found — no preview available
-              </div>
+              >{t('commonUi.sceneNoPreview')}</div>
             )}
 
             {/* Action buttons */}
@@ -315,9 +311,7 @@ export function RegionDossierPanel({ sentinel2: s2, lat, lng, onClose }: RegionD
               fontFamily: 'monospace',
               textAlign: 'center',
             }}
-          >
-            No clear imagery in last 30 days
-          </div>
+          >{t('commonUi.noClearImagery')}</div>
         )}
       </div>
     </div>

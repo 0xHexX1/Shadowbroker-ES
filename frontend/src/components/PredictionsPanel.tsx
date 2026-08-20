@@ -25,6 +25,7 @@ import { getNodeIdentity, nextSequence } from '@/mesh/meshIdentity';
 import { validateEventPayload } from '@/mesh/meshSchema';
 import { getActiveSigningContext, signMeshEvent } from '@/mesh/wormholeIdentityClient';
 import { useDataKeys } from '@/hooks/useDataStore';
+import { useTranslation } from '@/i18n';
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -222,6 +223,7 @@ function MarketModal({
   loading: boolean;
   availableRep: number;
 }) {
+  const { t } = useTranslation();
   const [mode, setMode] = useState<'free' | 'stake'>('free');
   const [stakeInput, setStakeInput] = useState('');
   const [confirmSide, setConfirmSide] = useState<string | null>(null);
@@ -297,7 +299,7 @@ function MarketModal({
           {/* ── LEADER / CONSENSUS ── */}
           {isMulti && leader ? (
             <div className="bg-emerald-950/20 border border-emerald-500/30 rounded p-4 text-center">
-              <div className="text-[9px] text-[var(--text-muted)] tracking-[0.2em] mb-1.5">CURRENT LEADER</div>
+              <div className="text-[9px] text-[var(--text-muted)] tracking-[0.2em] mb-1.5">{t('predUi.currentLeader')}</div>
               <div className="text-[22px] font-bold text-emerald-400">{leader.name}</div>
               <div className="text-[28px] font-bold text-white mt-1">{leader.pct}%</div>
             </div>
@@ -352,9 +354,7 @@ function MarketModal({
           {/* Resolution stipulation / Description */}
           {market.description && (
             <div className="border border-[var(--border-primary)]/40 bg-[var(--bg-secondary)]/20 p-3 rounded">
-              <div className="text-[9px] font-mono tracking-widest text-[var(--text-muted)] mb-1.5">
-                RESOLUTION STIPULATION
-              </div>
+              <div className="text-[9px] font-mono tracking-widest text-[var(--text-muted)] mb-1.5">{t('predUi.resolutionStipulation')}</div>
               <div className="text-[10px] text-[var(--text-secondary)] font-mono leading-relaxed max-h-[150px] overflow-y-auto styled-scrollbar whitespace-pre-wrap">
                 {market.description}
               </div>
@@ -412,9 +412,7 @@ function MarketModal({
           {/* Network Activity */}
           {sideEntries.length > 0 && (
             <div className="border border-[var(--border-primary)]/40 bg-[var(--bg-secondary)]/20 p-3 rounded">
-              <div className="text-[9px] font-mono tracking-widest text-[var(--text-muted)] mb-2">
-                NETWORK ACTIVITY
-              </div>
+              <div className="text-[9px] font-mono tracking-widest text-[var(--text-muted)] mb-2">{t('predUi.networkActivity')}</div>
               <div className="flex flex-col gap-1.5">
                 {sideEntries.map(([side, data]) => (
                   <div key={side} className="flex items-center gap-2">
@@ -458,9 +456,7 @@ function MarketModal({
             <button
               onClick={onClose}
               className="ml-auto text-[10px] text-[var(--text-muted)] hover:text-white border border-[var(--border-primary)] hover:border-white/30 px-3 py-1.5 rounded-sm transition-colors"
-            >
-              CLOSE
-            </button>
+            >{t('predUi.close')}</button>
           </div>
         </div>
       </motion.div>
@@ -471,6 +467,7 @@ function MarketModal({
 // ─── Main Component ──────────────────────────────────────────────────────────
 
 const PredictionsPanel = React.memo(function PredictionsPanel() {
+  const { t } = useTranslation();
   const { trending_markets, news: _newsData } = useDataKeys(['trending_markets', 'news'] as const);
   const [isMinimized, setIsMinimized] = useState(true);
   const [activeTab, setActiveTab] = useState<Tab>('markets');
@@ -778,9 +775,7 @@ const PredictionsPanel = React.memo(function PredictionsPanel() {
         >
           <div className="flex items-center gap-2">
             <Trophy size={16} className="text-emerald-400" />
-            <span className="text-[12px] text-emerald-400 font-mono tracking-widest font-bold">
-              ORACLE PREDICTIONS
-            </span>
+            <span className="text-[12px] text-emerald-400 font-mono tracking-widest font-bold">{t('predUi.oraclePredictions')}</span>
             {headerCount > 0 && (
               <span className="text-[11px] bg-emerald-500/15 text-emerald-400 px-1.5 py-0.5 font-mono">
                 {headerCount}
@@ -842,7 +837,7 @@ const PredictionsPanel = React.memo(function PredictionsPanel() {
                           type="text"
                           value={searchQuery}
                           onChange={(e) => handleSearchInput(e.target.value)}
-                          placeholder="SEARCH ALL POLYMARKET + KALSHI MARKETS..."
+                          placeholder={t('predUi.searchMarkets')}
                           className="w-full pl-6 pr-6 py-1.5 text-[12px] font-mono tracking-wider bg-[var(--bg-primary)]/60 border border-[var(--border-primary)]/50 text-[var(--text-secondary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-emerald-500/50"
                         />
                         {searchQuery && (
@@ -918,9 +913,7 @@ const PredictionsPanel = React.memo(function PredictionsPanel() {
                                   >
                                     <div className="flex flex-col gap-1 px-3 pb-2">
                                       {catMarkets.length === 0 && (
-                                        <div className="text-[11px] text-[var(--text-muted)] text-center py-2 font-mono">
-                                          NO MARKETS
-                                        </div>
+                                        <div className="text-[11px] text-[var(--text-muted)] text-center py-2 font-mono">{t('predUi.noMarkets')}</div>
                                       )}
                                       {catMarkets.map((m, i) => (
                                         <MarketCard
@@ -967,9 +960,7 @@ const PredictionsPanel = React.memo(function PredictionsPanel() {
                       if (newsLinked.length === 0) return null;
                       return (
                         <>
-                          <div className="text-[11px] font-mono tracking-widest text-amber-400 mb-1">
-                            LINKED TO CURRENT HEADLINES
-                          </div>
+                          <div className="text-[11px] font-mono tracking-widest text-amber-400 mb-1">{t('predUi.linkedHeadlines')}</div>
                           {newsLinked.map((m: any, i: number) => (
                             <div key={`nl-${i}`} className="border border-amber-500/30 bg-amber-950/20 p-2">
                               <div className="text-[12px] text-[var(--text-secondary)] font-mono leading-snug mb-1">
@@ -1002,13 +993,9 @@ const PredictionsPanel = React.memo(function PredictionsPanel() {
                     })()}
 
                     {/* Trending by Delta */}
-                    <div className="text-[11px] font-mono tracking-widest text-[var(--text-muted)] mb-1">
-                      BIGGEST PROBABILITY SWINGS
-                    </div>
+                    <div className="text-[11px] font-mono tracking-widest text-[var(--text-muted)] mb-1">{t('predUi.biggestSwings')}</div>
                     {(!trending_markets || trending_markets.length === 0) ? (
-                      <div className="text-[11px] text-[var(--text-muted)] font-mono text-center py-4">
-                        NO SWINGS DETECTED YET — DELTAS APPEAR AFTER 2+ FETCH CYCLES
-                      </div>
+                      <div className="text-[11px] text-[var(--text-muted)] font-mono text-center py-4">{t('predUi.noSwings')}</div>
                     ) : (
                       trending_markets.map((m: any, i: number) => {
                         const delta = m.delta_pct || 0;
@@ -1058,14 +1045,10 @@ const PredictionsPanel = React.memo(function PredictionsPanel() {
                 {activeTab === 'active' && (
                   <div className="flex flex-col gap-1 p-3">
                     {!nodeId && (
-                      <div className="text-[12px] text-[var(--text-muted)] font-mono text-center py-6">
-                        CONNECT WORMHOLE OR GENERATE IDENTITY IN MESHTASTIC CHAT FIRST
-                      </div>
+                      <div className="text-[12px] text-[var(--text-muted)] font-mono text-center py-6">{t('predUi.connectFirst')}</div>
                     )}
                     {nodeId && predictions.length === 0 && (
-                      <div className="text-[12px] text-[var(--text-muted)] font-mono text-center py-6">
-                        NO ACTIVE PREDICTIONS
-                      </div>
+                      <div className="text-[12px] text-[var(--text-muted)] font-mono text-center py-6">{t('predUi.noActive')}</div>
                     )}
                     {predictions.map((p, i) => (
                       <div
@@ -1108,14 +1091,10 @@ const PredictionsPanel = React.memo(function PredictionsPanel() {
                 {activeTab === 'profile' && (
                   <div className="p-3">
                     {!nodeId && (
-                      <div className="text-[12px] text-[var(--text-muted)] font-mono text-center py-6">
-                        CONNECT WORMHOLE OR GENERATE IDENTITY IN MESHTASTIC CHAT FIRST
-                      </div>
+                      <div className="text-[12px] text-[var(--text-muted)] font-mono text-center py-6">{t('predUi.connectFirst')}</div>
                     )}
                     {nodeId && !profile && (
-                      <div className="text-[12px] text-[var(--text-muted)] font-mono text-center py-6">
-                        PLACE YOUR FIRST PREDICTION
-                      </div>
+                      <div className="text-[12px] text-[var(--text-muted)] font-mono text-center py-6">{t('predUi.placeFirst')}</div>
                     )}
                     {profile && (
                       <div className="flex flex-col gap-1.5">
@@ -1124,36 +1103,30 @@ const PredictionsPanel = React.memo(function PredictionsPanel() {
                             <div className="text-[14px] font-bold text-blue-400 font-mono">
                               {profile.oracle_rep.toFixed(1)}
                             </div>
-                            <div className="text-[10px] text-[var(--text-muted)] font-mono tracking-widest">
-                              ORACLE REP
-                            </div>
+                            <div className="text-[10px] text-[var(--text-muted)] font-mono tracking-widest">{t('predUi.oracleRep')}</div>
                           </div>
                           <div className="p-1.5 border border-[var(--border-primary)]/40 bg-[var(--bg-secondary)]/20 text-center">
                             <div className="text-[14px] font-bold text-blue-400 font-mono">
                               {profile.win_rate}%
                             </div>
-                            <div className="text-[10px] text-[var(--text-muted)] font-mono tracking-widest">
-                              WIN RATE
-                            </div>
+                            <div className="text-[10px] text-[var(--text-muted)] font-mono tracking-widest">{t('predUi.winRate')}</div>
                           </div>
                           <div className="p-1.5 border border-[var(--border-primary)]/40 bg-[var(--bg-secondary)]/20 text-center">
                             <div className="text-[14px] font-bold text-blue-400 font-mono">
                               {profile.predictions_won + profile.predictions_lost}
                             </div>
-                            <div className="text-[10px] text-[var(--text-muted)] font-mono tracking-widest">
-                              TOTAL BETS
-                            </div>
+                            <div className="text-[10px] text-[var(--text-muted)] font-mono tracking-widest">{t('predUi.totalBets')}</div>
                           </div>
                         </div>
                         <div className="flex flex-col text-[12px] font-mono">
                           <div className="flex justify-between px-1 py-0.5">
-                            <span className="text-[var(--text-muted)]">Available Rep</span>
+                            <span className="text-[var(--text-muted)]">{t('predUi.availableRep')}</span>
                             <span className="text-blue-400">
                               {profile.oracle_rep.toFixed(2)}
                             </span>
                           </div>
                           <div className="flex justify-between px-1 py-0.5">
-                            <span className="text-[var(--text-muted)]">Locked Rep</span>
+                            <span className="text-[var(--text-muted)]">{t('predUi.lockedRep')}</span>
                             <span className="text-blue-400">
                               {profile.oracle_rep_locked.toFixed(2)}
                             </span>
@@ -1165,7 +1138,7 @@ const PredictionsPanel = React.memo(function PredictionsPanel() {
                             </span>
                           </div>
                           <div className="flex justify-between px-1 py-0.5">
-                            <span className="text-[var(--text-muted)]">Farming Score</span>
+                            <span className="text-[var(--text-muted)]">{t('predUi.farmingScore')}</span>
                             <span
                               className={
                                 profile.farming_pct > 70

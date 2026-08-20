@@ -17,6 +17,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Marker } from 'react-map-gl/maplibre';
 import { API_BASE } from '@/lib/api';
 import ConfirmDialog from '@/components/ui/ConfirmDialog';
+import { useTranslation } from '@/i18n';
 import {
   fetchAIIntelPin,
   updateAIIntelPin,
@@ -48,6 +49,7 @@ interface ReverseGeocode {
 const POPUP_OFFSET = 160;
 
 export const AIIntelPinDetail: React.FC<Props> = ({ pinId, onClose, onDeleted, onUpdated }) => {
+  const { t } = useTranslation();
   const [pin, setPin] = useState<AIIntelPin | null>(null);
   const [geo, setGeo] = useState<ReverseGeocode | null>(null);
   const [editing, setEditing] = useState(false);
@@ -279,22 +281,18 @@ export const AIIntelPinDetail: React.FC<Props> = ({ pinId, onClose, onDeleted, o
                   type="button"
                   onClick={() => setEditing(true)}
                   className="text-[10px] px-2 py-0.5 text-violet-300 hover:text-white border border-violet-500/30 hover:border-violet-500/60"
-                >
-                  EDIT
-                </button>
+                >{t('commonUi.edit')}</button>
               )}
               <button
                 type="button"
                 onClick={() => setShowDeleteConfirm(true)}
                 className="text-[10px] px-2 py-0.5 text-red-400 hover:text-red-200 border border-red-500/30 hover:border-red-500/60"
-              >
-                DEL
-              </button>
+              >{t('commonUi.del')}</button>
               <button
                 type="button"
                 onClick={onClose}
                 className="text-gray-500 hover:text-white text-base leading-none px-1"
-                aria-label="Close"
+                aria-label={t('commonUi.close')}
               >
                 ×
               </button>
@@ -309,7 +307,7 @@ export const AIIntelPinDetail: React.FC<Props> = ({ pinId, onClose, onDeleted, o
                   type="text"
                   value={editLabel}
                   onChange={(e) => setEditLabel(e.target.value)}
-                  placeholder="Label"
+                  placeholder={t('commonUi.label')}
                   onMouseDown={(e) => {
                     e.stopPropagation();
                     (e.currentTarget as HTMLInputElement).focus();
@@ -318,7 +316,7 @@ export const AIIntelPinDetail: React.FC<Props> = ({ pinId, onClose, onDeleted, o
                   className="w-full px-2 py-1 text-[12px] font-mono bg-black/60 border border-violet-500/40 outline-none focus:border-violet-500"
                 />
                 <select
-                  aria-label="Category"
+                  aria-label={t('commonUi.category')}
                   value={editCategory}
                   onChange={(e) => setEditCategory(e.target.value as PinCategory)}
                   className="w-full px-2 py-1 text-[11px] font-mono bg-black/60 border border-violet-500/40 outline-none focus:border-violet-500 border-l-4"
@@ -333,7 +331,7 @@ export const AIIntelPinDetail: React.FC<Props> = ({ pinId, onClose, onDeleted, o
                 <textarea
                   value={editDescription}
                   onChange={(e) => setEditDescription(e.target.value)}
-                  placeholder="Notes"
+                  placeholder={t('commonUi.notes')}
                   rows={3}
                   onMouseDown={(e) => {
                     e.stopPropagation();
@@ -360,9 +358,7 @@ export const AIIntelPinDetail: React.FC<Props> = ({ pinId, onClose, onDeleted, o
                       setEditCategory(pin.category);
                     }}
                     className="px-3 py-1 text-[11px] border border-gray-600/40 text-gray-400 hover:text-white"
-                  >
-                    CANCEL
-                  </button>
+                  >{t('commonUi.cancelUpper')}</button>
                 </div>
               </>
             ) : (
@@ -380,24 +376,24 @@ export const AIIntelPinDetail: React.FC<Props> = ({ pinId, onClose, onDeleted, o
             <div className="text-[10px] text-gray-400 space-y-0.5 pt-1 border-t border-white/5">
               {pin.entity_attachment ? (
                 <div className="text-cyan-400">
-                  <span className="text-gray-500">TRACKING: </span>
+                  <span className="text-gray-500">{t('commonUi.tracking')}</span>
                   {pin.entity_attachment.entity_label || pin.entity_attachment.entity_id}
                   <span className="text-cyan-600 ml-1">({pin.entity_attachment.entity_type})</span>
                 </div>
               ) : null}
               <div>
-                <span className="text-gray-500">COORDS: </span>
+                <span className="text-gray-500">{t('commonUi.coordsColon')}</span>
                 {pin.lat.toFixed(5)}, {pin.lng.toFixed(5)}
               </div>
               {locationLine && (
                 <div>
-                  <span className="text-gray-500">PLACE: </span>
+                  <span className="text-gray-500">{t('commonUi.placeColon')}</span>
                   {locationLine}
                 </div>
               )}
               {pin.source && (
                 <div>
-                  <span className="text-gray-500">SOURCE: </span>
+                  <span className="text-gray-500">{t('commonUi.sourceColon')}</span>
                   {pin.source}
                 </div>
               )}
@@ -411,7 +407,7 @@ export const AIIntelPinDetail: React.FC<Props> = ({ pinId, onClose, onDeleted, o
             </div>
 
             {topLevel.length === 0 && (
-              <div className="text-[10px] text-gray-600 italic mb-1.5">No comments yet.</div>
+              <div className="text-[10px] text-gray-600 italic mb-1.5">{t('commonUi.noComments')}</div>
             )}
 
             <div className="space-y-1.5 max-h-40 overflow-y-auto">
@@ -433,7 +429,7 @@ export const AIIntelPinDetail: React.FC<Props> = ({ pinId, onClose, onDeleted, o
             <div className="mt-2 pt-2 border-t border-white/5 space-y-1.5">
               {replyTo && (
                 <div className="text-[9px] text-violet-400 flex items-center justify-between">
-                  <span>Replying to comment…</span>
+                  <span>{t('commonUi.replyingTo')}</span>
                   <button
                     type="button"
                     onClick={() => setReplyTo('')}
@@ -464,7 +460,7 @@ export const AIIntelPinDetail: React.FC<Props> = ({ pinId, onClose, onDeleted, o
               />
               <div className="flex items-center justify-between gap-1.5">
                 <select
-                  aria-label="Comment as"
+                  aria-label={t('commonUi.commentAs')}
                   value={commentAuthor}
                   onChange={(e) => setCommentAuthor(e.target.value as 'user' | 'agent')}
                   className="text-[10px] font-mono bg-black/60 border border-violet-500/30 px-1 py-0.5 outline-none"
@@ -489,7 +485,7 @@ export const AIIntelPinDetail: React.FC<Props> = ({ pinId, onClose, onDeleted, o
     {showDeleteConfirm && (
       <ConfirmDialog
         open
-        title="DELETE PIN"
+        title={t('commonUi.deletePin')}
         message={`Delete pin "${pin.label}"?\n\nThis cannot be undone.`}
         confirmLabel="DELETE"
         danger

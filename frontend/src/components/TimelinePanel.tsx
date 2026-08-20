@@ -22,6 +22,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { useDataKey } from '@/hooks/useDataStore';
+import { useTranslation } from '@/i18n';
 import { API_BASE } from '@/lib/api';
 import { controlPlaneFetch } from '@/lib/controlPlane';
 import {
@@ -75,6 +76,7 @@ function pct(value: number, min: number, max: number): number {
 }
 
 export default function TimelinePanel() {
+  const { t } = useTranslation();
   const tm = useTimeMachine();
   const [isMinimized, setIsMinimized] = useState(false);
   const [configOpen, setConfigOpen] = useState(false);
@@ -233,9 +235,7 @@ export default function TimelinePanel() {
             className={`text-[12px] font-mono tracking-widest font-bold ${
               isSnapshot ? 'text-amber-400' : 'text-cyan-400'
             }`}
-          >
-            TIME MACHINE
-          </span>
+          >{t('timeline.timeMachine')}</span>
           <span
             className={`text-[10px] font-mono tracking-wider px-1.5 py-0.5 border ${
               isSnapshot
@@ -257,9 +257,7 @@ export default function TimelinePanel() {
           {isSnapshot && (
             <div className="flex items-center justify-between gap-3 px-3 py-2 bg-amber-950/35 border border-amber-500/45 rounded-sm">
               <div className="min-w-0">
-                <div className="text-[12px] font-mono tracking-wider font-bold text-amber-300">
-                  VIEWING RECORDED SNAPSHOT
-                </div>
+                <div className="text-[12px] font-mono tracking-wider font-bold text-amber-300">{t('timeline.viewingSnapshot')}</div>
                 <div className="text-[11px] font-mono text-amber-200/70 truncate">
                   {formatFullTime(tm.currentUnixTs)}
                 </div>
@@ -269,9 +267,7 @@ export default function TimelinePanel() {
                 onClick={() => exitSnapshotMode()}
                 className="flex shrink-0 items-center gap-1.5 px-3 py-1.5 text-[12px] font-mono tracking-wider font-bold text-emerald-300 bg-emerald-950/40 hover:bg-emerald-900/50 border border-emerald-500/50 rounded-sm transition-colors"
               >
-                <RotateCcw size={13} />
-                LIVE
-              </button>
+                <RotateCcw size={13} />{t('timeline.live')}</button>
             </div>
           )}
 
@@ -288,7 +284,7 @@ export default function TimelinePanel() {
                 onClick={takeSnapshot}
                 disabled={!tmEnabled || snapshotBusy}
                 className="flex items-center gap-1 px-2 py-0.5 text-[10px] font-mono tracking-wider text-cyan-400 hover:text-cyan-300 bg-cyan-950/30 hover:bg-cyan-950/50 border border-cyan-900/30 rounded-sm transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
-                title="Capture current map state"
+                title={t('timeline.captureNow')}
               >
                 <Camera size={10} />
                 {snapshotBusy ? 'SAVING...' : 'SNAP'}
@@ -312,7 +308,7 @@ export default function TimelinePanel() {
           {configOpen && (
             <div className="border border-cyan-900/30 bg-[rgba(5,5,10,0.95)] p-3 flex flex-col gap-3">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-mono tracking-wider text-[var(--text-secondary)]">SNAPSHOTS</span>
+                <span className="text-[11px] font-mono tracking-wider text-[var(--text-secondary)]">{t('timeline.snapshots')}</span>
                 <button
                   type="button"
                   onClick={toggleTm}
@@ -328,9 +324,7 @@ export default function TimelinePanel() {
               </div>
 
               <div>
-                <span className="text-[10px] font-mono tracking-wider text-[var(--text-muted)] block mb-2">
-                  CAPTURE FREQUENCY
-                </span>
+                <span className="text-[10px] font-mono tracking-wider text-[var(--text-muted)] block mb-2">{t('timeline.captureFrequency')}</span>
                 <div className="grid grid-cols-2 gap-1.5">
                   {Object.entries(PRESET_META).map(([key, meta]) => {
                     const Icon = meta.icon;
@@ -391,13 +385,11 @@ export default function TimelinePanel() {
                     onChange={(e) => handleScrubChange(e.currentTarget.value)}
                     className="relative z-10 h-8 w-full bg-transparent cursor-pointer disabled:cursor-default"
                     style={{ accentColor: isSnapshot ? '#f59e0b' : '#22d3ee' }}
-                    aria-label="Snapshot playback position"
+                    aria-label={t('timeline.playbackPosition')}
                   />
                 </div>
                 <div className="mt-1.5 flex items-center gap-2">
-                  <span className="shrink-0 text-[9px] font-mono tracking-[0.24em] text-[var(--text-muted)] opacity-70">
-                    SNAPS
-                  </span>
+                  <span className="shrink-0 text-[9px] font-mono tracking-[0.24em] text-[var(--text-muted)] opacity-70">{t('timeline.snaps')}</span>
                   <div className="relative h-2 flex-1 rounded-full bg-cyan-950/25">
                     {snapshotMarks.map((mark) => (
                       <span
@@ -418,7 +410,7 @@ export default function TimelinePanel() {
                   onClick={stepBackward}
                   className="p-2 rounded-sm transition-colors text-cyan-300 hover:text-cyan-100 hover:bg-cyan-950/40 disabled:opacity-30"
                   disabled={!hasPlayableRange}
-                  title="Previous snapshot"
+                  title={t('timeline.prevSnapshot')}
                 >
                   <SkipBack size={18} />
                 </button>
@@ -434,12 +426,10 @@ export default function TimelinePanel() {
                 >
                   {tm.playing ? (
                     <>
-                      <Pause size={16} /> PAUSE
-                    </>
+                      <Pause size={16} />{t('timeline.pause')}</>
                   ) : (
                     <>
-                      <Play size={16} /> PLAY
-                    </>
+                      <Play size={16} />{t('timeline.play')}</>
                   )}
                 </button>
                 <button
@@ -447,7 +437,7 @@ export default function TimelinePanel() {
                   onClick={stepForward}
                   className="p-2 rounded-sm transition-colors text-cyan-300 hover:text-cyan-100 hover:bg-cyan-950/40 disabled:opacity-30"
                   disabled={!hasPlayableRange}
-                  title="Next snapshot"
+                  title={t('timeline.nextSnapshot')}
                 >
                   <SkipForward size={18} />
                 </button>
@@ -456,18 +446,14 @@ export default function TimelinePanel() {
                   onClick={() => exitSnapshotMode()}
                   disabled={!isSnapshot}
                   className="flex items-center gap-1.5 px-3 py-1.5 text-[12px] font-mono tracking-wider font-bold text-emerald-300 bg-emerald-950/30 hover:bg-emerald-900/40 border border-emerald-500/40 rounded-sm transition-colors disabled:opacity-40 disabled:hover:bg-emerald-950/30"
-                  title="Return to live feed"
+                  title={t('timeline.returnLive')}
                 >
-                  <RotateCcw size={13} />
-                  LIVE
-                </button>
+                  <RotateCcw size={13} />{t('timeline.live')}</button>
               </div>
 
               <div className="flex items-center justify-between gap-2 mt-3">
                 <div className="flex items-center gap-1.5 text-[11px] font-mono tracking-wider text-[var(--text-muted)]">
-                  <Gauge size={12} />
-                  PLAYBACK
-                </div>
+                  <Gauge size={12} />{t('timeline.playback')}</div>
                 <div className="flex gap-1">
                   {SPEED_OPTIONS.map((opt) => (
                     <button
@@ -489,12 +475,8 @@ export default function TimelinePanel() {
             </div>
           ) : tmEnabled ? (
             <div className="w-full border border-cyan-900/30 rounded-sm py-3 px-3 bg-cyan-950/10 text-center">
-              <div className="text-[12px] font-mono text-cyan-500 tracking-wider mb-1">
-                WAITING FOR FIRST SNAPSHOT
-              </div>
-              <div className="text-[11px] font-mono text-[var(--text-muted)] leading-relaxed">
-                Recording is on. Playback controls will appear after the first capture.
-              </div>
+              <div className="text-[12px] font-mono text-cyan-500 tracking-wider mb-1">{t('timeline.waitingFirst')}</div>
+              <div className="text-[11px] font-mono text-[var(--text-muted)] leading-relaxed">{t('timeline.recordingOn')}</div>
               <button
                 type="button"
                 onClick={takeSnapshot}
@@ -507,23 +489,17 @@ export default function TimelinePanel() {
             </div>
           ) : (
             <div className="w-full border border-cyan-900/30 rounded-sm py-4 px-3 bg-cyan-950/10 text-center">
-              <div className="text-[12px] font-mono text-[var(--text-muted)] tracking-wider leading-relaxed mb-3">
-                Enable snapshots to record map state and play it back later.
-              </div>
+              <div className="text-[12px] font-mono text-[var(--text-muted)] tracking-wider leading-relaxed mb-3">{t('timeline.enableHint')}</div>
               <button
                 type="button"
                 onClick={toggleTm}
                 className="px-5 py-2 text-[12px] font-mono tracking-wider font-bold text-cyan-400 hover:text-cyan-300 border border-cyan-700/50 hover:border-cyan-500/60 bg-cyan-950/30 hover:bg-cyan-950/50 rounded-sm transition-colors"
-              >
-                ENABLE SNAPSHOTS
-              </button>
+              >{t('timeline.enableSnapshots')}</button>
             </div>
           )}
 
           {tm.loading && (
-            <div className="text-[11px] font-mono text-amber-500/70 tracking-wider text-center animate-pulse">
-              LOADING RECORDED FRAME...
-            </div>
+            <div className="text-[11px] font-mono text-amber-500/70 tracking-wider text-center animate-pulse">{t('timeline.loadingFrame')}</div>
           )}
           {tm.error && (
             <div className="text-[11px] font-mono text-red-400/80 tracking-wider text-center">
@@ -533,9 +509,7 @@ export default function TimelinePanel() {
 
           {isSnapshot && (
             <div className="border border-amber-900/20 bg-amber-950/10 px-3 py-2">
-              <div className="text-[11px] font-mono tracking-wider text-amber-400/70 mb-1.5">
-                RECORDED LAYERS
-              </div>
+              <div className="text-[11px] font-mono tracking-wider text-amber-400/70 mb-1.5">{t('timeline.recordedLayers')}</div>
               <div className="grid grid-cols-3 gap-x-2 gap-y-1">
                 <TelemetryDot label="FLIGHTS" dataKey="commercial_flights" />
                 <TelemetryDot label="MILITARY" dataKey="military_flights" />

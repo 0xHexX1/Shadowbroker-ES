@@ -3,6 +3,7 @@
 import React from 'react';
 import { Popup } from 'react-map-gl/maplibre';
 import type { Ship } from '@/types/dashboard';
+import { useTranslation } from '@/i18n';
 
 export interface ShipPopupProps {
   ship: Ship;
@@ -12,6 +13,7 @@ export interface ShipPopupProps {
 }
 
 export function ShipPopup({ ship, longitude, latitude, onClose }: ShipPopupProps) {
+  const { t } = useTranslation();
   return (
     <Popup
       longitude={longitude}
@@ -76,23 +78,19 @@ export function ShipPopup({ ship, longitude, latitude, onClose }: ShipPopupProps
           </div>
         )}
         {ship.callsign && (
-          <div className="map-popup-row">
-            Callsign: <span className="text-[#00e5ff]">{ship.callsign}</span>
+          <div className="map-popup-row">{t('commonUi.callsign')}<span className="text-[#00e5ff]">{ship.callsign}</span>
           </div>
         )}
         {ship.country && (
-          <div className="map-popup-row">
-            Flag: <span className="text-white">{ship.country}</span>
+          <div className="map-popup-row">{t('commonUi.flag')}<span className="text-white">{ship.country}</span>
           </div>
         )}
         {ship.destination && (
-          <div className="map-popup-row">
-            Destination: <span className="text-[#44ff88]">{ship.destination}</span>
+          <div className="map-popup-row">{t('commonUi.destination')}<span className="text-[#44ff88]">{ship.destination}</span>
           </div>
         )}
         {typeof ship.sog === 'number' && ship.sog > 0 && (
-          <div className="map-popup-row">
-            Speed: <span className="text-[#00e5ff]">{ship.sog.toFixed(1)} kn</span>
+          <div className="map-popup-row">{t('commonUi.speed')}<span className="text-[#00e5ff]">{ship.sog.toFixed(1)} kn</span>
           </div>
         )}
         <div className="map-popup-row">
@@ -145,28 +143,23 @@ export function ShipPopup({ ship, longitude, latitude, onClose }: ShipPopupProps
         )}
         {ship.yacht_alert && (
           <div className="mt-1.5 p-[5px_7px] bg-[rgba(255,105,180,0.08)] border border-[rgba(255,105,180,0.3)] rounded text-[9px] tracking-wide">
-            <div className="text-[#FF69B4] font-bold mb-0.5">TRACKED YACHT</div>
-            <div>
-              Owner: <span className="text-white">{ship.yacht_owner}</span>
+            <div className="text-[#FF69B4] font-bold mb-0.5">{t('commonUi.trackedYacht')}</div>
+            <div>{t('commonUi.owner')}<span className="text-white">{ship.yacht_owner}</span>
             </div>
             {ship.yacht_builder && (
-              <div>
-                Builder: <span className="text-[#888]">{ship.yacht_builder}</span>
+              <div>{t('commonUi.builder')}<span className="text-[#888]">{ship.yacht_builder}</span>
               </div>
             )}
             {(ship.yacht_length ?? 0) > 0 && (
-              <div>
-                Length: <span className="text-[#888]">{ship.yacht_length}m</span>
+              <div>{t('commonUi.length')}<span className="text-[#888]">{ship.yacht_length}m</span>
               </div>
             )}
             {(ship.yacht_year ?? 0) > 0 && (
-              <div>
-                Year: <span className="text-[#888]">{ship.yacht_year}</span>
+              <div>{t('commonUi.year')}<span className="text-[#888]">{ship.yacht_year}</span>
               </div>
             )}
             {ship.yacht_category && (
-              <div>
-                Category: <span className="text-[#FF69B4]">{ship.yacht_category}</span>
+              <div>{t('commonUi.categoryColon')}<span className="text-[#FF69B4]">{ship.yacht_category}</span>
               </div>
             )}
             {ship.yacht_link && (

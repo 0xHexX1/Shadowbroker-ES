@@ -12,6 +12,7 @@ import {
   type UpgradeProposalSummary,
 } from '@/mesh/infonetEconomyClient';
 import { useSignAndAppend } from '@/hooks/useSignAndAppend';
+import { useTranslation } from '@/i18n';
 
 interface UpgradeViewProps {
   onBack: () => void;
@@ -37,6 +38,7 @@ function UpgradeRow({
   proposal: UpgradeProposalSummary;
   onAction: () => void;
 }) {
+  const { t } = useTranslation();
   const style = STATUS_STYLE[proposal.status] ?? STATUS_STYLE.not_found;
   const totalVotes = proposal.votes_for_weight + proposal.votes_against_weight;
   const yesPct = totalVotes > 0 ? (proposal.votes_for_weight / totalVotes) * 100 : 0;
@@ -91,13 +93,13 @@ function UpgradeRow({
 
       <div className="grid grid-cols-2 gap-2 text-xs mb-2">
         <div>
-          <div className="text-gray-500">Proposer</div>
+          <div className="text-gray-500">{t('infonetUi.proposer')}</div>
           <div className="text-gray-300 font-mono truncate">
             {proposal.proposer_id.slice(0, 16)}…
           </div>
         </div>
         <div>
-          <div className="text-gray-500">Filed</div>
+          <div className="text-gray-500">{t('infonetUi.filed')}</div>
           <div className="text-gray-300">
             {proposal.filed_at ? new Date(proposal.filed_at * 1000).toLocaleDateString() : '—'}
           </div>
@@ -173,7 +175,7 @@ function UpgradeRow({
             type="button"
             onClick={signalReady}
             disabled={busy}
-            title="Signal that this Heavy Node has installed and verified the new release"
+            title={t('infonetUi.signalInstalled')}
             className="px-2 py-0.5 text-xs uppercase tracking-wider border border-purple-700/50 bg-purple-900/20 text-purple-400 hover:bg-purple-900/40 disabled:opacity-30"
           >
             {busy ? '…' : 'Signal Ready'}
@@ -192,6 +194,7 @@ function UpgradeRow({
 }
 
 function ProposeUpgradePanel({ onAction }: { onAction: () => void }) {
+  const { t } = useTranslation();
   const [releaseHash, setReleaseHash] = useState('');
   const [releaseDescription, setReleaseDescription] = useState('');
   const [targetProtocolVersion, setTargetProtocolVersion] = useState('');
@@ -222,11 +225,8 @@ function ProposeUpgradePanel({ onAction }: { onAction: () => void }) {
 
   return (
     <div className="border border-purple-900/50 bg-purple-900/5 p-3">
-      <div className="text-xs uppercase tracking-wider text-purple-400 font-bold mb-2">
-        File Upgrade Proposal
-      </div>
-      <div className="text-xs text-gray-500 mb-3 leading-relaxed">
-        Filing requires <span className="text-purple-400">upgrade_filing_cost</span> common rep and a
+      <div className="text-xs uppercase tracking-wider text-purple-400 font-bold mb-2">{t('infonetUi.fileUpgrade')}</div>
+      <div className="text-xs text-gray-500 mb-3 leading-relaxed">{t('infonetUi.filingRequires')}<span className="text-purple-400">upgrade_filing_cost</span> common rep and a
         SHA-256 hash of the verified release artifact. After filing, the proposal collects
         signatures, then enters voting (80% supermajority / 40% quorum), then the challenge window,
         then awaits 67% Heavy-Node readiness signal before activation.
@@ -267,8 +267,7 @@ function ProposeUpgradePanel({ onAction }: { onAction: () => void }) {
         </button>
         {result && result.ok && (
           <span className="text-xs text-green-400 flex items-center gap-1">
-            <CheckCircle2 size={11} /> Filed
-          </span>
+            <CheckCircle2 size={11} />{t('infonetUi.filed')}</span>
         )}
       </div>
       {result && !result.ok && (
@@ -282,6 +281,7 @@ function ProposeUpgradePanel({ onAction }: { onAction: () => void }) {
 }
 
 export default function UpgradeView({ onBack }: UpgradeViewProps) {
+  const { t } = useTranslation();
   const [upgrades, setUpgrades] = useState<UpgradeProposalSummary[] | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -317,13 +317,9 @@ export default function UpgradeView({ onBack }: UpgradeViewProps) {
           onClick={onBack}
           className="flex items-center text-cyan-400 hover:text-cyan-300 transition-colors text-sm"
         >
-          <ChevronLeft size={14} className="mr-1" />
-          BACK
-        </button>
+          <ChevronLeft size={14} className="mr-1" />{t('infonetUi.back')}</button>
         <div className="text-sm text-purple-400 font-bold uppercase tracking-widest flex items-center gap-2">
-          <GitBranch size={16} />
-          UPGRADE-HASH GOVERNANCE
-        </div>
+          <GitBranch size={16} />{t('infonetUi.upgradeHash')}</div>
         <button
           onClick={() => void reload()}
           disabled={loading}
@@ -351,16 +347,15 @@ export default function UpgradeView({ onBack }: UpgradeViewProps) {
         {error && (
           <div className="border border-red-900/50 bg-red-900/10 p-3 text-xs text-red-400">
             <AlertCircle size={12} className="inline mr-1" />
-            <span className="font-bold">Failed to load:</span>
+            <span className="font-bold">{t('infonetUi.failedLoad')}</span>
             <span className="text-gray-400 ml-2 font-mono">{error}</span>
           </div>
         )}
 
         {upgrades && upgrades.length === 0 && !loading && (
           <div className="border border-gray-800 bg-black/40 p-6 text-center">
-            <div className="text-gray-500 text-sm">No upgrade proposals on chain.</div>
-            <div className="text-gray-600 text-xs mt-1">
-              Filing requires <span className="text-purple-400">upgrade_filing_cost</span> common rep
+            <div className="text-gray-500 text-sm">{t('infonetUi.noUpgrades')}</div>
+            <div className="text-gray-600 text-xs mt-1">{t('infonetUi.filingRequires')}<span className="text-purple-400">upgrade_filing_cost</span> common rep
               and a SHA-256 release hash.
             </div>
           </div>

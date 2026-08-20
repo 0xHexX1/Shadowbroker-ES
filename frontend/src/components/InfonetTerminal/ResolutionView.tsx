@@ -16,6 +16,7 @@ import {
   type ResolutionPreview,
 } from '@/mesh/infonetEconomyClient';
 import { useSignAndAppend } from '@/hooks/useSignAndAppend';
+import { useTranslation } from '@/i18n';
 
 interface ResolutionViewProps {
   marketId: string;
@@ -37,6 +38,7 @@ function DisputeRow({
   dispute: DisputeSummary;
   onAction: () => void;
 }) {
+  const { t } = useTranslation();
   const [side, setSide] = useState<'confirm' | 'reverse'>('reverse');
   const [amount, setAmount] = useState('');
   const [repType, setRepType] = useState<'oracle' | 'common'>('oracle');
@@ -57,7 +59,7 @@ function DisputeRow({
   return (
     <div className="border border-red-900/50 bg-red-900/10 p-2 text-xs">
       <div className="flex items-center justify-between gap-2 mb-1">
-        <span className="text-red-400 font-bold">DISPUTE</span>
+        <span className="text-red-400 font-bold">{t('infonetUi.dispute')}</span>
         {dispute.is_resolved ? (
           <span
             className={
@@ -67,14 +69,13 @@ function DisputeRow({
             {dispute.resolved_outcome?.toUpperCase()}
           </span>
         ) : (
-          <span className="text-amber-400">PENDING</span>
+          <span className="text-amber-400">{t('infonetUi.pending')}</span>
         )}
         <span className="text-gray-500 font-mono truncate">
           {dispute.dispute_id.slice(0, 12)}…
         </span>
       </div>
-      <div className="text-gray-300">
-        Challenger: <span className="font-mono">{dispute.challenger_id.slice(0, 12)}…</span>
+      <div className="text-gray-300">{t('infonetUi.challenger')}<span className="font-mono">{dispute.challenger_id.slice(0, 12)}…</span>
         {' — stake '}{dispute.challenger_stake.toFixed(2)}
       </div>
       <div className="text-gray-500 mt-1">
@@ -87,12 +88,12 @@ function DisputeRow({
           <select
             value={side}
             onChange={(e) => setSide(e.target.value as 'confirm' | 'reverse')}
-            title="Dispute stake side"
-            aria-label="Dispute stake side"
+            title={t('infonetUi.disputeSide')}
+            aria-label={t('infonetUi.disputeSide')}
             className="bg-black/60 border border-gray-700 px-2 py-1 text-white font-mono"
           >
-            <option value="confirm">CONFIRM</option>
-            <option value="reverse">REVERSE</option>
+            <option value="confirm">{t('infonetUi.confirm')}</option>
+            <option value="reverse">{t('infonetUi.reverse')}</option>
           </select>
           <input
             type="number"
@@ -106,8 +107,8 @@ function DisputeRow({
           <select
             value={repType}
             onChange={(e) => setRepType(e.target.value as 'oracle' | 'common')}
-            title="Reputation type to stake"
-            aria-label="Reputation type to stake"
+            title={t('infonetUi.repTypeStake')}
+            aria-label={t('infonetUi.repTypeStake')}
             className="bg-black/60 border border-gray-700 px-2 py-1 text-white font-mono"
           >
             <option value="oracle">oracle</option>
@@ -135,6 +136,7 @@ function DisputeRow({
 }
 
 export default function ResolutionView({ marketId, onBack }: ResolutionViewProps) {
+  const { t } = useTranslation();
   const [state, setState] = useState<MarketState | null>(null);
   const [preview, setPreview] = useState<ResolutionPreview['preview'] | null>(null);
   const [loading, setLoading] = useState(true);
@@ -259,8 +261,7 @@ export default function ResolutionView({ marketId, onBack }: ResolutionViewProps
     <div className="h-full flex flex-col overflow-hidden">
       <div className="flex items-center justify-between border-b border-gray-800/50 pb-3 mb-4 shrink-0">
         <button onClick={onBack} className="flex items-center text-cyan-400 hover:text-cyan-300 text-sm">
-          <ChevronLeft size={14} className="mr-1" /> BACK
-        </button>
+          <ChevronLeft size={14} className="mr-1" />{t('infonetUi.back')}</button>
         <div className="text-sm text-cyan-400 font-bold uppercase tracking-widest flex items-center gap-2">
           <Scale size={16} /> RESOLUTION — {marketId}
         </div>
@@ -287,15 +288,15 @@ export default function ResolutionView({ marketId, onBack }: ResolutionViewProps
             {state.snapshot && (
               <div className="grid grid-cols-2 md:grid-cols-3 gap-2 text-xs">
                 <div>
-                  <div className="text-gray-500">Frozen Predictors</div>
+                  <div className="text-gray-500">{t('infonetUi.frozenPredictors')}</div>
                   <div className="text-white">{(state.snapshot.frozen_participant_count as number) ?? 0}</div>
                 </div>
                 <div>
-                  <div className="text-gray-500">Frozen Total Stake</div>
+                  <div className="text-gray-500">{t('infonetUi.frozenStake')}</div>
                   <div className="text-white">{(state.snapshot.frozen_total_stake as number)?.toFixed?.(2) ?? '0.00'}</div>
                 </div>
                 <div>
-                  <div className="text-gray-500">Excluded Predictors</div>
+                  <div className="text-gray-500">{t('infonetUi.excludedPredictors')}</div>
                   <div className="text-white">{state.excluded_predictor_ids.length}</div>
                 </div>
               </div>
@@ -352,11 +353,8 @@ export default function ResolutionView({ marketId, onBack }: ResolutionViewProps
         {inEvidence && (
           <div className="border border-amber-900/50 bg-amber-900/5 p-3">
             <div className="text-xs uppercase tracking-wider text-amber-400 mb-2 flex items-center gap-1">
-              <FileText size={12} /> Submit Evidence
-            </div>
-            <div className="text-xs text-gray-500 mb-2">
-              Pay an evidence bond (≥
-              <span className="font-mono"> evidence_bond_cost</span>{' '}
+              <FileText size={12} />{t('infonetUi.submitEvidence')}</div>
+            <div className="text-xs text-gray-500 mb-2">{t('infonetUi.evidenceBond')}<span className="font-mono"> evidence_bond_cost</span>{' '}
               oracle rep). The bond is returned if your claimed side wins;
               forfeited otherwise. The first submitter per side gets a small
               bonus from the losing pool when the market resolves on their
@@ -368,8 +366,8 @@ export default function ResolutionView({ marketId, onBack }: ResolutionViewProps
                 <select
                   value={evidenceOutcome}
                   onChange={(e) => setEvidenceOutcome(e.target.value as 'yes' | 'no')}
-                  title="Claimed outcome"
-                  aria-label="Claimed outcome"
+                  title={t('infonetUi.claimedOutcome')}
+                  aria-label={t('infonetUi.claimedOutcome')}
                   className="bg-black/60 border border-gray-700 px-2 py-1 text-white font-mono"
                 >
                   <option value="yes">YES</option>
@@ -382,8 +380,8 @@ export default function ResolutionView({ marketId, onBack }: ResolutionViewProps
                   value={evidenceBond}
                   onChange={(e) => setEvidenceBond(e.target.value)}
                   placeholder="bond"
-                  title="Bond amount in oracle rep"
-                  aria-label="Bond amount"
+                  title={t('infonetUi.bondAmountOracle')}
+                  aria-label={t('infonetUi.bondAmount')}
                   className="bg-black/60 border border-gray-700 px-2 py-1 text-white font-mono w-24"
                 />
                 <button
@@ -432,24 +430,21 @@ export default function ResolutionView({ marketId, onBack }: ResolutionViewProps
         {inResolving && (
           <div className="border border-blue-900/50 bg-blue-900/5 p-3">
             <div className="text-xs uppercase tracking-wider text-blue-400 mb-2 flex items-center gap-1">
-              <Scale size={12} /> Stake on Resolution
-            </div>
-            <div className="text-xs text-gray-500 mb-2">
-              Pick a side and stake oracle (or common) rep. ≥75% of oracle stake on
-              one side reaches supermajority. <span className="text-amber-400">data_unavailable</span>{' '}
+              <Scale size={12} />{t('infonetUi.stakeOnResolution')}</div>
+            <div className="text-xs text-gray-500 mb-2">{t('infonetUi.pickSide')}<span className="text-amber-400">data_unavailable</span>{' '}
               triggers phantom-evidence slashing if it crosses 33%.
             </div>
             <div className="flex flex-wrap items-center gap-2 text-xs">
               <select
                 value={stakeSide}
                 onChange={(e) => setStakeSide(e.target.value as 'yes' | 'no' | 'data_unavailable')}
-                title="Resolution stake side"
-                aria-label="Resolution stake side"
+                title={t('infonetUi.resolutionSide')}
+                aria-label={t('infonetUi.resolutionSide')}
                 className="bg-black/60 border border-gray-700 px-2 py-1 text-white font-mono"
               >
                 <option value="yes">YES</option>
                 <option value="no">NO</option>
-                <option value="data_unavailable">DATA_UNAVAILABLE</option>
+                <option value="data_unavailable">{t('infonetUi.dataUnavailable')}</option>
               </select>
               <input
                 type="number"
@@ -463,8 +458,8 @@ export default function ResolutionView({ marketId, onBack }: ResolutionViewProps
               <select
                 value={stakeRepType}
                 onChange={(e) => setStakeRepType(e.target.value as 'oracle' | 'common')}
-                title="Reputation type to stake"
-                aria-label="Reputation type to stake"
+                title={t('infonetUi.repTypeStake')}
+                aria-label={t('infonetUi.repTypeStake')}
                 className="bg-black/60 border border-gray-700 px-2 py-1 text-white font-mono"
               >
                 <option value="oracle">oracle rep</option>
@@ -491,8 +486,7 @@ export default function ResolutionView({ marketId, onBack }: ResolutionViewProps
         {isFinal && (
           <div className="border border-red-900/50 bg-red-900/5 p-3">
             <div className="text-xs uppercase tracking-wider text-red-400 mb-2 flex items-center gap-1">
-              <ShieldOff size={12} /> Open a Dispute
-            </div>
+              <ShieldOff size={12} />{t('infonetUi.openDispute')}</div>
             <div className="text-xs text-gray-500 mb-2">
               Bounded reversal: a successful dispute flips the effective outcome of
               THIS market only — never cascades to other markets. Oracle-rep simple
@@ -541,10 +535,8 @@ export default function ResolutionView({ marketId, onBack }: ResolutionViewProps
         {preview && (
           <div className="border border-cyan-900/50 bg-cyan-900/5 p-3">
             <div className="text-xs uppercase tracking-wider text-cyan-400 mb-2 flex items-center gap-1">
-              <CheckCircle2 size={12} /> Resolution Preview (if closed now)
-            </div>
-            <div className="text-sm mb-2">
-              Outcome: <span className={
+              <CheckCircle2 size={12} />{t('infonetUi.resolutionPreview')}</div>
+            <div className="text-sm mb-2">{t('infonetUi.outcome')}<span className={
                 preview.outcome === 'yes' ? 'text-green-400 font-bold' :
                 preview.outcome === 'no'  ? 'text-red-400 font-bold' :
                 'text-gray-400 font-bold'

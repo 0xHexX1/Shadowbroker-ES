@@ -290,6 +290,7 @@ export function buildCctvGeoJSON(cameras?: CCTVCamera[], inView?: InViewFilter):
           source_agency: c.source_agency || 'Unknown',
           media_url: c.media_url || '',
           media_type: c.media_type || 'image',
+          refresh_seconds: c.refresh_seconds,
         },
         geometry: { type: 'Point' as const, coordinates: [c.lon, c.lat] },
       })),

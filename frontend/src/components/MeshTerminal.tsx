@@ -99,6 +99,7 @@ import {
   rotateWormholeGateKey,
 } from '@/mesh/wormholeIdentityClient';
 import { fetchWormholeSettings } from '@/mesh/wormholeClient';
+import { useTranslation } from '@/i18n';
 import {
   getMeshTerminalWriteLockReason,
   isMeshTerminalWriteCommand,
@@ -632,6 +633,7 @@ function formatLatLng(record: SearchRecord): string {
 }
 
 export default function MeshTerminal({ isOpen, launchToken = 0, onClose, onDmCount, onSettingsClick }: Props) {
+  const { t } = useTranslation();
   useEffect(() => {
     void migrateLegacyNodeIds().catch((err) => {
       console.warn('[mesh] legacy node-id migration failed in MeshTerminal', err);
@@ -5053,18 +5055,16 @@ export default function MeshTerminal({ isOpen, launchToken = 0, onClose, onDmCou
           <div className="space-y-3">
             <div className="grid gap-3 md:grid-cols-2">
               <div className="border border-emerald-500/20 bg-black/45 px-4 py-3 font-mono">
-                <div className="text-sm tracking-[0.24em] text-emerald-300">PUBLIC MESH LANE</div>
+                <div className="text-sm tracking-[0.24em] text-emerald-300">{t('meshTermUi.publicLane')}</div>
                 <div className="mt-2 text-[11px] leading-6 text-slate-300">
                   {publicAgentReady
                     ? `Public Agent active as ${nodeIdentity?.nodeId || 'unknown'}`
                     : 'No public Agent yet. Type connect to create one for mesh posting.'}
                 </div>
-                <div className="mt-2 text-sm leading-5 text-emerald-200/75">
-                  Meshtastic traffic is public / observable. Wormhole is not required here.
-                </div>
+                <div className="mt-2 text-sm leading-5 text-emerald-200/75">{t('meshTermUi.meshPublicNote')}</div>
               </div>
               <div className="border border-cyan-500/20 bg-black/45 px-4 py-3 font-mono">
-                <div className="text-sm tracking-[0.24em] text-cyan-300">WORMHOLE OBFUSCATED LANE</div>
+                <div className="text-sm tracking-[0.24em] text-cyan-300">{t('meshTermUi.wormholeLane')}</div>
                 <div className="mt-2 text-[11px] leading-6 text-slate-300">
                   {privateLaneLabel}
                 </div>
@@ -5095,11 +5095,9 @@ export default function MeshTerminal({ isOpen, launchToken = 0, onClose, onDmCou
                 </button>
               ))}
             </div>
-            <div className="text-sm tracking-[0.26em] text-emerald-300">MESH ROOT CARDS</div>
+            <div className="text-sm tracking-[0.26em] text-emerald-300">{t('meshTermUi.meshRootCards')}</div>
             {surfaceMeshLoading ? (
-              <div className="border border-emerald-500/20 bg-black/45 px-4 py-5 text-[11px] font-mono text-slate-400">
-                Loading mesh channels...
-              </div>
+              <div className="border border-emerald-500/20 bg-black/45 px-4 py-5 text-[11px] font-mono text-slate-400">{t('meshTermUi.loadingChannels')}</div>
             ) : (
               <div className="grid gap-3 md:grid-cols-4">
                 {Object.entries(surfaceMeshCounts)
@@ -5126,16 +5124,12 @@ export default function MeshTerminal({ isOpen, launchToken = 0, onClose, onDmCou
                             runQuickCommand(`mesh listen 12`);
                           }}
                           className="border border-emerald-500/20 bg-emerald-500/8 px-3 py-1.5 text-[13px] tracking-[0.18em] text-emerald-300 hover:bg-emerald-500/14"
-                        >
-                          LISTEN
-                        </button>
+                        >{t('meshTermUi.listen')}</button>
                         <button
                           type="button"
                           onClick={() => setMeshRegion(region)}
                           className="border border-cyan-500/20 bg-cyan-500/8 px-3 py-1.5 text-[13px] tracking-[0.18em] text-cyan-300 hover:bg-cyan-500/14"
-                        >
-                          SELECT
-                        </button>
+                        >{t('meshTermUi.select')}</button>
                       </div>
                     </div>
                   ))}
@@ -5163,11 +5157,9 @@ export default function MeshTerminal({ isOpen, launchToken = 0, onClose, onDmCou
                 </button>
               ))}
             </div>
-            <div className="text-sm tracking-[0.26em] text-amber-200">LIVE MARKET CARDS</div>
+            <div className="text-sm tracking-[0.26em] text-amber-200">{t('meshTermUi.liveMarketCards')}</div>
             {surfaceMarketsLoading ? (
-              <div className="border border-amber-400/20 bg-black/45 px-4 py-5 text-[11px] font-mono text-slate-400">
-                Loading market cards...
-              </div>
+              <div className="border border-amber-400/20 bg-black/45 px-4 py-5 text-[11px] font-mono text-slate-400">{t('meshTermUi.loadingMarkets')}</div>
             ) : (
               <div className="grid gap-3 md:grid-cols-3">
                 {surfaceMarkets.map((market, idx) => {
@@ -5206,20 +5198,16 @@ export default function MeshTerminal({ isOpen, launchToken = 0, onClose, onDmCou
                           type="button"
                           onClick={() => runQuickCommand(`markets ${title}`)}
                           className="border border-amber-400/20 bg-amber-400/8 px-3 py-1.5 text-[13px] tracking-[0.18em] text-amber-200 hover:bg-amber-400/14"
-                        >
-                          BOARD
-                        </button>
+                        >{t('meshTermUi.board')}</button>
                         <button
                           type="button"
                           onClick={() => runQuickCommand(`oracle ${nodeIdentity?.nodeId || ''}`.trim())}
                           className="border border-cyan-500/20 bg-cyan-500/8 px-3 py-1.5 text-[13px] tracking-[0.18em] text-cyan-300 hover:bg-cyan-500/14"
-                        >
-                          PROFILE
-                        </button>
+                        >{t('meshTermUi.profile')}</button>
                       </div>
                       {expanded && (
                         <div className="mt-4 border border-amber-400/15 bg-black/35 px-3 py-3 text-sm leading-6 text-slate-300">
-                          <div className="text-[13px] tracking-[0.18em] text-amber-200">MARKET DETAIL</div>
+                          <div className="text-[13px] tracking-[0.18em] text-amber-200">{t('meshTermUi.marketDetail')}</div>
                           <div className="mt-2">Question: {title}</div>
                           <div>Category: {category}</div>
                           <div>Consensus: {pctValue}</div>
@@ -5256,15 +5244,11 @@ export default function MeshTerminal({ isOpen, launchToken = 0, onClose, onDmCou
                 </button>
               ))}
             </div>
-            <div className="text-sm tracking-[0.26em] text-cyan-300">EXPERIMENTAL PRIVATE DM INBOX</div>
+            <div className="text-sm tracking-[0.26em] text-cyan-300">{t('meshTermUi.expPrivateInbox')}</div>
             {surfaceInboxLoading ? (
-              <div className="border border-cyan-500/20 bg-black/45 px-4 py-5 text-[11px] font-mono text-slate-400">
-                Checking inbox...
-              </div>
+              <div className="border border-cyan-500/20 bg-black/45 px-4 py-5 text-[11px] font-mono text-slate-400">{t('meshTermUi.checkingInbox')}</div>
             ) : surfaceInbox.length === 0 ? (
-              <div className="border border-cyan-500/20 bg-black/45 px-4 py-5 text-[11px] font-mono text-slate-400">
-                No inbox previews available.
-              </div>
+              <div className="border border-cyan-500/20 bg-black/45 px-4 py-5 text-[11px] font-mono text-slate-400">{t('meshTermUi.noInboxPreviews')}</div>
             ) : (
               <div className="grid gap-3 md:grid-cols-2">
                 {surfaceInbox.map((message, idx) => (
@@ -5284,26 +5268,20 @@ export default function MeshTerminal({ isOpen, launchToken = 0, onClose, onDmCou
                         type="button"
                         onClick={() => runQuickCommand('inbox')}
                         className="border border-cyan-500/20 bg-cyan-500/8 px-3 py-1.5 text-[13px] tracking-[0.18em] text-cyan-300 hover:bg-cyan-500/14"
-                      >
-                        OPEN
-                      </button>
+                      >{t('meshTermUi.open')}</button>
                       <button
                         type="button"
                         onClick={() => runQuickCommand(`dm ${message.sender}`)}
                         className="border border-fuchsia-500/20 bg-fuchsia-500/8 px-3 py-1.5 text-[13px] tracking-[0.18em] text-fuchsia-300 hover:bg-fuchsia-500/14"
-                      >
-                        REPLY
-                      </button>
+                      >{t('meshTermUi.reply')}</button>
                     </div>
                   </div>
                 ))}
               </div>
             )}
-            <div className="text-sm tracking-[0.26em] text-fuchsia-300">CONTACT CARDS</div>
+            <div className="text-sm tracking-[0.26em] text-fuchsia-300">{t('meshTermUi.contactCards')}</div>
             {contactEntries.length === 0 ? (
-              <div className="border border-fuchsia-500/20 bg-black/45 px-4 py-5 text-[11px] font-mono text-slate-400">
-                No saved contacts yet.
-              </div>
+              <div className="border border-fuchsia-500/20 bg-black/45 px-4 py-5 text-[11px] font-mono text-slate-400">{t('meshTermUi.noContacts')}</div>
             ) : (
               <div className="grid gap-3 md:grid-cols-2">
                 {contactEntries.slice(0, 6).map(([contactId, contact]) => (
@@ -5327,9 +5305,7 @@ export default function MeshTerminal({ isOpen, launchToken = 0, onClose, onDmCou
                         type="button"
                         onClick={() => runQuickCommand(`dm ${contactId}`)}
                         className="border border-cyan-500/20 bg-cyan-500/8 px-3 py-1.5 text-[13px] tracking-[0.18em] text-cyan-300 hover:bg-cyan-500/14"
-                      >
-                        MESSAGE
-                      </button>
+                      >{t('meshTermUi.message')}</button>
                       <button
                         type="button"
                         onClick={() => runQuickCommand(contact.blocked ? `dm unblock ${contactId}` : `dm block ${contactId}`)}
@@ -5348,25 +5324,19 @@ export default function MeshTerminal({ isOpen, launchToken = 0, onClose, onDmCou
         return (
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <div className="text-sm tracking-[0.28em] text-fuchsia-300">
-                GATES (EXPERIMENTAL ENCRYPTION)
-              </div>
+              <div className="text-sm tracking-[0.28em] text-fuchsia-300">{t('meshTermUi.gatesExpUpper')}</div>
               <button
                 type="button"
                 onClick={() => runQuickCommand('gates')}
                 className="border border-fuchsia-500/25 bg-fuchsia-500/8 px-3 py-1.5 text-[13px] font-mono tracking-[0.22em] text-fuchsia-200 hover:bg-fuchsia-500/14"
-              >
-                OPEN GATE LOG
-              </button>
+              >{t('meshTermUi.openGateLog')}</button>
             </div>
             {gateCatalogLoading ? (
               <div className="border border-fuchsia-500/20 bg-black/45 px-4 py-5 text-[11px] font-mono text-slate-400">
                 Loading gate catalog...
               </div>
             ) : gateCatalog.length === 0 ? (
-              <div className="border border-fuchsia-500/20 bg-black/45 px-4 py-5 text-[11px] font-mono text-slate-400">
-                No launch gates available.
-              </div>
+              <div className="border border-fuchsia-500/20 bg-black/45 px-4 py-5 text-[11px] font-mono text-slate-400">{t('meshTermUi.noGates')}</div>
             ) : (
               <div className="grid gap-3 md:grid-cols-2">
                 {gateCatalog.map((gate) => {
@@ -5409,9 +5379,7 @@ export default function MeshTerminal({ isOpen, launchToken = 0, onClose, onDmCou
                           type="button"
                           onClick={() => runQuickCommand(`messages ${gate.gate_id}`)}
                           className="border border-emerald-500/25 bg-emerald-500/8 px-3 py-1.5 text-[13px] tracking-[0.18em] text-emerald-300 hover:bg-emerald-500/14"
-                        >
-                          MESSAGES
-                        </button>
+                        >{t('meshTermUi.messagesUpper')}</button>
                         <button
                           type="button"
                           onClick={() => {
@@ -5421,16 +5389,12 @@ export default function MeshTerminal({ isOpen, launchToken = 0, onClose, onDmCou
                             setTimeout(() => inputRef.current?.focus(), 40);
                           }}
                           className="border border-amber-400/25 bg-amber-400/8 px-3 py-1.5 text-[13px] tracking-[0.18em] text-amber-200 hover:bg-amber-400/14"
-                        >
-                          POST
-                        </button>
+                        >{t('meshTermUi.post')}</button>
                         <button
                           type="button"
                           onClick={() => runQuickCommand(`gate mask ${gate.gate_id}`)}
                           className="border border-fuchsia-500/25 bg-fuchsia-500/8 px-3 py-1.5 text-[13px] tracking-[0.18em] text-fuchsia-200 hover:bg-fuchsia-500/14"
-                        >
-                          UNLOCK
-                        </button>
+                        >{t('meshTermUi.unlock')}</button>
                       </div>
                       {expandedGateLoading === gate.gate_id && (
                         <div className="mt-4 border border-fuchsia-500/15 bg-black/35 px-3 py-3 text-sm text-slate-400">
@@ -5441,28 +5405,28 @@ export default function MeshTerminal({ isOpen, launchToken = 0, onClose, onDmCou
                         <div className="mt-4 space-y-3 border border-fuchsia-500/15 bg-black/40 px-4 py-4">
                           <div className="grid gap-3 md:grid-cols-2">
                             <div>
-                              <div className="text-[13px] tracking-[0.18em] text-fuchsia-300">WELCOME</div>
+                              <div className="text-[13px] tracking-[0.18em] text-fuchsia-300">{t('meshTermUi.welcome')}</div>
                               <div className="mt-2 text-[11px] leading-6 text-slate-400">
                                 {expandedGateDetail.welcome || expandedGateDetail.description || 'Encrypted commons lane.'}
                               </div>
                             </div>
                             <div className="space-y-2 text-sm">
                               <div className="flex items-center justify-between">
-                                <span className="text-slate-500">Creator</span>
+                                <span className="text-slate-500">{t('meshTermUi.creator')}</span>
                                 <span className="text-cyan-300">{expandedGateDetail.creator_node_id || 'unknown'}</span>
                               </div>
                               <div className="flex items-center justify-between">
-                                <span className="text-slate-500">Messages</span>
+                                <span className="text-slate-500">{t('meshTermUi.messages')}</span>
                                 <span className="text-cyan-300">{expandedGateDetail.message_count || 0}</span>
                               </div>
                               {expandedGateKey && (
                                 <>
                                   <div className="flex items-center justify-between">
-                                    <span className="text-slate-500">Epoch</span>
+                                    <span className="text-slate-500">{t('meshTermUi.epoch')}</span>
                                     <span className="text-fuchsia-200">{String(expandedGateKey.current_epoch || 0)}</span>
                                   </div>
                                   <div className="flex items-center justify-between">
-                                    <span className="text-slate-500">Access</span>
+                                    <span className="text-slate-500">{t('meshTermUi.access')}</span>
                                     <span className="text-emerald-300">
                                       {expandedGateKey.has_local_access
                                         ? String(expandedGateKey.identity_scope || 'member')
@@ -5475,7 +5439,7 @@ export default function MeshTerminal({ isOpen, launchToken = 0, onClose, onDmCou
                           </div>
                           {expandedGateMessages.length > 0 && (
                             <div>
-                              <div className="text-[13px] tracking-[0.18em] text-fuchsia-300">THREAD SNAPSHOT</div>
+                              <div className="text-[13px] tracking-[0.18em] text-fuchsia-300">{t('meshTermUi.threadSnapshot')}</div>
                               <div className="mt-3 grid gap-3">
                                 {expandedGateMessages.map((message, messageIndex) => (
                                   <div
@@ -5488,18 +5452,14 @@ export default function MeshTerminal({ isOpen, launchToken = 0, onClose, onDmCou
                                     </div>
                                     <div className="mt-2 text-[11px] leading-6 text-slate-300">{message.text}</div>
                                     {message.encrypted && (
-                                      <div className="mt-2 text-[13px] tracking-[0.16em] text-fuchsia-300">
-                                        EXPERIMENTAL ENCRYPTION
-                                      </div>
+                                      <div className="mt-2 text-[13px] tracking-[0.16em] text-fuchsia-300">{t('meshTermUi.expEncryption')}</div>
                                     )}
                                     <div className="mt-3 flex flex-wrap gap-2">
                                       <button
                                         type="button"
                                         onClick={() => runQuickCommand(`messages ${gate.gate_id}`)}
                                         className="border border-cyan-500/20 bg-cyan-500/8 px-3 py-1.5 text-[13px] tracking-[0.18em] text-cyan-300 hover:bg-cyan-500/14"
-                                      >
-                                        THREAD
-                                      </button>
+                                      >{t('meshTermUi.thread')}</button>
                                       <button
                                         type="button"
                                         onClick={() => {
@@ -5508,9 +5468,7 @@ export default function MeshTerminal({ isOpen, launchToken = 0, onClose, onDmCou
                                           setTimeout(() => inputRef.current?.focus(), 40);
                                         }}
                                         className="border border-amber-400/20 bg-amber-400/8 px-3 py-1.5 text-[13px] tracking-[0.18em] text-amber-200 hover:bg-amber-400/14"
-                                      >
-                                        REPLY
-                                      </button>
+                                      >{t('meshTermUi.reply')}</button>
                                       <button
                                         type="button"
                                         onClick={() => runQuickCommand(`rep ${message.nodeId}`)}
@@ -5526,9 +5484,7 @@ export default function MeshTerminal({ isOpen, launchToken = 0, onClose, onDmCou
                                             ? 'border-emerald-400/35 bg-emerald-500/16 text-emerald-100'
                                             : 'border-emerald-500/20 bg-emerald-500/8 text-emerald-300 hover:bg-emerald-500/14'
                                         }`}
-                                      >
-                                        UP
-                                      </button>
+                                      >{t('meshTermUi.up')}</button>
                                       <button
                                         type="button"
                                         onClick={() => runQuickCommand(`vote ${message.nodeId} down ${gate.gate_id}`)}
@@ -5537,9 +5493,7 @@ export default function MeshTerminal({ isOpen, launchToken = 0, onClose, onDmCou
                                             ? 'border-rose-400/35 bg-rose-500/16 text-rose-100'
                                             : 'border-rose-500/20 bg-rose-500/8 text-rose-300 hover:bg-rose-500/14'
                                         }`}
-                                      >
-                                        DOWN
-                                      </button>
+                                      >{t('meshTermUi.down')}</button>
                                     </div>
                                   </div>
                                 ))}
@@ -5651,11 +5605,11 @@ export default function MeshTerminal({ isOpen, launchToken = 0, onClose, onDmCou
                       : 'No obfuscated lane is active yet. Activate Wormhole now and enter the Infonet Commons?'}
                   </div>
                   <div className="mt-4 border border-cyan-500/14 bg-cyan-950/10 px-4 py-3 text-sm leading-6 text-slate-300">
-                    <div className="text-cyan-300">What this does</div>
-                    <div className="mt-2">Wormhole turns on the obfuscated lane for gates and the obfuscated commons.</div>
-                    <div>If a Wormhole identity already exists, it is reused. If one does not exist yet, it is bootstrapped once.</div>
-                    <div>Participant-node sync and public chain hosting stay on the backend node lane.</div>
-                    <div>Public mesh stays public and separate.</div>
+                    <div className="text-cyan-300">{t('meshTermUi.whatThisDoes')}</div>
+                    <div className="mt-2">{t('meshTermUi.wormholeTurnsOn')}</div>
+                    <div>{t('meshTermUi.identityReuse')}</div>
+                    <div>{t('meshTermUi.participantLane2')}</div>
+                    <div>{t('meshTermUi.meshStaysPublic')}</div>
                   </div>
                   {privateLanePromptStatus && (
                     <div
@@ -5688,9 +5642,7 @@ export default function MeshTerminal({ isOpen, launchToken = 0, onClose, onDmCou
                       onClick={dismissPrivateLanePrompt}
                       disabled={privateLanePromptBusy}
                       className="border border-slate-500/20 bg-white/5 px-4 py-2 text-sm tracking-[0.22em] text-slate-300 transition-colors hover:bg-white/8 disabled:cursor-not-allowed disabled:opacity-50"
-                    >
-                      STAY PUBLIC
-                    </button>
+                    >{t('meshTermUi.stayPublic')}</button>
                     {onSettingsClick && (
                       <button
                         type="button"
@@ -5707,9 +5659,7 @@ export default function MeshTerminal({ isOpen, launchToken = 0, onClose, onDmCou
                         }}
                         disabled={privateLanePromptBusy}
                         className="border border-slate-500/20 bg-white/5 px-4 py-2 text-sm tracking-[0.22em] text-slate-400 transition-colors hover:bg-white/8 disabled:cursor-not-allowed disabled:opacity-50"
-                      >
-                        ADVANCED
-                      </button>
+                      >{t('meshTermUi.advanced')}</button>
                     )}
                   </div>
                 </div>
@@ -5720,12 +5670,8 @@ export default function MeshTerminal({ isOpen, launchToken = 0, onClose, onDmCou
             <div className="fixed inset-0 z-[309] bg-black/55 backdrop-blur-[2px]">
               <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-4">
                 <div className="pointer-events-auto w-full max-w-md border border-fuchsia-500/25 bg-black/95 p-5 font-mono shadow-[0_0_40px_rgba(217,70,239,0.12)]">
-                  <div className="text-sm tracking-[0.28em] text-fuchsia-300">
-                    ENTER INFONET COMMONS
-                  </div>
-                  <div className="mt-3 text-[12px] leading-6 text-slate-300">
-                    Gates live behind Wormhole in this build. Enter now?
-                  </div>
+                  <div className="text-sm tracking-[0.28em] text-fuchsia-300">{t('meshTermUi.enterCommons')}</div>
+                  <div className="mt-3 text-[12px] leading-6 text-slate-300">{t('meshTermUi.gatesBehindWormhole')}</div>
                   <div className="mt-3 text-sm leading-5 text-slate-500">
                     {wormholeSecureRequired
                       ? wormholeReadyState
@@ -5738,16 +5684,12 @@ export default function MeshTerminal({ isOpen, launchToken = 0, onClose, onDmCou
                       type="button"
                       onClick={confirmGateAccess}
                       className="border border-fuchsia-500/25 bg-fuchsia-500/10 px-4 py-2 text-sm tracking-[0.22em] text-fuchsia-200 transition-colors hover:bg-fuchsia-500/16"
-                    >
-                      YES
-                    </button>
+                    >{t('meshTermUi.yes')}</button>
                     <button
                       type="button"
                       onClick={denyGateAccess}
                       className="border border-slate-500/20 bg-white/5 px-4 py-2 text-sm tracking-[0.22em] text-slate-300 transition-colors hover:bg-white/8"
-                    >
-                      NO
-                    </button>
+                    >{t('meshTermUi.no')}</button>
                   </div>
                 </div>
               </div>
@@ -5767,9 +5709,7 @@ export default function MeshTerminal({ isOpen, launchToken = 0, onClose, onDmCou
               className="fixed top-0 left-1/2 -translate-x-1/2 z-[305] flex items-center gap-2 rounded-b border border-cyan-800/30 border-t-0 bg-cyan-950/40 px-4 py-1.5 text-cyan-700 transition-colors hover:bg-cyan-950/60 hover:text-cyan-300 hover:border-cyan-500/40"
             >
               <Terminal size={11} className="text-cyan-400" />
-              <span className="text-[11px] font-mono font-bold tracking-[0.22em]">
-                TERMINAL
-              </span>
+              <span className="text-[11px] font-mono font-bold tracking-[0.22em]">{t('meshTermUi.terminal')}</span>
             </motion.button>
           )}
 
@@ -5865,29 +5805,23 @@ export default function MeshTerminal({ isOpen, launchToken = 0, onClose, onDmCou
                         runQuickCommand('inbox');
                       }}
                       className="border border-cyan-500/18 bg-cyan-500/8 px-2.5 py-1 text-[12px] tracking-[0.18em] text-cyan-300 transition-colors hover:bg-cyan-500/14"
-                    >
-                      PRIVATE DM INBOX
-                    </button>
+                    >{t('meshTermUi.privateInbox')}</button>
                     {nodeIdentity && hasSovereignty() && (
                       <span className="border border-cyan-500/20 bg-cyan-500/10 px-2 py-1 text-[12px] tracking-[0.18em] text-cyan-300">
                         {nodeIdentity.nodeId.slice(0, 14)}
                       </span>
                     )}
                     {terminalWriteLockReason && (
-                      <span className="border border-amber-400/25 bg-amber-400/10 px-2 py-1 text-[12px] tracking-[0.18em] text-amber-200">
-                        READ ONLY
-                      </span>
+                      <span className="border border-amber-400/25 bg-amber-400/10 px-2 py-1 text-[12px] tracking-[0.18em] text-amber-200">{t('meshTermUi.readOnly')}</span>
                     )}
                     {busy && (
-                      <span className="border border-fuchsia-500/25 bg-fuchsia-500/10 px-2 py-1 text-[12px] tracking-[0.18em] text-fuchsia-200">
-                        RUNNING
-                      </span>
+                      <span className="border border-fuchsia-500/25 bg-fuchsia-500/10 px-2 py-1 text-[12px] tracking-[0.18em] text-fuchsia-200">{t('meshTermUi.running')}</span>
                     )}
                     <button
                       type="button"
                       onClick={() => setMinimized(true)}
                       className="p-1.5 text-slate-500 transition-colors hover:bg-white/5 hover:text-amber-200"
-                      title="Minimize terminal"
+                      title={t('meshTermUi.minimize')}
                     >
                       <Minus className="h-3.5 w-3.5" />
                     </button>
@@ -5919,39 +5853,23 @@ export default function MeshTerminal({ isOpen, launchToken = 0, onClose, onDmCou
                           <div className="absolute top-1/2 left-0 h-px w-full -translate-y-1/2 bg-cyan-400/20" />
                         </div>
                         <div className="text-sm tracking-[0.38em] text-cyan-300">INFONET</div>
-                        <div className="mt-2 text-[30px] font-semibold leading-none tracking-[0.32em] text-cyan-100">
-                          THE INFONET COMMONS
-                        </div>
-                        <div className="mt-2 text-sm tracking-[0.28em] text-fuchsia-300">
-                          OPSINT DECK · COMMONS NODE
-                        </div>
-                        <div className="mt-4 max-w-[760px] text-[11px] leading-6 text-slate-400">
-                          Experimental operator deck for encrypted gates, mesh comms, dossiers, prediction markets, and live intel routing.
-                        </div>
+                        <div className="mt-2 text-[30px] font-semibold leading-none tracking-[0.32em] text-cyan-100">{t('meshTermUi.infonetCommons')}</div>
+                        <div className="mt-2 text-sm tracking-[0.28em] text-fuchsia-300">{t('meshTermUi.opsintDeck')}</div>
+                        <div className="mt-4 max-w-[760px] text-[11px] leading-6 text-slate-400">{t('meshTermUi.deckIntro')}</div>
                       </div>
 
                       <div className="mt-5 grid w-full gap-2 text-[13px] font-mono md:grid-cols-4">
-                        <div className="border border-cyan-500/20 bg-cyan-500/8 px-3 py-2 text-cyan-300">
-                          INFONET · experimental encryption
-                        </div>
-                        <div className="border border-emerald-500/20 bg-emerald-500/8 px-3 py-2 text-emerald-300">
-                          MESH · public / observable
-                        </div>
-                        <div className="border border-fuchsia-500/20 bg-fuchsia-500/8 px-3 py-2 text-fuchsia-300">
-                          GATES · experimental encryption
-                        </div>
-                        <div className="border border-amber-400/20 bg-amber-400/8 px-3 py-2 text-amber-200">
-                          COMMANDS · type or click to launch
-                        </div>
+                        <div className="border border-cyan-500/20 bg-cyan-500/8 px-3 py-2 text-cyan-300">{t('meshTermUi.infonetExp')}</div>
+                        <div className="border border-emerald-500/20 bg-emerald-500/8 px-3 py-2 text-emerald-300">{t('meshTermUi.meshPublic')}</div>
+                        <div className="border border-fuchsia-500/20 bg-fuchsia-500/8 px-3 py-2 text-fuchsia-300">{t('meshTermUi.gatesExp')}</div>
+                        <div className="border border-amber-400/20 bg-amber-400/8 px-3 py-2 text-amber-200">{t('meshTermUi.commandsHint')}</div>
                       </div>
 
                       <div className="mt-5 grid gap-3 xl:grid-cols-[1.45fr_1fr]">
                         <div className="border border-cyan-500/16 bg-black/40 px-4 py-3">
                           <div className="flex items-center justify-between gap-3">
                             <div>
-                              <div className="text-[13px] tracking-[0.24em] text-cyan-300">
-                                PARTICIPANT NODE
-                              </div>
+                              <div className="text-[13px] tracking-[0.24em] text-cyan-300">{t('meshTermUi.participantNode')}</div>
                               <div className="mt-1 text-sm leading-5 text-slate-400">
                                 Backend bootstrap is configured; the participant node syncs the testnet seed over the private seed lane.
                               </div>
@@ -5963,7 +5881,7 @@ export default function MeshTerminal({ isOpen, launchToken = 0, onClose, onDmCou
 
                           <div className="mt-3 grid gap-2 md:grid-cols-3 text-[13px] font-mono">
                             <div className="border border-emerald-500/20 bg-emerald-500/8 px-3 py-2 text-emerald-200">
-                              <div className="text-[12px] tracking-[0.2em] text-emerald-300">CHAIN</div>
+                              <div className="text-[12px] tracking-[0.2em] text-emerald-300">{t('meshTermUi.chain')}</div>
                               <div className="mt-1 text-[13px] text-emerald-100">
                                 {shortNodeHash(infonetNodeStatus?.head_hash, 18)}
                               </div>
@@ -5972,7 +5890,7 @@ export default function MeshTerminal({ isOpen, launchToken = 0, onClose, onDmCou
                               </div>
                             </div>
                             <div className="border border-cyan-500/20 bg-cyan-500/8 px-3 py-2 text-cyan-200">
-                              <div className="text-[12px] tracking-[0.2em] text-cyan-300">PEERS</div>
+                              <div className="text-[12px] tracking-[0.2em] text-cyan-300">{t('meshTermUi.peers')}</div>
                               <div className="mt-1 text-[13px] text-cyan-100">
                                 {Number(infonetNodeStatus?.bootstrap?.sync_peer_count || 0)} sync
                               </div>
@@ -5981,7 +5899,7 @@ export default function MeshTerminal({ isOpen, launchToken = 0, onClose, onDmCou
                               </div>
                             </div>
                             <div className="border border-fuchsia-500/20 bg-fuchsia-500/8 px-3 py-2 text-fuchsia-200">
-                              <div className="text-[12px] tracking-[0.2em] text-fuchsia-300">SYNC LOOP</div>
+                              <div className="text-[12px] tracking-[0.2em] text-fuchsia-300">{t('meshTermUi.syncLoop')}</div>
                               <div className="mt-1 text-[13px] text-fuchsia-100">{nodeSyncLabel}</div>
                               <div className="mt-1 text-[12px] text-fuchsia-200/70">
                                 next {formatNodeTime(infonetNodeStatus?.sync_runtime?.next_sync_due_at)}
@@ -5991,11 +5909,11 @@ export default function MeshTerminal({ isOpen, launchToken = 0, onClose, onDmCou
 
                           <div className="mt-3 border border-cyan-500/12 bg-cyan-950/8 px-3 py-2 text-[13px] font-mono leading-[1.65] text-slate-300">
                             <div className="flex items-center justify-between gap-3">
-                              <span className="text-cyan-300">Bootstrap</span>
+                              <span className="text-cyan-300">{t('meshTermUi.bootstrap')}</span>
                               <span className="text-right text-slate-400">{nodeBootstrapLabel}</span>
                             </div>
                             <div className="mt-1 flex items-center justify-between gap-3">
-                              <span className="text-cyan-300">Last peer</span>
+                              <span className="text-cyan-300">{t('meshTermUi.lastPeer')}</span>
                               <span className="text-right text-slate-400">
                                 {summarizeNodePeer(infonetNodeStatus?.sync_runtime?.last_peer_url)}
                               </span>
@@ -6007,15 +5925,9 @@ export default function MeshTerminal({ isOpen, launchToken = 0, onClose, onDmCou
                         </div>
 
                         <div className="border border-amber-400/16 bg-amber-400/6 px-4 py-3 text-sm leading-6 text-amber-100/85">
-                          <div className="text-[13px] font-mono tracking-[0.24em] text-amber-300">
-                            PRIVATE SEED LANE
-                          </div>
-                        <div className="mt-2">
-                          Participant-node bootstrap, sync, and public chain hosting use the backend private seed lane.
-                        </div>
-                        <div className="mt-2 text-amber-200/75">
-                          Turn Wormhole on for gates, obfuscated inbox, and the stronger obfuscated lane only.
-                        </div>
+                          <div className="text-[13px] font-mono tracking-[0.24em] text-amber-300">{t('meshTermUi.privateSeedLane')}</div>
+                        <div className="mt-2">{t('meshTermUi.participantLane')}</div>
+                        <div className="mt-2 text-amber-200/75">{t('meshTermUi.wormholeOnlyFor')}</div>
                         <div className="mt-3 border border-amber-400/16 bg-black/20 px-3 py-2 text-[13px] font-mono leading-[1.65] text-amber-100/80">
                           obfuscated lane now: {privateLaneLabel}
                         </div>
@@ -6060,10 +5972,10 @@ export default function MeshTerminal({ isOpen, launchToken = 0, onClose, onDmCou
                 <div className="border-t border-cyan-500/15 bg-[linear-gradient(180deg,rgba(7,11,15,0.98),rgba(5,8,12,0.98))] px-4 py-3">
                   <div className="mb-2 flex items-center justify-between text-[13px] font-mono tracking-[0.22em]">
                     <div className="flex items-center gap-3">
-                      <span className="text-cyan-300">COMMAND LINE</span>
-                      <span className="text-emerald-300">MESH / RADIO</span>
-                      <span className="text-fuchsia-300">GATES / COMMONS</span>
-                      <span className="text-amber-200">OPS / DOSSIER</span>
+                      <span className="text-cyan-300">{t('meshTermUi.commandLine')}</span>
+                      <span className="text-emerald-300">{t('meshTermUi.meshRadio')}</span>
+                      <span className="text-fuchsia-300">{t('meshTermUi.gatesCommons')}</span>
+                      <span className="text-amber-200">{t('meshTermUi.opsDossier')}</span>
                       {activeGateComposeId && (
                         <span className="border border-fuchsia-500/20 bg-fuchsia-500/8 px-2 py-1 text-[12px] tracking-[0.16em] text-fuchsia-200">
                           POSTING TO g/{activeGateComposeId}

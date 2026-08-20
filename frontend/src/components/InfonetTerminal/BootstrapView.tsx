@@ -16,6 +16,7 @@ import {
   type InfonetNodeStatusSnapshot,
 } from '@/mesh/controlPlaneStatusClient';
 import { useSignAndAppend } from '@/hooks/useSignAndAppend';
+import { useTranslation } from '@/i18n';
 
 interface BootstrapViewProps {
   marketId?: string;
@@ -23,6 +24,7 @@ interface BootstrapViewProps {
 }
 
 export default function BootstrapView({ marketId, onBack }: BootstrapViewProps) {
+  const { t } = useTranslation();
   const [status, setStatus] = useState<InfonetStatus | null>(null);
   const [market, setMarket] = useState<BootstrapMarketState | null>(null);
   const [nodeStatus, setNodeStatus] = useState<InfonetNodeStatusSnapshot | null>(null);
@@ -110,11 +112,9 @@ export default function BootstrapView({ marketId, onBack }: BootstrapViewProps) 
     <div className="h-full flex flex-col overflow-hidden">
       <div className="flex items-center justify-between border-b border-gray-800/50 pb-3 mb-4 shrink-0">
         <button onClick={onBack} className="flex items-center text-cyan-400 hover:text-cyan-300 text-sm">
-          <ChevronLeft size={14} className="mr-1" /> BACK
-        </button>
+          <ChevronLeft size={14} className="mr-1" />{t('infonetUi.back')}</button>
         <div className="text-sm text-cyan-400 font-bold uppercase tracking-widest flex items-center gap-2">
-          <Cpu size={16} /> BOOTSTRAP MODE
-        </div>
+          <Cpu size={16} />{t('infonetUi.bootstrapMode')}</div>
         <button onClick={() => void reload()} disabled={loading} className="text-xs text-gray-500 hover:text-cyan-400 disabled:opacity-30">
           {loading ? <Loader size={12} className="animate-spin" /> : 'REFRESH'}
         </button>
@@ -141,8 +141,7 @@ export default function BootstrapView({ marketId, onBack }: BootstrapViewProps) 
         <div className="border border-cyan-900/50 bg-cyan-950/10 p-3">
           <div className="flex items-center justify-between gap-3 mb-3">
             <div className="text-xs uppercase tracking-wider text-cyan-400 flex items-center gap-2">
-              <Server size={14} /> Network Seed
-            </div>
+              <Server size={14} />{t('infonetUi.networkSeed')}</div>
             <button
               type="button"
               onClick={() => void reload()}
@@ -154,26 +153,26 @@ export default function BootstrapView({ marketId, onBack }: BootstrapViewProps) 
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-2 text-xs">
             <div>
-              <div className="text-gray-500">Transport</div>
+              <div className="text-gray-500">{t('infonetUi.transport')}</div>
               <div className="text-cyan-300 font-mono break-all">
                 {privateTransportRequired ? 'ONION / RNS ONLY' : 'CLEARNET DEV OVERRIDE'}
               </div>
             </div>
             <div>
-              <div className="text-gray-500">Local Node</div>
+              <div className="text-gray-500">{t('infonetUi.localNode')}</div>
               <div className={nodeEnabled ? 'text-green-400' : 'text-gray-500'}>
                 {nodeEnabled ? `${nodeMode} ONLINE` : `${nodeMode} OFF`}
               </div>
             </div>
             <div>
-              <div className="text-gray-500">Sync Path</div>
+              <div className="text-gray-500">{t('infonetUi.syncPath')}</div>
               <div className="text-white font-mono">
                 {syncPeerCount} peers / {seedPeerCount} seeds
                 {swarmSyncPeerCount > 0 ? ` (${swarmSyncPeerCount} swarm)` : ''}
               </div>
             </div>
             <div>
-              <div className="text-gray-500">Swarm Manifest</div>
+              <div className="text-gray-500">{t('infonetUi.swarmManifest')}</div>
               <div className={swarmPullOk || manifestLoaded ? 'text-green-400' : 'text-amber-400'}>
                 {swarmPullOk
                   ? `LIVE (${Number(swarmPull?.merged_peer_count || swarmPull?.peer_count || 0)} peers)`
@@ -215,20 +214,20 @@ export default function BootstrapView({ marketId, onBack }: BootstrapViewProps) 
 
         {status && (
           <div className="border border-gray-800 bg-black/40 p-3">
-            <div className="text-xs uppercase tracking-wider text-cyan-400 mb-2">Network Ramp</div>
+            <div className="text-xs uppercase tracking-wider text-cyan-400 mb-2">{t('infonetUi.networkRamp')}</div>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-2 text-xs">
               <div>
-                <div className="text-gray-500">Distinct Nodes</div>
+                <div className="text-gray-500">{t('infonetUi.distinctNodes')}</div>
                 <div className="text-white font-mono text-lg">{status.ramp.node_count}</div>
               </div>
               <div>
-                <div className="text-gray-500">Bootstrap Resolution</div>
+                <div className="text-gray-500">{t('infonetUi.bootstrapResolution')}</div>
                 <div className={status.ramp.bootstrap_resolution_active ? 'text-green-400' : 'text-gray-500'}>
                   {status.ramp.bootstrap_resolution_active ? 'ACTIVE' : 'TRANSITIONED'}
                 </div>
               </div>
               <div>
-                <div className="text-gray-500">Staked Resolution</div>
+                <div className="text-gray-500">{t('infonetUi.stakedResolution')}</div>
                 <div className={status.ramp.staked_resolution_active ? 'text-green-400' : 'text-gray-500'}>
                   {status.ramp.staked_resolution_active ? 'ACTIVE' : 'LOCKED'}
                 </div>
@@ -240,7 +239,7 @@ export default function BootstrapView({ marketId, onBack }: BootstrapViewProps) 
                 </div>
               </div>
               <div>
-                <div className="text-gray-500">Upgrade Governance</div>
+                <div className="text-gray-500">{t('infonetUi.upgradeGovernance')}</div>
                 <div className={status.ramp.upgrade_governance_active ? 'text-green-400' : 'text-gray-500'}>
                   {status.ramp.upgrade_governance_active ? 'ACTIVE' : 'LOCKED'}
                 </div>
@@ -257,32 +256,29 @@ export default function BootstrapView({ marketId, onBack }: BootstrapViewProps) 
 
         {market && (
           <div className="border border-gray-800 bg-black/40 p-3">
-            <div className="text-xs uppercase tracking-wider text-cyan-400 mb-2">
-              Market: <span className="font-mono text-white">{market.market_id}</span>
+            <div className="text-xs uppercase tracking-wider text-cyan-400 mb-2">{t('infonetUi.market')}<span className="font-mono text-white">{market.market_id}</span>
             </div>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs mb-3">
               <div>
-                <div className="text-gray-500">YES votes</div>
+                <div className="text-gray-500">{t('infonetUi.yesVotes')}</div>
                 <div className="text-green-400 font-mono text-lg">{market.tally.yes}</div>
               </div>
               <div>
-                <div className="text-gray-500">NO votes</div>
+                <div className="text-gray-500">{t('infonetUi.noVotes')}</div>
                 <div className="text-red-400 font-mono text-lg">{market.tally.no}</div>
               </div>
               <div>
-                <div className="text-gray-500">Total Eligible</div>
+                <div className="text-gray-500">{t('infonetUi.totalEligible')}</div>
                 <div className="text-white font-mono text-lg">{market.tally.total_eligible}</div>
               </div>
               <div>
-                <div className="text-gray-500">Min Required</div>
+                <div className="text-gray-500">{t('infonetUi.minRequired')}</div>
                 <div className="text-gray-300 font-mono text-lg">{market.tally.min_market_participants}</div>
               </div>
             </div>
 
             <div className="border border-cyan-900/50 bg-cyan-900/10 p-2 mb-3 text-xs">
-              <div className="text-cyan-400 font-bold uppercase tracking-wider mb-2">
-                Cast Bootstrap Vote
-              </div>
+              <div className="text-cyan-400 font-bold uppercase tracking-wider mb-2">{t('infonetUi.castBootstrapVote')}</div>
               <div className="text-gray-500 mb-2">
                 Eligibility: identity age ≥{' '}
                 {status ? '3 days' : 'configured threshold'}{' '}
@@ -295,8 +291,8 @@ export default function BootstrapView({ marketId, onBack }: BootstrapViewProps) 
                 <select
                   value={voteSide}
                   onChange={(e) => setVoteSide(e.target.value as 'yes' | 'no')}
-                  title="Bootstrap vote side"
-                  aria-label="Bootstrap vote side"
+                  title={t('infonetUi.bootstrapVoteSide')}
+                  aria-label={t('infonetUi.bootstrapVoteSide')}
                   className="bg-black/60 border border-gray-700 px-2 py-1 text-white font-mono"
                 >
                   <option value="yes">YES</option>
@@ -328,7 +324,7 @@ export default function BootstrapView({ marketId, onBack }: BootstrapViewProps) 
               )}
             </div>
 
-            <div className="text-xs uppercase tracking-wider text-gray-500 mb-2">All Submitted Votes</div>
+            <div className="text-xs uppercase tracking-wider text-gray-500 mb-2">{t('infonetUi.allVotes')}</div>
             <div className="space-y-1 max-h-64 overflow-y-auto">
               {market.votes.map((v) => (
                 <div key={v.node_id} className="flex items-center justify-between gap-2 text-xs border-b border-gray-800/30 py-1">
@@ -351,10 +347,7 @@ export default function BootstrapView({ marketId, onBack }: BootstrapViewProps) 
         )}
 
         {!marketId && (
-          <div className="border border-gray-800 bg-black/40 p-6 text-center text-xs text-gray-500">
-            Open a bootstrap-indexed market from the Markets view to see its
-            eligible-node-one-vote tally here.
-          </div>
+          <div className="border border-gray-800 bg-black/40 p-6 text-center text-xs text-gray-500">{t('infonetUi.openBootstrapMarket')}</div>
         )}
       </div>
     </div>

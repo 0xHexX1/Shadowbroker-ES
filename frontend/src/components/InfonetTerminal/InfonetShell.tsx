@@ -26,6 +26,7 @@ import ResolutionView from './ResolutionView';
 import GateShutdownView from './GateShutdownView';
 import BootstrapView from './BootstrapView';
 import FunctionKeyView from './FunctionKeyView';
+import { useTranslation } from '@/i18n';
 
 
 const ASCII_HEADER = `
@@ -154,6 +155,7 @@ export default function InfonetShell({
   onOpenLiveGate,
   onOpenDeadDrop,
 }: InfonetShellProps) {
+  const { t } = useTranslation();
   const [input, setInput] = useState('');
   const [history, setHistory] = useState<CommandHistory[]>([]);
   const [isBooting, setIsBooting] = useState(true);
@@ -314,9 +316,7 @@ export default function InfonetShell({
           : 'text-gray-400'
       }
     >
-      <p className={`${variant === 'landing' ? 'text-[11px]' : ''} text-gray-400 uppercase tracking-[0.18em]`}>
-        AVAILABLE OBFUSCATED GATES:
-      </p>
+      <p className={`${variant === 'landing' ? 'text-[11px]' : ''} text-gray-400 uppercase tracking-[0.18em]`}>{t('infonetUi.availableGates')}</p>
       <div className={`grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 ${variant === 'landing' ? 'gap-x-8 gap-y-1.5 mt-2' : 'gap-2 mt-2'}`}>
         {GATES.map(gate => (
           <button
@@ -373,9 +373,7 @@ export default function InfonetShell({
           setHistory(prev => [...prev, {
             command: options.commandLabel,
             output: (
-              <span className="text-red-400">
-                ERR: The obfuscated lane is taking too long to come online. It is still warming up in the background.
-              </span>
+              <span className="text-red-400">{t('infonetUi.errLaneSlow')}</span>
             ),
           }]);
           return;
@@ -399,7 +397,7 @@ export default function InfonetShell({
       }
       if (!pendingGate) {
         setInputMode('normal');
-        output = <span className="text-red-400">ERR: No pending gate launch target.</span>;
+        output = <span className="text-red-400">{t('infonetUi.errNoGate')}</span>;
         setHistory(prev => [...prev, { command: cmd, output }]);
         return;
       }
@@ -478,7 +476,7 @@ export default function InfonetShell({
     if (trimmedCmd === 'help') {
       output = (
         <div className="text-gray-400">
-          <p>AVAILABLE COMMANDS:</p>
+          <p>{t('infonetUi.availableCommands')}</p>
           <ul className="list-disc list-inside ml-2 mt-1">
             <li><span className="text-gray-300 font-bold">help</span> - Display this message</li>
             <li><span className="text-gray-300 font-bold">clear</span> - Clear terminal output</li>
@@ -565,17 +563,17 @@ export default function InfonetShell({
     } else if (trimmedCmd === 'mesh') {
       output = (
         <div className="text-gray-400">
-          <p>SYNCING PUBLIC MESH LEDGER...</p>
+          <p>{t('infonetUi.syncingLedger')}</p>
           <p className="text-gray-500 mt-1">Block: #894921 | Hash: 0x9f8a...2b1c</p>
           <p className="text-gray-500">Block: #894920 | Hash: 0x3e1d...9a4f</p>
           <p className="text-gray-500">Block: #894919 | Hash: 0x7c2b...1e8d</p>
-          <p className="text-green-400 mt-2">Ledger synchronized.</p>
+          <p className="text-green-400 mt-2">{t('infonetUi.ledgerSynced')}</p>
         </div>
       );
     } else if (trimmedCmd === 'radio') {
       output = (
         <div className="text-gray-400">
-          <p className="flex items-center"><Radio size={14} className="mr-2 animate-pulse text-red-400" /> SCANNING FREQUENCIES...</p>
+          <p className="flex items-center"><Radio size={14} className="mr-2 animate-pulse text-red-400" />{t('infonetUi.scanning')}</p>
           <p className="text-gray-500 mt-1">144.390 MHz - APRS traffic detected</p>
           <p className="text-gray-500">462.562 MHz - Encrypted burst</p>
           <p className="text-gray-500">8.992 MHz - EAM broadcast intercepted</p>
@@ -584,8 +582,8 @@ export default function InfonetShell({
     } else if (trimmedCmd === 'wormhole') {
       output = (
         <div className="text-gray-400">
-          <p>OBFUSCATED LANE STATUS:</p>
-          <p className="text-gray-500 mt-1">Status: <span className="text-green-400">ONLINE</span></p>
+          <p>{t('infonetUi.laneStatus')}</p>
+          <p className="text-gray-500 mt-1">{t('infonetUi.status')}<span className="text-green-400">{t('infonetUi.online')}</span></p>
           <p className="text-gray-500">Active Tunnels: 3</p>
           <p className="text-gray-500 mt-2">Use <span className="text-gray-300 font-bold">join [gate]</span> to open an obfuscated gate room.</p>
         </div>
@@ -688,9 +686,7 @@ export default function InfonetShell({
               className="w-full mb-6 text-left border border-emerald-500/30 bg-emerald-950/10 hover:bg-emerald-950/20 px-4 py-3 transition-colors"
             >
               <div className="flex items-center gap-2 text-emerald-300 text-xs tracking-[0.2em] uppercase font-bold">
-                <Mail size={14} />
-                Secure Messages — Quick Connect
-              </div>
+                <Mail size={14} />{t('infonetUi.secureQuickConnect')}</div>
               <p className="mt-2 text-sm text-gray-400 leading-relaxed">
                 Message someone on the fleet in three steps: copy your short address (or ask for theirs),
                 paste it in Secure Messages, tap Send Request — they tap Accept. No terminal commands.
@@ -707,7 +703,7 @@ export default function InfonetShell({
                   {ASCII_HEADER}
                 </pre>
                 <div className="text-gray-400/80 text-center mt-4">
-                  <p>Welcome to Infonet. Type <span className="text-green-400 font-bold">&apos;help&apos;</span> to see available commands.</p>
+                  <p>{t('infonetUi.welcome')}<span className="text-green-400 font-bold">&apos;help&apos;</span> to see available commands.</p>
                   <p>Type <span className="text-green-400 font-bold">&apos;gates&apos;</span> or <span className="text-green-400 font-bold">g/</span> to view available chatrooms.</p>
                 </div>
                 <NetworkStats />
@@ -742,8 +738,7 @@ export default function InfonetShell({
           {/* Input Area */}
           <div className="shrink-0 pt-4 mt-2 border-t border-gray-800/50 z-10 relative">
             {searchMatch && input.length > 2 && (
-              <div className="absolute bottom-full left-0 mb-2 bg-[#0a0a0a] border border-gray-800 p-2 text-xs text-gray-400 z-20">
-                Jump to: <span className="text-white font-bold">g/{searchMatch}</span> [Press Tab to autocomplete, Enter to join]
+              <div className="absolute bottom-full left-0 mb-2 bg-[#0a0a0a] border border-gray-800 p-2 text-xs text-gray-400 z-20">{t('infonetUi.jumpTo')}<span className="text-white font-bold">g/{searchMatch}</span> [Press Tab to autocomplete, Enter to join]
               </div>
             )}
             <div className="flex items-center max-w-full">
@@ -855,7 +850,7 @@ export default function InfonetShell({
             <div className="flex items-center justify-between px-4 py-2 border-b border-cyan-900/40 bg-cyan-950/20">
               <div className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse shadow-[0_0_6px_rgba(245,158,11,0.6)]" />
-                <span className="text-[13px] tracking-[0.3em] text-amber-400/80 uppercase">System Notice</span>
+                <span className="text-[13px] tracking-[0.3em] text-amber-400/80 uppercase">{t('infonetUi.systemNotice')}</span>
               </div>
               <button
                 onClick={() => setComingSoonModule(null)}
@@ -891,9 +886,7 @@ export default function InfonetShell({
                 <button
                   onClick={() => setComingSoonModule(null)}
                   className="px-4 py-1.5 border border-cyan-900/50 bg-cyan-950/20 text-cyan-400 text-sm tracking-[0.2em] uppercase hover:bg-cyan-900/30 hover:border-cyan-500/40 transition-all"
-                >
-                  Acknowledged
-                </button>
+                >{t('infonetUi.acknowledged')}</button>
               </div>
             </div>
           </div>

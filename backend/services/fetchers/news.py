@@ -350,6 +350,14 @@ def fetch_news():
         logger.warning(f"Threat level computation failed: {e}")
         threat_level = {"score": 0, "level": "GREEN", "color": "#22c55e", "drivers": []}
 
+    # Localized headlines (opt-in via NEWS_TRANSLATE_TARGET). Adds
+    # title_translated alongside the original title; never replaces it.
+    try:
+        from services.news_translate import apply_news_translations
+        apply_news_translations(news_items)
+    except Exception as e:
+        logger.warning(f"News translation failed (news still usable): {e}")
+
     with _data_lock:
         latest_data['news'] = news_items
         latest_data['threat_level'] = threat_level

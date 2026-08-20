@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from '@/lib/motion';
 import type { WatchlistEntry } from '@/hooks/useWatchlist';
 import { Eye, X, Trash2, ChevronUp, ChevronDown, Crosshair } from 'lucide-react';
+import { useTranslation } from '@/i18n';
 
 function getTypeIcon(type: string) {
   switch (type) {
@@ -36,6 +37,7 @@ export default function WatchlistWidget({
   onClear: () => void;
   onFlyTo?: (lat: number, lng: number) => void;
 }) {
+  const { t } = useTranslation();
   const [expanded, setExpanded] = useState(false);
 
   if (items.length === 0) return null;
@@ -58,13 +60,11 @@ export default function WatchlistWidget({
           >
             {/* Header */}
             <div className="flex items-center justify-between px-3 py-2 border-b border-[var(--border-primary)]">
-              <span className="text-[10px] font-mono tracking-[0.2em] text-[var(--text-heading)] font-bold">
-                WATCHLIST
-              </span>
+              <span className="text-[10px] font-mono tracking-[0.2em] text-[var(--text-heading)] font-bold">{t('commonUi.watchlist')}</span>
               <button
                 onClick={onClear}
                 className="text-[var(--text-muted)] hover:text-red-400 transition-colors"
-                title="Clear all"
+                title={t('commonUi.clearAll')}
               >
                 <Trash2 size={12} />
               </button>
@@ -104,7 +104,7 @@ export default function WatchlistWidget({
                       onFlyTo?.(item.lat, item.lng);
                     }}
                     className="text-[var(--text-muted)] hover:text-cyan-400 transition-colors opacity-0 group-hover:opacity-100 flex-shrink-0"
-                    title="Fly to"
+                    title={t('commonUi.flyTo')}
                   >
                     <Crosshair size={12} />
                   </button>
@@ -116,7 +116,7 @@ export default function WatchlistWidget({
                       onRemove(item.id);
                     }}
                     className="text-[var(--text-muted)] hover:text-red-400 transition-colors opacity-0 group-hover:opacity-100 flex-shrink-0"
-                    title="Remove"
+                    title={t('commonUi.remove')}
                   >
                     <X size={12} />
                   </button>

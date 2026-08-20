@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import AgentShellPanel from './AgentShellPanel';
+import { useTranslation } from '@/i18n';
 import InfonetTerminalPanel from './InfonetTerminalPanel';
 import {
   INFONET_FLYOUT_MIN_HEIGHT,
@@ -101,6 +102,7 @@ function describeGateCompatReason(reason: string, gateId: string): string {
 // NO direct trust-mutating imports — all mutations go through the hook.
 
 const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
+  const { t } = useTranslation();
   const panelBoxRef = useRef<HTMLDivElement>(null);
   const [shellExpanded, setShellExpanded] = useState(false);
   const [shellFlyout, setShellFlyout] = useState<MeshChatFlyoutRect | null>(null);
@@ -562,9 +564,7 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
         >
           <div className="flex items-center gap-2">
             <Antenna size={16} className="text-cyan-400" />
-            <span className="text-[12px] text-cyan-400 font-mono tracking-widest font-bold">
-              MESHTASTIC CHAT
-            </span>
+            <span className="text-[12px] text-cyan-400 font-mono tracking-widest font-bold">{t('meshChatUi.meshtasticChat')}</span>
             {totalDmNotify > 0 && (
               <span className="text-[11px] font-mono px-1.5 py-0.5 bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 flex items-center gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-[blink_1s_step-end_infinite]" />
@@ -618,17 +618,14 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
                   setIdentityWizardOpen(true);
                 }}
                 className="px-3 flex items-center justify-center border-b border-cyan-900/20 text-[var(--text-muted)] hover:text-cyan-400 hover:bg-cyan-950/30 transition-colors"
-                title="Identity and OPSEC setup"
+                title={t('meshChatUi.identityOpsec')}
               >
                 <UserPlus size={11} />
               </button>
             </div>
 
             {privacyProfile === 'high' && !wormholeEnabled && activeTab !== 'dms' && activeTab !== 'infonet' && (
-              <div className="px-3 py-2 text-sm font-mono text-red-400/90 border-b border-red-900/30 bg-red-950/20 leading-[1.65] shrink-0">
-                High Privacy is ON but Wormhole is OFF. Private messaging is blocked until
-                Wormhole is enabled.
-              </div>
+              <div className="px-3 py-2 text-sm font-mono text-red-400/90 border-b border-red-900/30 bg-red-950/20 leading-[1.65] shrink-0">{t('meshChatUi.highPrivacyBlocked')}</div>
             )}
 
             {activeTab !== 'dms' && activeTab !== 'infonet' && activeTab !== 'meshtastic' && wormholeEnabled && !wormholeReadyState && (
@@ -663,17 +660,14 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
             {/* No identity warning */}
             {shouldShowIdentityWarning && activeTab !== 'dms' && activeTab !== 'infonet' && (
               <div className="px-3 py-2 text-sm font-mono text-yellow-500/80 border-b border-yellow-900/20 bg-yellow-950/10 leading-[1.65] shrink-0">
-                <Lock size={9} className="inline mr-1" />
-                Run <span className="text-cyan-400">connect</span> in MeshTerminal first, or open
+                <Lock size={9} className="inline mr-1" />{t('meshChatUi.run')}<span className="text-cyan-400">connect</span> in MeshTerminal first, or open
                 <button
                   onClick={() => {
                     setIdentityWizardStatus(null);
                     setIdentityWizardOpen(true);
                   }}
                   className="ml-1 text-cyan-400 hover:text-cyan-300 underline underline-offset-2"
-                >
-                  IDENTITY SETUP
-                </button>
+                >{t('meshChatUi.identitySetup')}</button>
               </div>
             )}
 
@@ -722,7 +716,7 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
                     <select
                       value={meshRegion}
                       onChange={(e) => setMeshRegion(e.target.value)}
-                      title="Meshtastic MQTT root"
+                      title={t('meshChatUi.mqttRoot')}
                       className="bg-[var(--bg-secondary)]/50 border border-[var(--border-primary)] text-[12px] font-mono text-cyan-300 px-2 py-1 outline-none focus:border-cyan-700/50"
                       style={{ width: '132px' }}
                     >
@@ -753,9 +747,7 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
                             ? 'border-green-500/40 text-green-300 bg-green-950/30'
                             : 'border-[var(--border-primary)]/40 text-[var(--text-muted)] hover:text-green-300'
                         }`}
-                      >
-                        CHANNEL
-                      </button>
+                      >{t('meshChatUi.channel')}</button>
                       <button
                         onClick={() => setMeshView('inbox')}
                         className={`px-2 py-0.5 text-[11px] font-mono tracking-wider border transition-colors ${
@@ -763,9 +755,7 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
                             ? 'border-amber-500/40 text-amber-300 bg-amber-950/20'
                             : 'border-[var(--border-primary)]/40 text-[var(--text-muted)] hover:text-amber-300'
                         }`}
-                      >
-                        INBOX
-                      </button>
+                      >{t('meshChatUi.inbox')}</button>
                       <button
                         onClick={() => setMeshView('settings')}
                         className={`px-2 py-0.5 text-[11px] font-mono tracking-wider border transition-colors ${
@@ -773,9 +763,7 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
                             ? 'border-cyan-500/40 text-cyan-300 bg-cyan-950/20'
                             : 'border-[var(--border-primary)]/40 text-[var(--text-muted)] hover:text-cyan-300'
                         }`}
-                      >
-                        SETTINGS
-                      </button>
+                      >{t('meshChatUi.settings')}</button>
                       <button
                         onClick={() => {
                           setMeshAddressDraft(meshDirectTarget || '');
@@ -786,22 +774,20 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
                             ? 'border-green-500/40 text-green-200 bg-green-950/25'
                             : 'border-[var(--border-primary)]/40 text-[var(--text-muted)] hover:text-green-300'
                         }`}
-                      >
-                        MESSAGE
-                      </button>
+                      >{t('meshChatUi.message')}</button>
                     </div>
                   </div>
                   <div className="flex-1 overflow-y-auto styled-scrollbar px-3 py-1.5 border-l-2 border-cyan-800/25">
                     {meshView === 'message' && (
                       <div className="space-y-2 py-1 text-[11px] font-mono">
                         <div className="border border-green-700/35 bg-green-950/10 p-2">
-                          <div className="text-green-300 tracking-[0.18em]">DIRECT MESHTASTIC MESSAGE</div>
+                          <div className="text-green-300 tracking-[0.18em]">{t('meshChatUi.directMessage')}</div>
                           <div className="mt-1 text-[10px] text-[var(--text-muted)] leading-[1.5]">
                             Enter a public Meshtastic node address. Direct MQTT publishes are public/degraded and depend on the target mesh hearing the broker bridge.
                           </div>
                         </div>
                         <label className="block space-y-1">
-                          <span className="text-[var(--text-muted)]">NODE ADDRESS</span>
+                          <span className="text-[var(--text-muted)]">{t('meshChatUi.nodeAddress')}</span>
                           <input
                             value={meshAddressDraft}
                             onChange={(e) => setMeshAddressDraft(e.target.value)}
@@ -819,9 +805,7 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
                           <button
                             onClick={handleMeshDirectTargetSubmit}
                             className="border border-green-600/45 bg-green-950/20 px-2 py-1.5 text-green-300 hover:bg-green-950/35"
-                          >
-                            USE ADDRESS
-                          </button>
+                          >{t('meshChatUi.useAddress')}</button>
                           <button
                             onClick={() => {
                               setMeshDirectTarget('');
@@ -830,9 +814,7 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
                               window.setTimeout(() => inputRef.current?.focus(), 0);
                             }}
                             className="border border-cyan-700/40 bg-cyan-950/15 px-2 py-1.5 text-cyan-300 hover:bg-cyan-950/25"
-                          >
-                            BROADCAST
-                          </button>
+                          >{t('meshChatUi.broadcast')}</button>
                         </div>
                         {meshDirectTarget && (
                           <div className="border border-amber-600/30 bg-amber-950/10 p-2 text-amber-200/85 leading-[1.5]">
@@ -846,10 +828,8 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
                         <div className="border border-cyan-800/35 bg-cyan-950/10 p-2">
                           <div className="flex items-center justify-between gap-2">
                             <div>
-                              <div className="text-cyan-300 tracking-[0.18em]">MESHTASTIC MQTT</div>
-                              <div className="mt-1 text-[10px] text-[var(--text-muted)] leading-[1.5]">
-                                Meshtastic MQTT is separate from Wormhole. Turning MQTT on disables the private Wormhole lane for Meshtastic Chat.
-                              </div>
+                              <div className="text-cyan-300 tracking-[0.18em]">{t('meshChatUi.meshtasticMqtt')}</div>
+                              <div className="mt-1 text-[10px] text-[var(--text-muted)] leading-[1.5]">{t('meshChatUi.mqttSeparate')}</div>
                             </div>
                             <span
                               className={`shrink-0 border px-2 py-1 text-[10px] tracking-[0.16em] ${
@@ -869,15 +849,13 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
                             </div>
                           )}
                           {meshMqttRunning && !meshMqttConnected && !meshMqttSettings?.runtime?.last_error && (
-                            <div className="mt-2 text-amber-300/80">
-                              MQTT bridge is starting. Live messages appear after broker connect.
-                            </div>
+                            <div className="mt-2 text-amber-300/80">{t('meshChatUi.mqttStarting')}</div>
                           )}
                         </div>
 
                         <div className="grid grid-cols-[1fr_70px] gap-2">
                           <label className="space-y-1">
-                            <span className="text-[var(--text-muted)]">BROKER</span>
+                            <span className="text-[var(--text-muted)]">{t('meshChatUi.broker')}</span>
                             <input
                               value={meshMqttForm.broker}
                               onChange={(e) => setMeshMqttForm((prev) => ({ ...prev, broker: e.target.value }))}
@@ -885,7 +863,7 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
                             />
                           </label>
                           <label className="space-y-1">
-                            <span className="text-[var(--text-muted)]">PORT</span>
+                            <span className="text-[var(--text-muted)]">{t('meshChatUi.port')}</span>
                             <input
                               value={meshMqttForm.port}
                               onChange={(e) => setMeshMqttForm((prev) => ({ ...prev, port: e.target.value }))}
@@ -895,7 +873,7 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
                         </div>
 
                         <label className="block space-y-1">
-                          <span className="text-[var(--text-muted)]">BROKER LOGIN (optional)</span>
+                          <span className="text-[var(--text-muted)]">{t('meshChatUi.brokerLogin')}</span>
                           <input
                             value={meshMqttForm.username}
                             onChange={(e) => setMeshMqttForm((prev) => ({ ...prev, username: e.target.value }))}
@@ -943,12 +921,10 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
                             onChange={(e) =>
                               setMeshMqttForm((prev) => ({ ...prev, include_default_roots: e.target.checked }))
                             }
-                          />
-                          DEFAULT PUBLIC ROOTS
-                        </label>
+                          />{t('meshChatUi.defaultRoots')}</label>
 
                         <label className="block space-y-1">
-                          <span className="text-[var(--text-muted)]">EXTRA ROOTS</span>
+                          <span className="text-[var(--text-muted)]">{t('meshChatUi.extraRoots')}</span>
                           <input
                             value={meshMqttForm.extra_roots}
                             onChange={(e) => setMeshMqttForm((prev) => ({ ...prev, extra_roots: e.target.value }))}
@@ -962,23 +938,17 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
                             onClick={() => void saveMeshMqttSettings({ enabled: true })}
                             disabled={meshMqttBusy}
                             className="border border-green-600/40 bg-green-950/20 px-2 py-1.5 text-green-300 hover:bg-green-950/35 disabled:opacity-50"
-                          >
-                            ENABLE
-                          </button>
+                          >{t('meshChatUi.enable')}</button>
                           <button
                             onClick={() => void saveMeshMqttSettings({ enabled: false })}
                             disabled={meshMqttBusy}
                             className="border border-red-600/35 bg-red-950/15 px-2 py-1.5 text-red-300 hover:bg-red-950/25 disabled:opacity-50"
-                          >
-                            DISABLE
-                          </button>
+                          >{t('meshChatUi.disable')}</button>
                           <button
                             onClick={() => void refreshMeshMqttSettings()}
                             disabled={meshMqttBusy}
                             className="border border-cyan-700/40 bg-cyan-950/15 px-2 py-1.5 text-cyan-300 hover:bg-cyan-950/25 disabled:opacity-50"
-                          >
-                            REFRESH
-                          </button>
+                          >{t('meshChatUi.refresh')}</button>
                         </div>
                         {meshMqttStatusText && (
                           <div className="text-[10px] text-cyan-200/80 leading-[1.5]">{meshMqttStatusText}</div>
@@ -986,9 +956,7 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
                       </div>
                     )}
                     {!canUsePublicMeshInput && meshView !== 'settings' && (
-                      <div className="text-[12px] font-mono text-green-300/70 text-center py-4 leading-[1.65]">
-                        Meshtastic Chat is off. Turn it on to connect the Meshtastic MQTT lane.
-                      </div>
+                      <div className="text-[12px] font-mono text-green-300/70 text-center py-4 leading-[1.65]">{t('meshChatUi.chatOff')}</div>
                     )}
                     {canUsePublicMeshInput && meshView === 'channel' && filteredMeshMessages.length === 0 && (
                       <div className="text-[12px] font-mono text-[var(--text-muted)] text-center py-4 leading-[1.65]">
@@ -998,9 +966,7 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
                     {canUsePublicMeshInput && meshView === 'inbox' && (
                       <>
                         {!activePublicMeshAddress && (
-                          <div className="text-[12px] font-mono text-[var(--text-muted)] text-center py-4 leading-[1.65]">
-                            Create or load a public mesh identity to see direct Meshtastic traffic.
-                          </div>
+                          <div className="text-[12px] font-mono text-[var(--text-muted)] text-center py-4 leading-[1.65]">{t('meshChatUi.createIdentityHint')}</div>
                         )}
                         {activePublicMeshAddress && meshInboxMessages.length === 0 && (
                           <div className="text-[12px] font-mono text-[var(--text-muted)] text-center py-4 leading-[1.65]">
@@ -1072,7 +1038,7 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
             {/* INPUT BAR */}
             {activeTab === 'dms' || activeTab === 'infonet' ? null : (
             <div className="mx-2 mb-2 mt-1 border border-cyan-800/40 bg-black/30 shrink-0 relative">
-              <span className="absolute -top-[7px] left-3 bg-[var(--bg-primary)] px-1 text-[11px] font-mono text-cyan-700/60 tracking-[0.15em] select-none">INPUT</span>
+              <span className="absolute -top-[7px] left-3 bg-[var(--bg-primary)] px-1 text-[11px] font-mono text-cyan-700/60 tracking-[0.15em] select-none">{t('meshChatUi.input')}</span>
               {/* Destination indicator / error */}
               <div className="flex items-center gap-1 px-3 pt-2.5 pb-0">
                 {sendError ? (
@@ -1089,9 +1055,7 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
                           })
                         }
                         className="ml-auto px-1.5 py-0.5 text-[11px] font-mono tracking-[0.16em] border border-red-700/40 text-red-300 hover:bg-red-950/20 transition-colors"
-                      >
-                        FIX
-                      </button>
+                      >{t('meshChatUi.fix')}</button>
                     )}
                   </>
                 ) : (
@@ -1148,7 +1112,7 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
                       <Send size={11} />
                       DIRECT TO {meshDirectTarget.toUpperCase()}
                     </span>
-                    <span className="text-[12px] font-mono text-amber-200/70">RETURN TO CHANNEL</span>
+                    <span className="text-[12px] font-mono text-amber-200/70">{t('meshChatUi.returnToChannel')}</span>
                   </button>
                 ) : (
                   <>
@@ -1227,9 +1191,7 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
           <div className="w-full max-w-md border border-fuchsia-800/50 bg-[var(--bg-primary)] shadow-[0_0_34px_rgba(236,72,153,0.12)]">
             <div className="flex items-center justify-between px-4 py-3 border-b border-fuchsia-800/40">
               <div>
-                <div className="text-sm font-mono tracking-[0.24em] text-fuchsia-300">
-                  GATE FACE
-                </div>
+                <div className="text-sm font-mono tracking-[0.24em] text-fuchsia-300">{t('meshChatUi.gateFace')}</div>
                 <div className="text-[13px] font-mono text-[var(--text-muted)] mt-1">
                   {gatePersonaPromptTitle
                     ? `Entering ${String(gatePersonaPromptTitle).toUpperCase()}`
@@ -1239,7 +1201,7 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
               <button
                 onClick={closeGatePersonaPrompt}
                 className="text-[var(--text-muted)] hover:text-fuchsia-300 transition-colors"
-                title="Close gate face chooser"
+                title={t('meshChatUi.closeFaceChooser')}
               >
                 <X size={13} />
               </button>
@@ -1253,9 +1215,7 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
 
               {gatePersonaPromptPersonaList.length > 0 && (
                 <div className="border border-cyan-800/25 bg-cyan-950/10 px-3 py-3">
-                  <div className="text-[12px] font-mono tracking-[0.18em] text-cyan-300 mb-2">
-                    SAVED FACES
-                  </div>
+                  <div className="text-[12px] font-mono tracking-[0.18em] text-cyan-300 mb-2">{t('meshChatUi.savedFaces')}</div>
                   <div className="space-y-2">
                     {gatePersonaPromptPersonaList.map((persona) => (
                       <button
@@ -1267,9 +1227,7 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
                         <span>
                           {persona.label || persona.persona_id || String(persona.node_id || '').slice(0, 12)}
                         </span>
-                        <span className="text-[12px] tracking-[0.16em] text-cyan-300/70">
-                          USE FACE
-                        </span>
+                        <span className="text-[12px] tracking-[0.16em] text-cyan-300/70">{t('meshChatUi.useFace')}</span>
                       </button>
                     ))}
                   </div>
@@ -1277,9 +1235,7 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
               )}
 
               <div className="border border-fuchsia-800/25 bg-black/20 px-3 py-3 space-y-2">
-                <div className="text-[12px] font-mono tracking-[0.18em] text-fuchsia-300">
-                  CREATE NEW FACE
-                </div>
+                <div className="text-[12px] font-mono tracking-[0.18em] text-fuchsia-300">{t('meshChatUi.createNewFace')}</div>
                 <input
                   value={gatePersonaDraftLabel}
                   onChange={(e) => {
@@ -1289,9 +1245,7 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
                   placeholder="gate name / handle"
                   className="w-full bg-black/30 border border-fuchsia-700/35 text-sm font-mono text-fuchsia-100 px-3 py-2 outline-none placeholder:text-fuchsia-200/35 focus:border-fuchsia-500/55"
                 />
-                <div className="text-[12px] font-mono text-fuchsia-200/55 leading-[1.5]">
-                  Example: `signalfox`, `source-a`, `ops-lantern`
-                </div>
+                <div className="text-[12px] font-mono text-fuchsia-200/55 leading-[1.5]">{t('meshChatUi.faceExample')}</div>
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => void submitGatePersonaPrompt()}
@@ -1304,9 +1258,7 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
                     onClick={remainAnonymousInGate}
                     disabled={gatePersonaBusy}
                     className="px-3 py-1.5 border border-amber-700/35 bg-amber-950/10 text-sm font-mono tracking-[0.18em] text-amber-200 hover:bg-amber-950/20 hover:border-amber-500/50 disabled:opacity-50 transition-colors"
-                  >
-                    REMAIN ANONYMOUS
-                  </button>
+                  >{t('meshChatUi.remainAnonymous')}</button>
                 </div>
               </div>
 
@@ -1325,15 +1277,13 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
           <div className="w-full max-w-md border border-cyan-800/50 bg-[var(--bg-primary)] shadow-[0_0_30px_rgba(0,255,255,0.08)]">
             <div className="flex items-center justify-between px-3 py-2 border-b border-[var(--border-primary)]/40">
                 <div>
-                <div className="text-sm font-mono tracking-[0.24em] text-cyan-400">KEY SETUP</div>
-                <div className="text-[13px] font-mono text-[var(--text-muted)] mt-1">
-                  Get a Meshtastic radio key or enter Wormhole.
-                </div>
+                <div className="text-sm font-mono tracking-[0.24em] text-cyan-400">{t('meshChatUi.keySetup')}</div>
+                <div className="text-[13px] font-mono text-[var(--text-muted)] mt-1">{t('meshChatUi.getRadioKey')}</div>
               </div>
               <button
                 onClick={() => setIdentityWizardOpen(false)}
                 className="text-[var(--text-muted)] hover:text-cyan-300 transition-colors"
-                title="Close identity setup"
+                title={t('meshChatUi.closeIdentitySetup')}
               >
                 <X size={13} />
               </button>
@@ -1342,19 +1292,13 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
             <div className="px-3 py-3 space-y-2.5">
               <div className="grid grid-cols-2 gap-2 text-[12px] font-mono">
                 <div className="border border-amber-500/20 bg-amber-950/10 px-2.5 py-2 text-amber-200/85 leading-[1.5]">
-                  <div className="text-amber-300 tracking-[0.18em] mb-1">PUBLIC MESH</div>
-                  Public lane. One tap gets you a posting key.
-                </div>
+                  <div className="text-amber-300 tracking-[0.18em] mb-1">{t('meshChatUi.publicMesh')}</div>{t('meshChatUi.publicLaneHint')}</div>
                 <div className="border border-cyan-500/20 bg-cyan-950/10 px-2.5 py-2 text-cyan-200/85 leading-[1.5]">
-                  <div className="text-cyan-300 tracking-[0.18em] mb-1">WORMHOLE</div>
-                  Gates run on a transitional private lane. Dead Drop / DM is a separate, stronger private lane.
-                </div>
+                  <div className="text-cyan-300 tracking-[0.18em] mb-1">{t('meshChatUi.wormhole')}</div>{t('meshChatUi.gatesLane')}</div>
               </div>
 
               <div className="border border-[var(--border-primary)]/40 bg-black/20 px-3 py-2">
-                <div className="text-[13px] font-mono tracking-[0.18em] text-cyan-300 mb-1">
-                  CURRENT STATE
-                </div>
+                <div className="text-[13px] font-mono tracking-[0.18em] text-cyan-300 mb-1">{t('meshChatUi.currentState')}</div>
                 <div className="grid grid-cols-1 gap-1 text-[13px] font-mono text-[var(--text-secondary)] leading-[1.5]">
                   <div>Meshtastic key: {hasPublicLaneIdentity ? 'active' : hasStoredPublicLaneIdentity ? 'saved / off' : 'not issued'}</div>
                   <div>Meshtastic address: {publicMeshAddress ? publicMeshAddress.toUpperCase() : 'not ready'}</div>
@@ -1415,17 +1359,13 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
                     onClick={() => void handleResetPublicIdentity()}
                     disabled={identityWizardBusy}
                     className="flex-1 text-left px-3 py-2 border border-red-500/30 bg-red-950/10 hover:bg-red-950/20 text-sm font-mono text-red-300 disabled:opacity-50"
-                  >
-                    RESET PUBLIC IDENTITY
-                  </button>
+                  >{t('meshChatUi.resetPublicIdentity')}</button>
                   {publicMeshBlockedByWormhole && (
                     <button
                       onClick={() => void handleLeaveWormholeForPublicMesh()}
                       disabled={identityWizardBusy}
                       className="px-3 py-2 border border-green-500/30 bg-green-950/10 text-sm font-mono text-green-300 hover:bg-green-950/20 disabled:opacity-50"
-                    >
-                      TURN OFF WORMHOLE
-                    </button>
+                    >{t('meshChatUi.turnOffWormhole')}</button>
                   )}
                   {onSettingsClick && (
                     <button
@@ -1434,9 +1374,7 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
                         onSettingsClick();
                       }}
                       className="px-3 py-2 border border-[var(--border-primary)] text-sm font-mono text-[var(--text-secondary)] hover:text-cyan-300 hover:border-cyan-500/40"
-                    >
-                      OPEN SETTINGS
-                    </button>
+                    >{t('meshChatUi.openSettings')}</button>
                   )}
                 </div>
               </div>
@@ -1453,9 +1391,7 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
                 </div>
               )}
 
-              <div className="text-[12px] font-mono text-[var(--text-muted)] leading-[1.5]">
-                Testnet note: mesh is public, gates use experimental encryption, and Dead Drop is the strongest current lane.
-              </div>
+              <div className="text-[12px] font-mono text-[var(--text-muted)] leading-[1.5]">{t('meshChatUi.testnetNote')}</div>
             </div>
           </div>
         </div>
@@ -1466,17 +1402,13 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
           <div className="w-full max-w-xl border border-cyan-800/50 bg-[var(--bg-primary)] shadow-[0_0_34px_rgba(0,255,255,0.1)]">
             <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--border-primary)]/40">
               <div>
-                <div className="text-sm font-mono tracking-[0.24em] text-cyan-400">
-                  PRIVATE INFONET LOCKED
-                </div>
-                <div className="text-[13px] font-mono text-[var(--text-muted)] mt-1">
-                  INFONET is the private Wormhole lane. Public perimeter traffic stays under MESH.
-                </div>
+                <div className="text-sm font-mono tracking-[0.24em] text-cyan-400">{t('meshChatUi.privateInfonetLocked')}</div>
+                <div className="text-[13px] font-mono text-[var(--text-muted)] mt-1">{t('meshChatUi.infonetLane')}</div>
               </div>
               <button
                 onClick={() => setInfonetUnlockOpen(false)}
                 className="text-[var(--text-muted)] hover:text-cyan-300 transition-colors"
-                title="Close private lane brief"
+                title={t('meshChatUi.closePrivateLaneBrief')}
               >
                 <X size={13} />
               </button>
@@ -1484,23 +1416,18 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
 
             <div className="px-4 py-4 space-y-4">
               <div className="border border-cyan-800/30 bg-cyan-950/10 px-3 py-3 text-sm font-mono text-[var(--text-secondary)] leading-[1.8] space-y-2">
-                <div>
-                  INFONET is the private lane now. Public perimeter traffic lives under the
-                  <span className="text-green-300"> MESH </span>
+                <div>{t('meshChatUi.infonetLaneNow')}<span className="text-green-300">{t('meshChatUi.mesh')}</span>
                   tab.
                 </div>
                 <div>{privateInfonetBlockedDetail}</div>
-                <div>
-                  Use Wormhole to enter private gates, personas, gate chat, and the serious
-                  testnet path.
-                </div>
+                <div>{t('meshChatUi.useWormholeHint')}</div>
               </div>
 
               <div className="border border-amber-500/20 bg-amber-950/10 px-3 py-3 text-sm font-mono text-amber-100/85 leading-[1.75]">
-                <div className="text-[13px] tracking-[0.18em] text-amber-300 mb-1">TRUST MODES</div>
-                <div><span className="text-orange-300">PUBLIC / DEGRADED</span> — public mesh and perimeter feeds.</div>
-                <div><span className="text-yellow-300">PRIVATE / TRANSITIONAL</span> — Wormhole lane active. Gate chat is available on this lane, but metadata resistance is reduced until Reticulum is ready.</div>
-                <div><span className="text-green-300">PRIVATE / STRONG</span> — Wormhole and Reticulum are both ready. Dead Drop / DM requires this tier for the strongest content and transport privacy.</div>
+                <div className="text-[13px] tracking-[0.18em] text-amber-300 mb-1">{t('meshChatUi.trustModes')}</div>
+                <div><span className="text-orange-300">{t('meshChatUi.publicDegraded')}</span> — public mesh and perimeter feeds.</div>
+                <div><span className="text-yellow-300">{t('meshChatUi.privateTransitional')}</span> — Wormhole lane active. Gate chat is available on this lane, but metadata resistance is reduced until Reticulum is ready.</div>
+                <div><span className="text-green-300">{t('meshChatUi.privateStrong')}</span> — Wormhole and Reticulum are both ready. Dead Drop / DM requires this tier for the strongest content and transport privacy.</div>
               </div>
 
               <div className="flex flex-wrap gap-2">
@@ -1510,9 +1437,7 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
                     onSettingsClick?.();
                   }}
                   className="px-3 py-1.5 border border-cyan-500/40 bg-cyan-950/20 text-sm font-mono text-cyan-300 hover:bg-cyan-950/35 transition-colors"
-                >
-                  OPEN WORMHOLE
-                </button>
+                >{t('meshChatUi.openWormhole')}</button>
                 <button
                   onClick={() => {
                     setInfonetUnlockOpen(false);
@@ -1520,18 +1445,14 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
                   }}
                   className="px-3 py-1.5 border border-green-500/40 bg-green-950/20 text-sm font-mono text-green-300 hover:bg-green-950/35 transition-colors inline-flex items-center gap-1.5"
                 >
-                  <Terminal size={11} />
-                  TERMINAL
-                </button>
+                  <Terminal size={11} />{t('meshChatUi.terminal')}</button>
                 <button
                   onClick={() => {
                     setInfonetUnlockOpen(false);
                     setActiveTab('meshtastic');
                   }}
                   className="px-3 py-1.5 border border-amber-500/40 bg-amber-950/20 text-sm font-mono text-amber-300 hover:bg-amber-950/35 transition-colors"
-                >
-                  GO TO MESH
-                </button>
+                >{t('meshChatUi.goToMesh')}</button>
               </div>
             </div>
           </div>
@@ -1543,17 +1464,13 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
           <div className="w-full max-w-lg border border-cyan-800/50 bg-[var(--bg-primary)] shadow-[0_0_34px_rgba(0,255,255,0.1)]">
             <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--border-primary)]/40">
               <div>
-                <div className="text-sm font-mono tracking-[0.24em] text-cyan-400">
-                  DEAD DROP LOCKED
-                </div>
-                <div className="text-[13px] font-mono text-[var(--text-muted)] mt-1">
-                  Dead Drop is the private inbox lane. Public mesh does not substitute for it.
-                </div>
+                <div className="text-sm font-mono tracking-[0.24em] text-cyan-400">{t('meshChatUi.deadDropLocked')}</div>
+                <div className="text-[13px] font-mono text-[var(--text-muted)] mt-1">{t('meshChatUi.deadDropLane')}</div>
               </div>
               <button
                 onClick={() => setDeadDropUnlockOpen(false)}
                 className="text-[var(--text-muted)] hover:text-cyan-300 transition-colors"
-                title="Close dead drop brief"
+                title={t('meshChatUi.closeDeadDropBrief')}
               >
                 <X size={13} />
               </button>
@@ -1561,15 +1478,9 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
 
             <div className="px-4 py-4 space-y-4">
               <div className="border border-cyan-800/30 bg-cyan-950/10 px-3 py-3 text-sm font-mono text-[var(--text-secondary)] leading-[1.8] space-y-2">
-                <div>Need Wormhole activated.</div>
-                <div>
-                  Dead Drop handles private contacts, inbox requests, and message exchange on the
-                  private lane.
-                </div>
-                <div>
-                  Public mesh stays public. Dead Drop does not downgrade into the perimeter just to
-                  look available.
-                </div>
+                <div>{t('meshChatUi.needWormhole')}</div>
+                <div>{t('meshChatUi.deadDropDetail')}</div>
+                <div>{t('meshChatUi.publicStaysPublic')}</div>
               </div>
 
               <div className="flex flex-wrap gap-2">
@@ -1579,9 +1490,7 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
                     onSettingsClick?.();
                   }}
                   className="px-3 py-1.5 border border-cyan-500/40 bg-cyan-950/20 text-sm font-mono text-cyan-300 hover:bg-cyan-950/35 transition-colors"
-                >
-                  OPEN WORMHOLE
-                </button>
+                >{t('meshChatUi.openWormhole')}</button>
                 <button
                   onClick={() => {
                     setDeadDropUnlockOpen(false);
@@ -1589,18 +1498,14 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
                   }}
                   className="px-3 py-1.5 border border-green-500/40 bg-green-950/20 text-sm font-mono text-green-300 hover:bg-green-950/35 transition-colors inline-flex items-center gap-1.5"
                 >
-                  <Terminal size={11} />
-                  TERMINAL
-                </button>
+                  <Terminal size={11} />{t('meshChatUi.terminal')}</button>
                 <button
                   onClick={() => {
                     setDeadDropUnlockOpen(false);
                     setActiveTab('meshtastic');
                   }}
                   className="px-3 py-1.5 border border-amber-500/40 bg-amber-950/20 text-sm font-mono text-amber-300 hover:bg-amber-950/35 transition-colors"
-                >
-                  GO TO MESH
-                </button>
+                >{t('meshChatUi.goToMesh')}</button>
               </div>
             </div>
           </div>
@@ -1622,9 +1527,7 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
 
           {senderPopup.tab === 'infonet' && (
             <div className="px-3 py-2 border-b border-[var(--border-primary)]/50">
-              <div className="text-[12px] font-mono text-[var(--text-muted)] tracking-[0.18em]">
-                PUBLIC KEY
-              </div>
+              <div className="text-[12px] font-mono text-[var(--text-muted)] tracking-[0.18em]">{t('meshChatUi.publicKey')}</div>
               <div
                 className="mt-1 text-[12px] font-mono text-green-300/90 break-all leading-[1.55]"
                 title={senderPopup.publicKey || 'not advertised on this event'}
@@ -1645,15 +1548,13 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
               onClick={() => handleUnmute(senderPopup.userId)}
               className="w-full flex items-center gap-2 px-3 py-1.5 text-[13px] font-mono text-[var(--text-secondary)] hover:bg-[var(--bg-secondary)]/50 transition-colors"
             >
-              <Eye size={10} /> UNMUTE
-            </button>
+              <Eye size={10} />{t('meshChatUi.unmute')}</button>
           ) : (
             <button
               onClick={() => setMuteConfirm(senderPopup.userId)}
               className="w-full flex items-center gap-2 px-3 py-1.5 text-[13px] font-mono text-red-400/80 hover:bg-red-900/10 transition-colors"
             >
-              <EyeOff size={10} /> MUTE
-            </button>
+              <EyeOff size={10} />{t('meshChatUi.mute')}</button>
           )}
 
           {/* LOCATE — meshtastic only */}
@@ -1663,14 +1564,12 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
                 onClick={() => handleReplyToMeshAddress(senderPopup.userId)}
                 className="w-full flex items-center gap-2 px-3 py-1.5 text-[13px] font-mono text-green-300 hover:bg-green-950/20 transition-colors"
               >
-                <Send size={10} /> REPLY
-              </button>
+                <Send size={10} />{t('meshChatUi.reply')}</button>
               <button
                 onClick={() => handleLocateUser(senderPopup.userId)}
                 className="w-full flex items-center gap-2 px-3 py-1.5 text-[13px] font-mono text-[var(--text-secondary)] hover:bg-[var(--bg-secondary)]/50 transition-colors"
               >
-                <MapPin size={10} /> LOCATE
-              </button>
+                <MapPin size={10} />{t('meshChatUi.locate')}</button>
             </>
           )}
 
@@ -1686,8 +1585,7 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
                   }}
                   className="w-full flex items-center gap-2 px-3 py-1.5 text-[13px] font-mono text-green-300 hover:bg-green-950/20 transition-colors"
                 >
-                  <Send size={10} /> OPEN DM
-                </button>
+                  <Send size={10} />{t('meshChatUi.openDm')}</button>
               ) : (
                 <button
                   onClick={() => {
@@ -1696,8 +1594,7 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
                   }}
                   className="w-full flex items-center gap-2 px-3 py-1.5 text-[13px] font-mono text-[var(--text-secondary)] hover:bg-[var(--bg-secondary)]/50 transition-colors"
                 >
-                  <UserPlus size={10} /> REQUEST CONTACT
-                </button>
+                  <UserPlus size={10} />{t('meshChatUi.requestContact')}</button>
               )}
               {!senderPopupContact?.blocked ? (
                 <button
@@ -1707,12 +1604,9 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
                   }}
                   className="w-full flex items-center gap-2 px-3 py-1.5 text-[13px] font-mono text-red-400/80 hover:bg-red-900/10 transition-colors"
                 >
-                  <Ban size={10} /> BLOCK
-                </button>
+                  <Ban size={10} />{t('meshChatUi.block')}</button>
               ) : (
-                <div className="px-3 py-1.5 text-[12px] font-mono text-red-300/70 tracking-[0.18em]">
-                  CONTACT BLOCKED
-                </div>
+                <div className="px-3 py-1.5 text-[12px] font-mono text-red-300/70 tracking-[0.18em]">{t('meshChatUi.contactBlocked')}</div>
               )}
             </>
           )}
@@ -1723,11 +1617,8 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
       {muteConfirm && (
         <div className="fixed inset-0 z-[600] flex items-center justify-center bg-black/50 backdrop-blur-sm">
           <div className="bg-[var(--bg-primary)] border border-[var(--border-primary)] p-4 max-w-[260px] w-full">
-            <div className="text-sm font-mono text-[var(--text-secondary)] mb-1">
-              CONFIRM MUTE
-            </div>
-            <div className="text-[13px] font-mono text-[var(--text-muted)] mb-3 leading-[1.65]">
-              Mute <span className="text-cyan-400">{muteConfirm.slice(0, 16)}</span>? Their messages
+            <div className="text-sm font-mono text-[var(--text-secondary)] mb-1">{t('meshChatUi.confirmMute')}</div>
+            <div className="text-[13px] font-mono text-[var(--text-muted)] mb-3 leading-[1.65]">{t('meshChatUi.muteTitle')}<span className="text-cyan-400">{muteConfirm.slice(0, 16)}</span>? Their messages
               will be hidden. You can unmute from Dead Drop &gt; MUTED.
             </div>
             <div className="flex items-center gap-2 justify-end">
@@ -1737,15 +1628,11 @@ const MeshChat = React.memo(function MeshChat(props: MeshChatProps) {
                   setSenderPopup(null);
                 }}
                 className="text-[13px] font-mono px-3 py-1 bg-[var(--bg-secondary)]/50 text-[var(--text-muted)] hover:bg-[var(--bg-secondary)] transition-colors"
-              >
-                CANCEL
-              </button>
+              >{t('meshChatUi.cancel')}</button>
               <button
                 onClick={() => handleMute(muteConfirm)}
                 className="text-[13px] font-mono px-3 py-1 bg-red-900/30 text-red-400 hover:bg-red-800/40 transition-colors"
-              >
-                MUTE
-              </button>
+              >{t('meshChatUi.mute')}</button>
             </div>
           </div>
         </div>

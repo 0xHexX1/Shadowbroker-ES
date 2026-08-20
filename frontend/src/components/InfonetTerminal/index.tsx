@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from '@/lib/motion';
 import { X } from 'lucide-react';
 import { beginInfonetTerminalSession } from '@/lib/infonetTerminalSession';
 import InfonetShell from './InfonetShell';
+import { useTranslation } from '@/i18n';
 
 interface InfonetTerminalProps {
   isOpen: boolean;
@@ -19,6 +20,7 @@ export default function InfonetTerminal({
   onOpenLiveGate,
   onOpenDeadDrop,
 }: InfonetTerminalProps) {
+  const { t } = useTranslation();
   /* Close on Escape */
   useEffect(() => {
     if (!isOpen) return;
@@ -78,7 +80,7 @@ export default function InfonetTerminal({
                 <button
                   onClick={onClose}
                   className="p-1 text-gray-600 hover:text-red-400 transition-colors"
-                  title="Close (Esc)"
+                  title={t('infonetUi.closeEsc')}
                 >
                   <X size={14} />
                 </button>

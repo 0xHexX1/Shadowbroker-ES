@@ -14,6 +14,7 @@ import {
   refreshHourlyIndex,
 } from '@/hooks/useTimeMachine';
 import type { NewsArticle } from '@/types/dashboard';
+import { useTranslation } from '@/i18n';
 
 /**
  * TimelineScrubber — 24-hour activity timeline with Time Machine playback.
@@ -44,6 +45,7 @@ interface HourBin {
 }
 
 export default function TimelineScrubber() {
+  const { t } = useTranslation();
   const news = useDataKey('news') as NewsArticle[] | undefined;
   const tm = useTimeMachine();
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
@@ -316,9 +318,7 @@ export default function TimelineScrubber() {
           />
 
           {/* Now marker label */}
-          <span className="text-[11px] font-mono tracking-[0.2em] text-cyan-600 uppercase">
-            NOW
-          </span>
+          <span className="text-[11px] font-mono tracking-[0.2em] text-cyan-600 uppercase">{t('commonUi.now')}</span>
         </div>
 
         {/* Playback controls — visible in snapshot mode */}
@@ -332,7 +332,7 @@ export default function TimelineScrubber() {
               type="button"
               onClick={stepBackward}
               className="px-2 py-0.5 text-[11px] font-mono tracking-wider text-amber-400 hover:text-amber-300 bg-[rgba(245,158,11,0.08)] hover:bg-[rgba(245,158,11,0.15)] border border-amber-900/30 rounded-sm transition-colors"
-              title="Previous snapshot"
+              title={t('commonUi.prevSnapshot')}
             >
               ◄◄
             </button>
@@ -356,7 +356,7 @@ export default function TimelineScrubber() {
               type="button"
               onClick={stepForward}
               className="px-2 py-0.5 text-[11px] font-mono tracking-wider text-amber-400 hover:text-amber-300 bg-[rgba(245,158,11,0.08)] hover:bg-[rgba(245,158,11,0.15)] border border-amber-900/30 rounded-sm transition-colors"
-              title="Next snapshot"
+              title={t('commonUi.nextSnapshot')}
             >
               ►►
             </button>
@@ -369,7 +369,7 @@ export default function TimelineScrubber() {
               type="button"
               onClick={exitSnapshotMode}
               className="px-3 py-0.5 text-[11px] font-mono tracking-[0.15em] text-cyan-400 hover:text-cyan-300 bg-[rgba(6,182,212,0.08)] hover:bg-[rgba(6,182,212,0.15)] border border-cyan-900/30 rounded-sm transition-colors"
-              title="Return to live feed"
+              title={t('commonUi.returnLive')}
             >
               ● LIVE
             </button>
@@ -378,9 +378,7 @@ export default function TimelineScrubber() {
 
         {/* Loading indicator */}
         {tm.loading && (
-          <div className="text-[11px] font-mono text-amber-500/70 tracking-wider mt-1 animate-pulse">
-            LOADING SNAPSHOT...
-          </div>
+          <div className="text-[11px] font-mono text-amber-500/70 tracking-wider mt-1 animate-pulse">{t('commonUi.loadingSnapshot')}</div>
         )}
       </div>
     </div>

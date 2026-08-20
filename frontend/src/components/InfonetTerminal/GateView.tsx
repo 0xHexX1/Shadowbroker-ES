@@ -33,6 +33,7 @@ import {
 } from '@/mesh/wormholeIdentityClient';
 import { gateEnvelopeDisplayText, gateEnvelopeState, isEncryptedGateEnvelope } from '@/mesh/gateEnvelope';
 import { validateEventPayload } from '@/mesh/meshSchema';
+import { useTranslation } from '@/i18n';
 
 const GATE_INTROS: Record<string, string> = {
   infonet:
@@ -286,6 +287,7 @@ export default function GateView({
   availableGates,
   onOpenShutdownPetition,
 }: GateViewProps) {
+  const { t } = useTranslation();
   const [searchInput, setSearchInput] = useState('');
   const [messages, setMessages] = useState<GateMessage[]>([]);
   // Self-authored plaintext, keyed by real event_id returned from the POST.
@@ -906,17 +908,13 @@ export default function GateView({
               onClick={onBack}
               className="flex items-center text-cyan-500 hover:text-cyan-400 transition-all uppercase text-xs tracking-widest border border-cyan-900/50 px-3 py-1 bg-cyan-900/10 hover:bg-cyan-900/30 hover:border-cyan-500/50"
             >
-              <ChevronLeft size={14} className="mr-1" />
-              RETURN TO MAIN
-            </button>
+              <ChevronLeft size={14} className="mr-1" />{t('infonetUi.returnMain')}</button>
             {onOpenShutdownPetition && (
               <button
                 onClick={() => onOpenShutdownPetition(gateName)}
-                title="Open gate shutdown lifecycle (suspend / shutdown / appeal)"
+                title={t('infonetUi.gateLifecycle')}
                 className="flex items-center text-amber-500 hover:text-amber-400 transition-all uppercase text-xs tracking-widest border border-amber-900/50 px-3 py-1 bg-amber-900/10 hover:bg-amber-900/30 hover:border-amber-500/50"
-              >
-                SHUTDOWN STATUS
-              </button>
+              >{t('infonetUi.shutdownStatus')}</button>
             )}
           </div>
           <div className="text-gray-500 text-xs">
@@ -936,20 +934,16 @@ export default function GateView({
             <div className="flex items-center gap-2">
               <h1 className="text-2xl font-bold text-cyan-400 uppercase tracking-widest">g/{gateId}</h1>
               {compatActive ? (
-                <span className="border border-amber-500/40 bg-amber-950/20 px-2 py-0.5 text-[10px] font-mono tracking-[0.2em] text-amber-200">
-                  COMPAT
-                </span>
+                <span className="border border-amber-500/40 bg-amber-950/20 px-2 py-0.5 text-[10px] font-mono tracking-[0.2em] text-amber-200">{t('infonetUi.compat')}</span>
               ) : null}
             </div>
-            <p className="text-gray-500 text-sm mt-1">Fixed obfuscated gate. Creation is disabled for this testnet.</p>
+            <p className="text-gray-500 text-sm mt-1">{t('infonetUi.fixedGate')}</p>
           </div>
           <button
             onClick={() => void refreshGate({ force: true })}
             className="inline-flex items-center gap-2 px-3 py-2 border border-cyan-500/30 bg-cyan-950/20 text-cyan-300 hover:bg-cyan-900/30 transition-colors text-sm uppercase tracking-[0.22em]"
           >
-            <RefreshCw size={13} />
-            Refresh
-          </button>
+            <RefreshCw size={13} />{t('infonetUi.refresh')}</button>
         </div>
 
         <div className="mt-4 p-3 border border-gray-800 bg-gray-900/20 text-xs text-gray-400">
@@ -982,7 +976,7 @@ export default function GateView({
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
             onKeyDown={handleSearchKeyDown}
-            placeholder="Search posts or type g/[gate] to jump..."
+            placeholder={t('infonetUi.searchPosts')}
             className="bg-transparent border-none outline-none text-white w-full text-sm placeholder-gray-700"
             spellCheck={false}
           />
@@ -1010,7 +1004,7 @@ export default function GateView({
       ) : null}
       {compatConsentPrompt ? (
         <div className="mb-3 shrink-0 border border-amber-500/30 bg-amber-950/15 px-3 py-2 text-[11px] text-amber-100/90">
-          <div className="text-[12px] font-mono tracking-[0.2em] text-amber-300">COMPAT MODE</div>
+          <div className="text-[12px] font-mono tracking-[0.2em] text-amber-300">{t('infonetUi.compatMode')}</div>
           <div className="mt-1 leading-[1.7]">
             {describeGateCompatConsentPrompt(compatConsentPrompt.action)}
           </div>
@@ -1021,10 +1015,8 @@ export default function GateView({
             <button
               onClick={approveCompatFallback}
               className="px-3 py-1.5 border border-amber-500/40 bg-amber-950/20 text-[11px] font-mono tracking-[0.18em] text-amber-100 hover:bg-amber-900/30 transition-colors"
-            >
-              ENABLE FOR ROOM
-            </button>
-            <span className="text-[11px] text-amber-200/70">Weaker privacy on this device.</span>
+            >{t('infonetUi.enableForRoom')}</button>
+            <span className="text-[11px] text-amber-200/70">{t('infonetUi.weakerPrivacy')}</span>
           </div>
         </div>
       ) : null}
@@ -1042,12 +1034,10 @@ export default function GateView({
               <span className="text-red-500 font-bold animate-pulse drop-shadow-[0_0_5px_rgba(239,68,68,0.8)]">
                 shadowbroker
               </span>
-              <span className="text-gray-600 ml-2">PINNED</span>
+              <span className="text-gray-600 ml-2">{t('infonetUi.pinned')}</span>
             </div>
             <h2 className="text-sm md:text-base text-gray-300 leading-relaxed">{introMessage}</h2>
-            <div className="mt-3 pt-2 border-t border-gray-800/50 text-sm text-amber-400/70 tracking-wider uppercase">
-              Fixed launch gate for the testnet catalog. Dynamic gate creation is disabled.
-            </div>
+            <div className="mt-3 pt-2 border-t border-gray-800/50 text-sm text-amber-400/70 tracking-wider uppercase">{t('infonetUi.fixedLaunchGate')}</div>
           </div>
         )}
 
@@ -1115,9 +1105,7 @@ export default function GateView({
                         }
                         className="inline-flex items-center gap-1 px-2 py-1 text-[13px] uppercase tracking-[0.18em] border border-cyan-900/40 text-cyan-400 hover:bg-cyan-950/20"
                       >
-                        <Reply size={11} />
-                        Reply
-                      </button>
+                        <Reply size={11} />{t('infonetUi.reply')}</button>
                       {message.event_id ? (
                         <>
                           <button
@@ -1166,9 +1154,7 @@ export default function GateView({
             <button
               onClick={() => setReplyContext(null)}
               className="text-amber-300 hover:text-amber-100 uppercase tracking-[0.18em]"
-            >
-              Clear
-            </button>
+            >{t('infonetUi.clear')}</button>
           </div>
         ) : null}
 
@@ -1188,7 +1174,7 @@ export default function GateView({
                 void handleSend();
               }
             }}
-            placeholder="Post into this gate..."
+            placeholder={t('infonetUi.postIntoGate')}
             className="flex-1 min-h-[72px] max-h-[140px] bg-black/40 border border-cyan-900/40 text-gray-100 px-3 py-2 outline-none resize-y placeholder:text-gray-700"
             spellCheck={false}
           />
@@ -1197,9 +1183,7 @@ export default function GateView({
             disabled={busy || !composer.trim() || !status?.has_local_access}
             className="inline-flex items-center gap-2 px-4 py-3 border border-cyan-500/40 bg-cyan-950/20 text-cyan-300 hover:bg-cyan-900/30 transition-colors text-sm uppercase tracking-[0.22em] disabled:opacity-40"
           >
-            <Send size={13} />
-            Post
-          </button>
+            <Send size={13} />{t('infonetUi.post')}</button>
         </div>
       </div>
     </div>
