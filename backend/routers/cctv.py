@@ -93,6 +93,19 @@ def _proxied_cctv_url(target_url: str) -> str:
     return f"/api/cctv/media?url={quote(target_url, safe='')}"
 
 
+def cctv_refresh_seconds_for_url(target_url: str) -> int:
+    """Minimum seconds between image refreshes for a given camera URL.
+
+    Mirrors the backend proxy's per-source cache window. Anything faster
+    would just re-fetch a cached response and burn quota against the
+    upstream operator (some of them rate-limit aggressively).
+    """
+    try:
+        return int(_cctv_proxy_profile_for_url(target_url).cache_seconds)
+    except Exception:
+        return 30
+
+
 def _cctv_proxy_profile_for_url(target_url: str) -> _CCTVProxyProfile:
     from urllib.parse import urlparse
     parsed = urlparse(target_url)

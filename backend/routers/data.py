@@ -293,6 +293,30 @@ def _bbox_spans(s, w, n, e) -> tuple:
     return lat_span, max(0.0, lng_span)
 
 
+def _annotate_cctv_refresh(items: list | None) -> list:
+    """Attach per-camera refresh_seconds so the browser knows how often to
+    reload each snapshot. HLS/video items already stream, so refresh only
+    applies to still-image cameras (~95% of the catalogue). The value is
+    the same window the backend proxy caches for that source, so refreshing
+    faster would just re-serve the cached bytes."""
+    if not items:
+        return []
+    from routers.cctv import cctv_refresh_seconds_for_url
+    out: list = []
+    for item in items:
+        if not isinstance(item, dict):
+            out.append(item)
+            continue
+        media_url = str(item.get("media_url") or "")
+        if not media_url or "refresh_seconds" in item:
+            out.append(item)
+            continue
+        annotated = dict(item)
+        annotated["refresh_seconds"] = cctv_refresh_seconds_for_url(media_url)
+        out.append(annotated)
+    return out
+
+
 def _cap_startup_items(items: list | None, max_items: int) -> list:
     if not items:
         return []
@@ -832,7 +856,8 @@ def _try_build_fast_delta(
         if client_ver is not None and int(client_ver) >= server_ver:
             continue
         if key == "cctv":
-            full_layers[key] = (d.get("cctv") or []) if active_layers.get("cctv", True) else []
+            raw_cctv = (d.get("cctv") or []) if active_layers.get("cctv", True) else []
+            full_layers[key] = _annotate_cctv_refresh(raw_cctv)
         elif key == "uavs":
             full_layers[key] = (d.get("uavs") or []) if active_layers.get("military", True) else []
         elif key == "liveuamap":
@@ -938,7 +963,9 @@ async def live_data_fast(
             "private_jets": (d.get("private_jets") or []) if active_layers.get("jets", True) else [],
             "tracked_flights": (d.get("tracked_flights") or []) if active_layers.get("tracked", True) else [],
             "ships": (d.get("ships") or []) if ships_enabled else [],
-            "cctv": (d.get("cctv") or []) if active_layers.get("cctv", True) else [],
+            "cctv": _annotate_cctv_refresh(
+                (d.get("cctv") or []) if active_layers.get("cctv", True) else []
+            ),
             "uavs": (d.get("uavs") or []) if active_layers.get("military", True) else [],
             "liveuamap": (d.get("liveuamap") or []) if active_layers.get("global_incidents", True) else [],
             "gps_jamming": (d.get("gps_jamming") or []) if active_layers.get("gps_jamming", True) else [],
