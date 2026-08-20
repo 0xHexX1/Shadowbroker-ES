@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState, useCallback, useRef, useEffect, useMemo } from 'react';
-import { AlertTriangle, Play, Pause } from 'lucide-react';
+import { AlertTriangle, Play, Pause, RefreshCw } from 'lucide-react';
+import { useTranslation } from '@/i18n';
 import HlsVideo, { type HlsVideoHandle } from '@/components/HlsVideo';
 
 export interface CctvFullscreenModalProps {
@@ -12,8 +13,21 @@ export interface CctvFullscreenModalProps {
   cameraName: string;
   sourceAgency: string;
   cameraId: string;
+  /**
+   * Minimum seconds between snapshot reloads for still-image cameras.
+   * The backend picks this per source (matches its proxy cache window),
+   * so faster reloads would just re-serve cached bytes and burn upstream
+   * quota. Only used for `image` / `satellite` / `snapshot` media types —
+   * `hls` and `video` stream on their own.
+   */
+  refreshSeconds?: number;
   onClose: () => void;
 }
+
+/** Default when the backend does not tell us how often this source refreshes. */
+const DEFAULT_REFRESH_SECONDS = 20;
+/** Guard rail: never hammer an upstream faster than this. */
+const MIN_REFRESH_SECONDS = 5;
 
 export function CctvFullscreenModal({
   url,
@@ -23,9 +37,14 @@ export function CctvFullscreenModal({
   cameraName,
   sourceAgency,
   cameraId,
+  refreshSeconds,
   onClose,
 }: CctvFullscreenModalProps) {
+  const { t } = useTranslation();
   const [paused, setPaused] = useState(false);
+  // Bumped on each snapshot reload; appended as ?_r=<n> so the browser
+  // treats it as a fresh URL and skips its own cache.
+  const [refreshTick, setRefreshTick] = useState(0);
   const [mediaError, setMediaError] = useState(false);
   const [mediaLoaded, setMediaLoaded] = useState(false);
   const [sourceIndex, setSourceIndex] = useState(0);
@@ -53,6 +72,45 @@ export function CctvFullscreenModal({
   useEffect(() => {
     setMediaLoaded(false);
   }, [activeUrl]);
+
+  // Auto-refresh still-image cameras. HLS/video ignore this — they stream.
+  const isStillImage = mediaType === 'image' || mediaType === 'satellite' || mediaType === 'snapshot';
+  const refreshInterval = Math.max(MIN_REFRESH_SECONDS, refreshSeconds ?? DEFAULT_REFRESH_SECONDS);
+  // Seconds remaining until the next auto-refresh — shown as a countdown so
+  // the user can see the loop is alive even between reloads (some sources
+  // republish once a minute, and a static frame otherwise looks frozen).
+  const [secondsUntilRefresh, setSecondsUntilRefresh] = useState(refreshInterval);
+  useEffect(() => {
+    if (!isStillImage || paused || mediaError) return;
+    setSecondsUntilRefresh(refreshInterval);
+    const id = window.setInterval(() => {
+      setSecondsUntilRefresh((s) => {
+        if (s <= 1) {
+          // Bumping the tick triggers the URL change (and thus reloads),
+          // then we reset the countdown for the next cycle.
+          setRefreshTick((n) => n + 1);
+          return refreshInterval;
+        }
+        return s - 1;
+      });
+    }, 1000);
+    return () => window.clearInterval(id);
+    // refreshTick as a dep resets the countdown after a manual "refresh now".
+  }, [isStillImage, paused, mediaError, refreshInterval, refreshTick]);
+
+  const refreshNow = useCallback(() => {
+    setRefreshTick((n) => n + 1);
+    setSecondsUntilRefresh(refreshInterval);
+  }, [refreshInterval]);
+
+  // Append a cache-busting query parameter to force the browser to hit
+  // the backend proxy again (which itself may still serve a cached bytes
+  // response — that's fine, this only defeats the *browser* cache).
+  const refreshedUrl = useMemo(() => {
+    if (!isStillImage || !activeUrl) return activeUrl;
+    const sep = activeUrl.includes('?') ? '&' : '?';
+    return `${activeUrl}${sep}_r=${refreshTick}`;
+  }, [activeUrl, isStillImage, refreshTick]);
 
   const handleMediaFailure = useCallback(() => {
     setSourceIndex((idx) => {
@@ -91,8 +149,11 @@ export function CctvFullscreenModal({
       if (videoRef.current.paused) videoRef.current.play();
       else videoRef.current.pause();
       setPaused(videoRef.current.paused);
+    } else if (isStillImage) {
+      // For still-image cameras, "play/pause" toggles the auto-refresh loop.
+      setPaused((prev) => !prev);
     }
-  }, [mediaType]);
+  }, [mediaType, isStillImage]);
 
   return (
     <div
@@ -266,7 +327,7 @@ export function CctvFullscreenModal({
               {mediaType === 'mjpeg' && (
                 <img
                   key={activeUrl}
-                  src={activeUrl}
+                  src={refreshedUrl}
                   alt="MJPEG Feed"
                   style={{
                     maxWidth: '100%',
@@ -281,7 +342,7 @@ export function CctvFullscreenModal({
               {(mediaType === 'image' || mediaType === 'satellite') && (
                 <img
                   key={activeUrl}
-                  src={activeUrl}
+                  src={refreshedUrl}
                   alt="CCTV Feed"
                   style={{
                     maxWidth: '100%',
@@ -320,8 +381,60 @@ export function CctvFullscreenModal({
                 REC // 00:00:00:00
               </div>
 
-              {/* Play/Pause overlay for video streams */}
-              {isVideo && (
+              {/* Live snapshot indicator + manual refresh button (still images only) */}
+              {isStillImage && !mediaError && (
+                <div
+                  style={{
+                    position: 'absolute',
+                    top: 12,
+                    right: 14,
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 8,
+                  }}
+                >
+                  <span
+                    style={{
+                      fontSize: 10,
+                      color: paused ? '#94a3b8' : '#22d3ee',
+                      background: 'rgba(0,0,0,0.6)',
+                      padding: '3px 8px',
+                      fontFamily: 'monospace',
+                      letterSpacing: '0.08em',
+                      borderRadius: 2,
+                    }}
+                    title={t('cctv.refreshHelp')}
+                  >
+                    {paused
+                      ? t('cctv.autoRefreshPaused')
+                      : t('cctv.nextRefreshIn').replace('{seconds}', String(secondsUntilRefresh))}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={refreshNow}
+                    title={t('cctv.refreshNow')}
+                    aria-label={t('cctv.refreshNow')}
+                    style={{
+                      width: 28,
+                      height: 28,
+                      borderRadius: 2,
+                      background: 'rgba(0,0,0,0.6)',
+                      border: '1px solid rgba(8,145,178,0.5)',
+                      color: '#22d3ee',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <RefreshCw size={14} />
+                  </button>
+                </div>
+              )}
+
+              {/* Play/Pause overlay for video streams AND still-image cameras
+                  (for stills, "pause" freezes the auto-refresh loop). */}
+              {(isVideo || isStillImage) && !mediaError && (
                 <button
                   onClick={togglePlay}
                   style={{
