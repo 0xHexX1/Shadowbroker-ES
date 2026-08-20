@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { API_BASE } from '@/lib/api';
 import { fetchInfonetNodeStatusSnapshot } from '@/mesh/controlPlaneStatusClient';
+import { useTranslation } from '@/i18n';
 
 interface Stats {
   meshtastic: number;
@@ -38,6 +39,7 @@ function isArtiTransportBlocked(syncError: string, artiReady: boolean | null): b
 }
 
 export default function NetworkStats() {
+  const { t } = useTranslation();
   const [stats, setStats] = useState<Stats>(EMPTY);
 
   useEffect(() => {
@@ -111,19 +113,17 @@ export default function NetworkStats() {
       <span className="text-gray-700">|</span>
       <span>APRS <span className={stats.aprs > 0 ? 'text-green-400' : 'text-gray-600'}>{stats.aprs.toLocaleString()}</span></span>
       <span className="text-gray-700">|</span>
-      <span title="Distinct identities this node has seen on the accepted Infonet ledger. This is not a live user count.">
-        LEDGER NODES <span className="text-white">{stats.ledgerNodes}</span>
+      <span title={t('infonetUi.distinctIdentities')}>{t('infonetUi.ledgerNodes')}<span className="text-white">{stats.ledgerNodes}</span>
       </span>
       <span className="text-gray-700">|</span>
-      <span>EVENTS <span className="text-white">{stats.infonetEvents}</span></span>
+      <span>{t('infonetUi.events')}<span className="text-white">{stats.infonetEvents}</span></span>
       <span className="text-gray-700">|</span>
-      <span title="Peers this node syncs from (seed + swarm-discovered participants).">
-        SYNC PEERS <span className="text-white">{stats.syncPeers}</span>
+      <span title={t('infonetUi.peersFrom')}>{t('infonetUi.syncPeers')}<span className="text-white">{stats.syncPeers}</span>
       </span>
       {stats.seedPeers > stats.syncPeers ? (
         <>
           <span className="text-gray-700">|</span>
-          <span title="Bootstrap seed peers available from config or manifest.">SEEDS <span className="text-white">{stats.seedPeers}</span></span>
+          <span title={t('infonetUi.bootstrapSeeds')}>{t('infonetUi.seeds')}<span className="text-white">{stats.seedPeers}</span></span>
         </>
       ) : null}
     </div>

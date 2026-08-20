@@ -6,6 +6,7 @@ import QRCode from 'qrcode';
 
 import { API_BASE } from '@/lib/api';
 import { exportWormholeDmInvite } from '@/mesh/wormholeIdentityClient';
+import { useTranslation } from '@/i18n';
 
 interface ProfileViewProps {
   onBack: () => void;
@@ -46,6 +47,7 @@ const EMPTY_ORACLE_PROFILE: OracleProfileSummary = {
 };
 
 export default function ProfileView({ onBack, persona, isCitizen, nodeId, publicKey }: ProfileViewProps) {
+  const { t } = useTranslation();
   const [showWallet, setShowWallet] = useState(false);
   const [showBalance, setShowBalance] = useState(true);
   const [showTransactions, setShowTransactions] = useState(false);
@@ -228,30 +230,27 @@ export default function ProfileView({ onBack, persona, isCitizen, nodeId, public
           onClick={onBack}
           className="flex items-center text-cyan-500 hover:text-cyan-400 transition-all uppercase text-xs tracking-widest border border-cyan-900/50 px-3 py-1 bg-cyan-900/10 hover:bg-cyan-900/30 hover:border-cyan-500/50 mb-4"
         >
-          <ChevronLeft size={14} className="mr-1" />
-          RETURN TO MAIN
-        </button>
+          <ChevronLeft size={14} className="mr-1" />{t('infonetUi.returnMain')}</button>
         <h1 className="text-2xl font-bold text-cyan-400 uppercase tracking-widest flex items-center">
           <User className="mr-2 text-cyan-400" />
           {isCitizen ? 'CITIZEN' : 'SOVEREIGN'} PROFILE
         </h1>
-        <p className="text-gray-500 text-sm mt-1">Identity, reputation, and credits ledger.</p>
+        <p className="text-gray-500 text-sm mt-1">{t('infonetUi.identityLedger')}</p>
       </div>
 
       <div className="flex-1 overflow-y-auto pr-2 space-y-6 pb-4">
         <div className="border border-gray-800 bg-gray-900/20 p-4">
           <h2 className="text-cyan-400 font-bold mb-4 border-b border-gray-800 pb-2 flex items-center">
-            <User size={16} className="mr-2" /> IDENTITY
-          </h2>
+            <User size={16} className="mr-2" />{t('infonetUi.identityUpper')}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <p className="text-gray-500 text-xs uppercase tracking-widest">Agent ID</p>
+              <p className="text-gray-500 text-xs uppercase tracking-widest">{t('infonetUi.agentId')}</p>
               <p className="text-sm text-cyan-400 font-mono">{displayNodeId}</p>
-              <p className="text-gray-500 text-xs uppercase tracking-widest mt-3">Current Persona</p>
+              <p className="text-gray-500 text-xs uppercase tracking-widest mt-3">{t('infonetUi.currentPersona')}</p>
               <p className="text-xl text-gray-300 font-bold">{displayPersona}</p>
             </div>
             <div>
-              <p className="text-gray-500 text-xs uppercase tracking-widest">Citizenship Status</p>
+              <p className="text-gray-500 text-xs uppercase tracking-widest">{t('infonetUi.citizenshipStatus')}</p>
               <p className={`text-xl font-bold ${isCitizen ? 'text-green-400' : 'text-amber-500'}`}>
                 {isCitizen ? 'ACTIVE CITIZEN' : 'SOVEREIGN'}
               </p>
@@ -260,7 +259,7 @@ export default function ProfileView({ onBack, persona, isCitizen, nodeId, public
             <div className="md:col-span-2 border-t border-gray-800 pt-4 mt-2">
               <div className="flex justify-between items-end mb-2">
                 <div>
-                  <p className="text-gray-500 text-xs uppercase tracking-widest">Common Rep (Public Reputation)</p>
+                  <p className="text-gray-500 text-xs uppercase tracking-widest">{t('infonetUi.commonRep')}</p>
                   <p className="text-2xl text-cyan-400 font-bold">
                     {overallRep} <span className="text-sm text-gray-600">net</span>
                   </p>
@@ -271,7 +270,7 @@ export default function ProfileView({ onBack, persona, isCitizen, nodeId, public
                     <p className="text-lg font-bold text-green-400">{upvotes}</p>
                   </div>
                   <div>
-                    <p className="text-sm text-gray-500 uppercase tracking-widest">Dislikes</p>
+                    <p className="text-sm text-gray-500 uppercase tracking-widest">{t('infonetUi.dislikes')}</p>
                     <p className="text-lg font-bold text-red-400">{downvotes}</p>
                   </div>
                 </div>
@@ -282,30 +281,28 @@ export default function ProfileView({ onBack, persona, isCitizen, nodeId, public
                   style={{ width: `${repProgress}%` }}
                 />
               </div>
-              <p className="mt-2 text-sm text-gray-500 uppercase tracking-tighter">
-                Reputation is derived from live lit/dislike activity. Net rep can drop below zero even when the bar is clamped at zero.
-              </p>
+              <p className="mt-2 text-sm text-gray-500 uppercase tracking-tighter">{t('infonetUi.repDerived')}</p>
             </div>
 
             <div className="grid grid-cols-2 gap-4 md:col-span-2 mt-2">
               <div className="p-3 bg-gray-900/40 border border-gray-800">
-                <p className="text-sm text-gray-500 uppercase tracking-widest">Active Months</p>
+                <p className="text-sm text-gray-500 uppercase tracking-widest">{t('infonetUi.activeMonths')}</p>
                 <p className="text-xl text-white font-bold">0 MONTHS</p>
-                <p className="text-[13px] text-gray-600 mt-1 uppercase">No live citizenship accounting yet</p>
+                <p className="text-[13px] text-gray-600 mt-1 uppercase">{t('infonetUi.noCitizenship')}</p>
               </div>
               <div className="p-3 bg-gray-900/40 border border-gray-800">
-                <p className="text-sm text-gray-500 uppercase tracking-widest">Citizenship History</p>
+                <p className="text-sm text-gray-500 uppercase tracking-widest">{t('infonetUi.citizenshipHistory')}</p>
                 <p className="text-xl text-gray-400 font-bold">0 MONTHS</p>
-                <p className="text-[13px] text-gray-600 mt-1 uppercase">Placeholder totals removed</p>
+                <p className="text-[13px] text-gray-600 mt-1 uppercase">{t('infonetUi.placeholderRemoved')}</p>
               </div>
             </div>
 
             <div className="md:col-span-2">
-              <p className="text-gray-500 text-xs uppercase tracking-widest mb-1">Oracle Rep (Truth)</p>
+              <p className="text-gray-500 text-xs uppercase tracking-widest mb-1">{t('infonetUi.oracleRep')}</p>
               <div className="flex flex-col">
                 <div className="flex items-center justify-between mb-1">
                   <p className="text-xl text-cyan-400 font-bold">
-                    {oracleRep.toFixed(1)} <span className="text-xs text-gray-500 font-normal">AVAILABLE</span>
+                    {oracleRep.toFixed(1)} <span className="text-xs text-gray-500 font-normal">{t('infonetUi.available')}</span>
                   </p>
                   <p className="text-sm text-gray-500 uppercase">
                     Win Rate {oracleProfile.win_rate}% • W {oracleProfile.predictions_won} / L {oracleProfile.predictions_lost}
@@ -327,11 +324,10 @@ export default function ProfileView({ onBack, persona, isCitizen, nodeId, public
 
         <div className="border border-gray-800 bg-gray-900/20 p-4">
           <h2 className="text-cyan-400 font-bold mb-4 border-b border-gray-800 pb-2 flex items-center">
-            <ShieldCheck size={16} className="mr-2" /> NETWORK HEALTH (VCS ANALYSIS)
-          </h2>
+            <ShieldCheck size={16} className="mr-2" />{t('infonetUi.networkHealth')}</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="flex flex-col items-center justify-center p-4 border border-gray-800 bg-[#0a0a0a]">
-              <p className="text-sm text-gray-500 uppercase tracking-widest mb-2">Vote Correlation</p>
+              <p className="text-sm text-gray-500 uppercase tracking-widest mb-2">{t('infonetUi.voteCorrelation')}</p>
               <div className="relative h-20 w-20">
                 <svg className="h-full w-full" viewBox="0 0 36 36">
                   <path className="stroke-gray-800 stroke-[3]" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
@@ -341,13 +337,13 @@ export default function ProfileView({ onBack, persona, isCitizen, nodeId, public
                   <span className="text-sm font-bold text-gray-400">0.00</span>
                 </div>
               </div>
-              <p className="text-[12px] text-gray-500 mt-2 uppercase">NOT CALIBRATED</p>
+              <p className="text-[12px] text-gray-500 mt-2 uppercase">{t('infonetUi.notCalibrated')}</p>
             </div>
 
             <div className="md:col-span-2 space-y-4">
               <div>
                 <div className="flex justify-between items-center mb-1">
-                  <p className="text-sm text-gray-500 uppercase tracking-widest">Clustering Coefficient</p>
+                  <p className="text-sm text-gray-500 uppercase tracking-widest">{t('infonetUi.clusteringCoeff')}</p>
                   <p className="text-sm text-gray-400 font-bold">0.00</p>
                 </div>
                 <div className="h-1 w-full bg-gray-900 overflow-hidden">
@@ -356,7 +352,7 @@ export default function ProfileView({ onBack, persona, isCitizen, nodeId, public
               </div>
               <div>
                 <div className="flex justify-between items-center mb-1">
-                  <p className="text-sm text-gray-500 uppercase tracking-widest">Temporal Burst Detection</p>
+                  <p className="text-sm text-gray-500 uppercase tracking-widest">{t('infonetUi.burstDetection')}</p>
                   <p className="text-sm text-gray-400 font-bold">0.00</p>
                 </div>
                 <div className="h-1 w-full bg-gray-900 overflow-hidden">
@@ -375,27 +371,26 @@ export default function ProfileView({ onBack, persona, isCitizen, nodeId, public
 
         <div className="border border-gray-800 bg-gray-900/20 p-4">
           <h2 className="text-cyan-400 font-bold mb-4 border-b border-gray-800 pb-2 flex items-center">
-            <User size={16} className="mr-2" /> IDENTITY DOMAINS (HARD SEPARATION)
-          </h2>
+            <User size={16} className="mr-2" />{t('infonetUi.identityDomainsUpper')}</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             <div className="border border-gray-800 p-2 bg-[#0a0a0a]">
               <p className="text-sm text-gray-500 uppercase tracking-widest">Root</p>
-              <p className="text-xs text-red-400 font-bold">NEVER PUBLIC</p>
+              <p className="text-xs text-red-400 font-bold">{t('infonetUi.neverPublic')}</p>
             </div>
             <div className="border border-gray-800 p-2 bg-[#0a0a0a]">
               <p className="text-sm text-gray-500 uppercase tracking-widest">Transport</p>
-              <p className="text-xs text-green-400 font-bold">PUBLIC MESH</p>
+              <p className="text-xs text-green-400 font-bold">{t('infonetUi.publicMesh')}</p>
             </div>
             <div className="border border-gray-800 p-2 bg-[#0a0a0a]">
-              <p className="text-sm text-gray-500 uppercase tracking-widest">DM Alias</p>
-              <p className="text-xs text-cyan-400 font-bold">SEMI-OBFUSCATED</p>
+              <p className="text-sm text-gray-500 uppercase tracking-widest">{t('infonetUi.dmAlias')}</p>
+              <p className="text-xs text-cyan-400 font-bold">{t('infonetUi.semiObfuscated')}</p>
             </div>
             <div className="border border-gray-800 p-2 bg-[#0a0a0a]">
-              <p className="text-sm text-gray-500 uppercase tracking-widest">Gate Session</p>
-              <p className="text-xs text-cyan-400 font-bold">ANONYMOUS</p>
+              <p className="text-sm text-gray-500 uppercase tracking-widest">{t('infonetUi.gateSession')}</p>
+              <p className="text-xs text-cyan-400 font-bold">{t('infonetUi.anonymous')}</p>
             </div>
             <div className="border border-gray-800 p-2 bg-[#0a0a0a]">
-              <p className="text-sm text-gray-500 uppercase tracking-widest">Gate Persona</p>
+              <p className="text-sm text-gray-500 uppercase tracking-widest">{t('infonetUi.gatePersona')}</p>
               <p className="text-xs text-cyan-400 font-bold">{displayPersona}</p>
             </div>
             <div className="border border-gray-800 p-2 bg-[#0a0a0a]">
@@ -407,8 +402,7 @@ export default function ProfileView({ onBack, persona, isCitizen, nodeId, public
 
         <div className="border border-gray-800 bg-gray-900/20 p-4">
           <h2 className="text-cyan-400 font-bold mb-4 border-b border-gray-800 pb-2 flex items-center">
-            <ShieldCheck size={16} className="mr-2" /> FIRST-CONTACT BOOTSTRAP
-          </h2>
+            <ShieldCheck size={16} className="mr-2" />{t('infonetUi.firstContactBootstrap')}</h2>
           <div className="space-y-4">
             <p className="text-sm text-gray-400 leading-[1.7]">
               Export a signed DM invite for trusted out-of-band exchange. This pins first contact to
@@ -427,9 +421,7 @@ export default function ProfileView({ onBack, persona, isCitizen, nodeId, public
                 onClick={() => void handleCopyDmInvite()}
                 disabled={!dmInviteBlob}
                 className="px-4 py-2 border border-emerald-500/40 bg-emerald-950/20 text-emerald-300 text-xs tracking-[0.18em] uppercase disabled:opacity-50"
-              >
-                Copy Invite
-              </button>
+              >{t('infonetUi.copyInvite')}</button>
             </div>
             {dmInviteFingerprint && (
               <div className="text-sm text-emerald-300 font-mono">
@@ -451,14 +443,12 @@ export default function ProfileView({ onBack, persona, isCitizen, nodeId, public
               value={dmInviteBlob}
               readOnly
               className="w-full min-h-[220px] bg-[#0a0a0a] border border-gray-800 px-4 py-3 text-sm text-gray-300 font-mono outline-none"
-              placeholder="Generate a signed DM invite to display the export blob here."
+              placeholder={t('infonetUi.generateInvite')}
               spellCheck={false}
             />
             {dmInviteQrSrc && (
               <div className="border border-emerald-500/20 bg-[#0a0a0a] p-4">
-                <div className="text-xs text-emerald-300 uppercase tracking-[0.18em] mb-3">
-                  QR Invite
-                </div>
+                <div className="text-xs text-emerald-300 uppercase tracking-[0.18em] mb-3">{t('infonetUi.qrInvite')}</div>
                 <div className="flex flex-col items-center gap-3">
                   <img
                     src={dmInviteQrSrc}
@@ -477,13 +467,12 @@ export default function ProfileView({ onBack, persona, isCitizen, nodeId, public
 
         <div className="border border-gray-800 bg-gray-900/20 p-4">
           <h2 className="text-cyan-400 font-bold mb-4 border-b border-gray-800 pb-2 flex items-center">
-            <Wallet size={16} className="mr-2" /> CREDITS LEDGER
-          </h2>
+            <Wallet size={16} className="mr-2" />{t('infonetUi.creditsLedger')}</h2>
 
           <div className="space-y-4">
             <div className="flex items-center justify-between p-3 bg-[#0a0a0a] border border-gray-800">
               <div>
-                <p className="text-gray-500 text-xs uppercase tracking-widest mb-1">Credits Account Reference</p>
+                <p className="text-gray-500 text-xs uppercase tracking-widest mb-1">{t('infonetUi.creditsRef')}</p>
                 <p className="text-sm md:text-base text-gray-300 font-mono tracking-wider">
                   {showWallet ? creditsReference : '****************************************'}
                 </p>
@@ -498,7 +487,7 @@ export default function ProfileView({ onBack, persona, isCitizen, nodeId, public
 
             <div className="flex items-center justify-between p-3 bg-[#0a0a0a] border border-gray-800">
               <div>
-                <p className="text-gray-500 text-xs uppercase tracking-widest mb-1">Available Credits</p>
+                <p className="text-gray-500 text-xs uppercase tracking-widest mb-1">{t('infonetUi.availableCredits')}</p>
                 <p className="text-2xl text-green-400 font-mono font-bold">
                   {showBalance ? `${creditsBalance.toFixed(2)} Credits` : '****.** Credits'}
                 </p>
@@ -541,9 +530,7 @@ export default function ProfileView({ onBack, persona, isCitizen, nodeId, public
                       </div>
                     ))
                   ) : (
-                    <div className="border border-gray-800 bg-gray-900/10 p-3 text-sm text-gray-500 uppercase tracking-widest">
-                      No credits activity recorded yet.
-                    </div>
+                    <div className="border border-gray-800 bg-gray-900/10 p-3 text-sm text-gray-500 uppercase tracking-widest">{t('infonetUi.noCreditsActivity')}</div>
                   )}
                 </div>
               )}

@@ -3,6 +3,8 @@ import { Marker } from 'react-map-gl/maplibre';
 import type { Earthquake, SelectedEntity, Ship, TrackedFlight, UAV } from '@/types/dashboard';
 import type { SpreadAlertItem } from '@/utils/alertSpread';
 import { TELEGRAM_MARKER_OFFSET } from '@/components/map/geoJSONBuilders';
+import { useTranslation } from '@/i18n';
+import { localizedTitle } from '@/lib/localizedText';
 
 // Shared monospace label style base
 const LABEL_BASE: React.CSSProperties = {
@@ -314,6 +316,7 @@ export function ThreatMarkers({
   onEntityClick,
   onDismiss,
 }: ThreatMarkerProps) {
+  const { locale } = useTranslation();
   return (
     <>
       {spreadAlerts.map((n) => {
@@ -457,7 +460,7 @@ export function ThreatMarkers({
                     lineHeight: '1.4',
                   }}
                 >
-                  {n.title}
+                  {localizedTitle(n, locale)}
                 </div>
                 {count > 1 && (
                   <div

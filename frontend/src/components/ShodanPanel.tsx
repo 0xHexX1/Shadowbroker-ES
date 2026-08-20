@@ -544,7 +544,7 @@ export default function ShodanPanel({
           ))}
           <button
             onClick={refreshStatus}
-            title="Refresh Shodan status"
+            title={t('shodanUi.refreshStatus')}
             className="ml-auto text-green-600 transition-colors hover:text-green-400 p-0.5"
           >
             <RefreshCw size={11} />
@@ -555,15 +555,13 @@ export default function ShodanPanel({
           <div className="mb-2 border border-green-700/30 bg-green-950/10 px-2.5 py-2">
             <div className="flex items-center gap-1.5 text-[11px] font-mono text-green-300 mb-1.5">
               <KeyRound size={10} />
-              <span className="tracking-wider">SHODAN API KEY</span>
+              <span className="tracking-wider">{t('shodanUi.apiKey')}</span>
               <a
                 href="https://account.shodan.io/billing"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="ml-auto text-[9px] text-green-500/60 hover:text-green-400 transition-colors"
-              >
-                GET KEY →
-              </a>
+              >{t('shodanUi.getKey')}</a>
             </div>
             <div className="flex items-center gap-1">
               <input
@@ -582,7 +580,7 @@ export default function ShodanPanel({
                       .finally(() => setKeySaving(false));
                   }
                 }}
-                placeholder="Paste your Shodan API key"
+                placeholder={t('shodanUi.pasteKey')}
                 className="flex-1 border border-green-900/50 bg-black/70 px-2 py-1 text-[11px] font-mono text-green-300 outline-none transition-colors focus:border-green-500/60 placeholder:text-green-800"
               />
               <button
@@ -639,7 +637,7 @@ export default function ShodanPanel({
                     max={2}
                     value={page}
                     onChange={(e) => setPage(Math.max(1, Math.min(2, Number(e.target.value) || 1)))}
-                    title="Page number"
+                    title={t('shodanUi.pageNumber')}
                     className="w-12 border border-green-900/50 bg-black/70 px-1.5 py-1 text-center text-green-300 outline-none transition-colors focus:border-green-500/60"
                   />
                 )}
@@ -670,15 +668,13 @@ export default function ShodanPanel({
           <button
             onClick={handleClear}
             className="border border-green-900/40 px-2.5 py-1.5 text-green-600 transition-colors hover:border-green-700/60 hover:text-green-400"
-          >
-            CLEAR
-          </button>
+          >{t('shodanUi.clear')}</button>
         </div>
 
         {/* ── Marker Style ── */}
         <div className="mt-2 border border-green-900/40 bg-black/60 px-2.5 py-2">
           <div className="mb-1.5 flex items-center justify-between">
-            <span className="text-[10px] font-mono tracking-widest text-green-600 uppercase">Style</span>
+            <span className="text-[10px] font-mono tracking-widest text-green-600 uppercase">{t('shodanUi.style')}</span>
             <span className="text-[13px] leading-none" style={{ color: styleConfig.color }}>
               {SHAPE_OPTIONS.find((s) => s.value === styleConfig.shape)?.glyph ?? '●'}
             </span>
@@ -740,7 +736,7 @@ export default function ShodanPanel({
 
         {/* ── Presets & Data ── */}
         <div className="mt-2 border border-green-900/40 bg-black/60 px-2.5 py-2">
-          <div className="mb-1.5 text-[10px] font-mono tracking-widest text-green-600 uppercase">Presets</div>
+          <div className="mb-1.5 text-[10px] font-mono tracking-widest text-green-600 uppercase">{t('shodanUi.presets')}</div>
           <div className="flex items-center gap-1.5 mb-1.5">
             <input
               value={presetLabel}
@@ -748,13 +744,13 @@ export default function ShodanPanel({
               placeholder="label"
               className="flex-1 border border-green-900/50 bg-black/70 px-2 py-1 text-[11px] font-mono text-green-300 outline-none transition-colors focus:border-green-500/60"
             />
-            <button onClick={handleSavePreset} title="Save preset" className="border border-green-600/40 p-1 text-green-400 transition-colors hover:border-green-500/70">
+            <button onClick={handleSavePreset} title={t('shodanUi.savePreset')} className="border border-green-600/40 p-1 text-green-400 transition-colors hover:border-green-500/70">
               <Save size={11} />
             </button>
-            <button onClick={exportPresets} disabled={!presets.length} title="Export presets" className="border border-green-900/40 p-1 text-green-600 transition-colors hover:border-green-700/60 hover:text-green-400 disabled:opacity-40">
+            <button onClick={exportPresets} disabled={!presets.length} title={t('shodanUi.exportPresets')} className="border border-green-900/40 p-1 text-green-600 transition-colors hover:border-green-700/60 hover:text-green-400 disabled:opacity-40">
               <Download size={11} />
             </button>
-            <button onClick={() => presetImportRef.current?.click()} title="Import presets" className="border border-green-900/40 p-1 text-green-600 transition-colors hover:border-green-700/60 hover:text-green-400">
+            <button onClick={() => presetImportRef.current?.click()} title={t('shodanUi.importPresets')} className="border border-green-900/40 p-1 text-green-600 transition-colors hover:border-green-700/60 hover:text-green-400">
               <Upload size={11} />
             </button>
           </div>
@@ -765,23 +761,23 @@ export default function ShodanPanel({
                   <button onClick={() => applyPreset(preset)} className="min-w-0 flex-1 truncate text-left text-[11px] font-mono text-green-300 transition-colors hover:text-green-200">
                     {preset.label}
                   </button>
-                  <button onClick={() => removePreset(preset.id)} title="Delete preset" className="ml-1.5 text-[10px] font-mono text-green-700/70 transition-colors hover:text-red-300">✕</button>
+                  <button onClick={() => removePreset(preset.id)} title={t('shodanUi.deletePreset')} className="ml-1.5 text-[10px] font-mono text-green-700/70 transition-colors hover:text-red-300">✕</button>
                 </div>
               ))}
             </div>
           )}
           {currentResults.length > 0 && (
             <div className="flex items-center gap-1.5 pt-1.5 border-t border-green-900/30">
-              <span className="text-[10px] font-mono text-green-600">Export:</span>
+              <span className="text-[10px] font-mono text-green-600">{t('shodanUi.export')}</span>
               <button onClick={exportResultsJson} className="text-[10px] font-mono text-green-500 hover:text-green-300 transition-colors">JSON</button>
               <span className="text-green-900">·</span>
               <button onClick={exportResultsCsv} className="text-[10px] font-mono text-green-500 hover:text-green-300 transition-colors">CSV</button>
               <span className="text-green-900">·</span>
-              <button onClick={() => resultImportRef.current?.click()} className="text-[10px] font-mono text-green-500 hover:text-green-300 transition-colors">Import</button>
+              <button onClick={() => resultImportRef.current?.click()} className="text-[10px] font-mono text-green-500 hover:text-green-300 transition-colors">{t('shodanUi.import')}</button>
             </div>
           )}
-          <input ref={presetImportRef} type="file" accept=".json,application/json" className="hidden" title="Import presets file" onChange={(e) => void importPresets(e)} />
-          <input ref={resultImportRef} type="file" accept=".json,application/json" className="hidden" title="Import results file" onChange={(e) => void importResults(e)} />
+          <input ref={presetImportRef} type="file" accept=".json,application/json" className="hidden" title={t('shodanUi.importPresetsFile')} onChange={(e) => void importPresets(e)} />
+          <input ref={resultImportRef} type="file" accept=".json,application/json" className="hidden" title={t('shodanUi.importResultsFile')} onChange={(e) => void importResults(e)} />
         </div>
 
         {/* Status / Errors */}
@@ -806,9 +802,9 @@ export default function ShodanPanel({
 
         {countSummary && (
           <div className="mt-3 max-h-40 space-y-2 overflow-y-auto border border-green-900/40 bg-black/80 p-3 styled-scrollbar">
-            <div className="text-[13px] font-mono tracking-[0.22em] text-green-500">FACETS</div>
+            <div className="text-[13px] font-mono tracking-[0.22em] text-green-500">{t('shodanUi.facets')}</div>
             {Object.entries(countSummary.facets).length === 0 ? (
-              <div className="text-sm font-mono text-green-300/80">No facet buckets returned.</div>
+              <div className="text-sm font-mono text-green-300/80">{t('shodanUi.noFacets')}</div>
             ) : (
               Object.entries(countSummary.facets).map(([name, buckets]) => (
                 <div key={name}>
@@ -840,7 +836,7 @@ export default function ShodanPanel({
               <span className="text-right">{hostSummary.asn || 'UNKNOWN'}</span>
               <span>ISP</span>
               <span className="text-right">{hostSummary.isp || 'UNKNOWN'}</span>
-              <span>PORTS</span>
+              <span>{t('shodanUi.ports')}</span>
               <span className="text-right">{hostSummary.ports.slice(0, 8).join(', ') || 'NONE'}</span>
             </div>
           </div>
@@ -849,7 +845,7 @@ export default function ShodanPanel({
         {currentResults.length > 0 && (
           <div className="mt-3 max-h-44 overflow-y-auto border border-green-900/40 bg-black/80 p-2 styled-scrollbar">
             <div className="mb-2 flex items-center justify-between text-[13px] font-mono text-green-500">
-              <span className="tracking-[0.22em]">MAPPED HOSTS</span>
+              <span className="tracking-[0.22em]">{t('shodanUi.mappedHosts')}</span>
               <span>{currentResults.length.toLocaleString()}</span>
             </div>
             <div className="space-y-1.5">

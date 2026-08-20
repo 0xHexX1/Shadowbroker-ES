@@ -17,6 +17,9 @@ import type { NewsArticle } from '@/types/dashboard';
 export interface ToastItem {
   id: string;
   title: string;
+  /** Carried over from the article so the toast can render in the reader's language. */
+  title_translated?: string;
+  translate_to?: string;
   source: string;
   risk_score: number;
   lat: number;
@@ -52,6 +55,8 @@ export function useAlertToasts() {
       newToasts.push({
         id: key,
         title: article.title,
+        title_translated: article.title_translated,
+        translate_to: article.translate_to,
         source: article.source,
         risk_score: article.risk_score,
         lat: article.lat || article.coords?.[0] || 0,

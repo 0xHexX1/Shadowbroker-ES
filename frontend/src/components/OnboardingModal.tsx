@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from '@/lib/motion';
 import { X, ExternalLink, Key, Shield, Radar, Globe, Satellite, Ship, Radio, Bot, Copy, Check, Network } from 'lucide-react';
+import { useTranslation } from '@/i18n';
 
 const CURRENT_ONBOARDING_VERSION = '0.9.81-agentic-onboarding-1';
 const STORAGE_KEY = `shadowbroker_onboarding_complete_v${CURRENT_ONBOARDING_VERSION}`;
@@ -88,6 +89,7 @@ const OnboardingModal = React.memo(function OnboardingModal({
   onClose,
   onOpenSettings,
 }: OnboardingModalProps) {
+  const { t } = useTranslation();
   const [step, setStep] = useState(0);
   const [setupKeys, setSetupKeys] = useState({
     OPENSKY_CLIENT_ID: '',
@@ -332,12 +334,8 @@ const OnboardingModal = React.memo(function OnboardingModal({
                   <Shield size={20} className="text-cyan-400" />
                 </div>
                 <div>
-                  <h2 className="text-sm font-bold tracking-[0.2em] text-[var(--text-primary)] font-mono">
-                    MISSION BRIEFING
-                  </h2>
-                  <span className="text-[13px] text-[var(--text-muted)] font-mono tracking-widest">
-                    FIRST-TIME SETUP
-                  </span>
+                  <h2 className="text-sm font-bold tracking-[0.2em] text-[var(--text-primary)] font-mono">{t('onboardingModal.missionBriefing')}</h2>
+                  <span className="text-[13px] text-[var(--text-muted)] font-mono tracking-widest">{t('onboardingModal.firstTimeSetup')}</span>
                 </div>
               </div>
               <button
@@ -374,14 +372,8 @@ const OnboardingModal = React.memo(function OnboardingModal({
                   <div className="text-lg font-bold tracking-[0.3em] text-[var(--text-primary)] font-mono mb-2">
                     T R U S T <span className="text-cyan-400">M O D E S</span>
                   </div>
-                  <p className="hidden">
-                    Real-time OSINT dashboard aggregating 12+ live intelligence sources. Flights,
-                    ships, satellites, earthquakes, conflicts, and more — all on one map.
-                  </p>
-                  <p className="text-[11px] text-[var(--text-secondary)] font-mono leading-relaxed max-w-md mx-auto">
-                    These modes explain what lane the network is using. Set up the API keys first,
-                    then use this screen to understand public mesh versus private Wormhole paths.
-                  </p>
+                  <p className="hidden">{t('onboardingModal.intro')}</p>
+                  <p className="text-[11px] text-[var(--text-secondary)] font-mono leading-relaxed max-w-md mx-auto">{t('onboardingModal.trustModesDetail')}</p>
                 </div>
 
                 <div className="hidden">
@@ -404,27 +396,22 @@ const OnboardingModal = React.memo(function OnboardingModal({
                   <div className="flex items-start gap-2">
                     <Shield size={14} className="text-cyan-400 mt-0.5 flex-shrink-0" />
                     <div>
-                      <p className="text-[11px] text-cyan-300 font-mono font-bold mb-1">
-                        TRUST MODES
-                      </p>
+                      <p className="text-[11px] text-cyan-300 font-mono font-bold mb-1">{t('onboardingModal.trustModes')}</p>
                       <div className="space-y-1 text-sm text-[var(--text-secondary)] font-mono leading-relaxed">
                         <div>
-                          <span className="text-orange-300">PUBLIC / DEGRADED</span> — Meshtastic,
+                          <span className="text-orange-300">{t('onboardingModal.publicDegraded')}</span> — Meshtastic,
                           APRS, and perimeter feeds. Observable and linkable.
                         </div>
                         <div>
-                          <span className="text-yellow-300">PRIVATE / TRANSITIONAL</span> —
+                          <span className="text-yellow-300">{t('onboardingModal.privateTransitional')}</span> —
                           Wormhole lane is active. Gate chat runs on this lane, but metadata resistance is reduced until Reticulum is ready.
                         </div>
                         <div>
-                          <span className="text-green-300">PRIVATE / STRONG</span> — Wormhole and
+                          <span className="text-green-300">{t('onboardingModal.privateStrong')}</span> — Wormhole and
                           Reticulum are both ready. Dead Drop / DM requires this tier for the strongest privacy posture.
                         </div>
                       </div>
-                      <p className="mt-2 text-sm text-[var(--text-secondary)] font-mono leading-relaxed">
-                        Public mesh is not private just because Wormhole exists. Use Wormhole when
-                        you want the private lane, and treat public mesh as public.
-                      </p>
+                      <p className="mt-2 text-sm text-[var(--text-secondary)] font-mono leading-relaxed">{t('onboardingModal.meshWarning')}</p>
                     </div>
                   </div>
                 </div>
@@ -434,9 +421,7 @@ const OnboardingModal = React.memo(function OnboardingModal({
             {step === 1 && (
               <div className="space-y-5">
                 <div>
-                  <p className="text-[11px] text-violet-300 font-mono font-bold tracking-widest mb-2">
-                    STEP 1 - WHERE IS YOUR AGENT?
-                  </p>
+                  <p className="text-[11px] text-violet-300 font-mono font-bold tracking-widest mb-2">{t('onboardingModal.step1')}</p>
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       onClick={() => setAgentMode('local')}
@@ -446,12 +431,8 @@ const OnboardingModal = React.memo(function OnboardingModal({
                           : 'border-[var(--border-primary)] hover:border-cyan-500/30'
                       }`}
                     >
-                      <p className={`text-sm font-mono font-bold ${agentMode === 'local' ? 'text-cyan-300' : 'text-[var(--text-secondary)]'}`}>
-                        Local
-                      </p>
-                      <p className="text-[10px] text-[var(--text-muted)] font-mono mt-1">
-                        Same machine as ShadowBroker
-                      </p>
+                      <p className={`text-sm font-mono font-bold ${agentMode === 'local' ? 'text-cyan-300' : 'text-[var(--text-secondary)]'}`}>{t('onboardingModal.local')}</p>
+                      <p className="text-[10px] text-[var(--text-muted)] font-mono mt-1">{t('onboardingModal.sameMachine')}</p>
                     </button>
                     <button
                       onClick={() => setAgentMode('remote')}
@@ -461,20 +442,14 @@ const OnboardingModal = React.memo(function OnboardingModal({
                           : 'border-[var(--border-primary)] hover:border-violet-500/30'
                       }`}
                     >
-                      <p className={`text-sm font-mono font-bold ${agentMode === 'remote' ? 'text-violet-300' : 'text-[var(--text-secondary)]'}`}>
-                        Remote
-                      </p>
-                      <p className="text-[10px] text-[var(--text-muted)] font-mono mt-1">
-                        Different machine over Tor
-                      </p>
+                      <p className={`text-sm font-mono font-bold ${agentMode === 'remote' ? 'text-violet-300' : 'text-[var(--text-secondary)]'}`}>{t('onboardingModal.remote')}</p>
+                      <p className="text-[10px] text-[var(--text-muted)] font-mono mt-1">{t('onboardingModal.differentMachine')}</p>
                     </button>
                   </div>
                 </div>
 
                 <div>
-                  <p className="text-[11px] text-violet-300 font-mono font-bold tracking-widest mb-2">
-                    STEP 2 - WHAT CAN IT DO?
-                  </p>
+                  <p className="text-[11px] text-violet-300 font-mono font-bold tracking-widest mb-2">{t('onboardingModal.step2')}</p>
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       onClick={() => void saveAgentTier('restricted')}
@@ -485,11 +460,8 @@ const OnboardingModal = React.memo(function OnboardingModal({
                       }`}
                     >
                       <p className="text-sm text-green-300 font-mono font-bold flex items-center gap-2">
-                        <Shield size={14} /> Read Only
-                      </p>
-                      <p className="text-[10px] text-[var(--text-muted)] font-mono mt-2">
-                        Can see live telemetry but cannot change anything
-                      </p>
+                        <Shield size={14} />{t('onboardingModal.readOnly')}</p>
+                      <p className="text-[10px] text-[var(--text-muted)] font-mono mt-2">{t('onboardingModal.readOnlyDetail')}</p>
                     </button>
                     <button
                       onClick={() => void saveAgentTier('full')}
@@ -500,11 +472,8 @@ const OnboardingModal = React.memo(function OnboardingModal({
                       }`}
                     >
                       <p className="text-sm text-amber-300 font-mono font-bold flex items-center gap-2">
-                        <Network size={14} /> Full Access
-                      </p>
-                      <p className="text-[10px] text-[var(--text-muted)] font-mono mt-2">
-                        Can place pins, create layers, and trigger display actions
-                      </p>
+                        <Network size={14} />{t('onboardingModal.fullAccess')}</p>
+                      <p className="text-[10px] text-[var(--text-muted)] font-mono mt-2">{t('onboardingModal.fullAccessDetail')}</p>
                     </button>
                   </div>
                 </div>
@@ -512,12 +481,8 @@ const OnboardingModal = React.memo(function OnboardingModal({
                 <div>
                   <div className="flex items-center justify-between gap-3 mb-2">
                     <div>
-                      <p className="text-[11px] text-violet-300 font-mono font-bold tracking-widest">
-                        STEP 3 - COPY THIS INTO YOUR AGENT
-                      </p>
-                      <p className="text-[10px] text-[var(--text-muted)] font-mono mt-1">
-                        Generate a local key, then copy these variables into OpenClaw, Hermes, or another HMAC agent.
-                      </p>
+                      <p className="text-[11px] text-violet-300 font-mono font-bold tracking-widest">{t('onboardingModal.step3')}</p>
+                      <p className="text-[10px] text-[var(--text-muted)] font-mono mt-1">{t('onboardingModal.generateKey')}</p>
                     </div>
                     <button
                       onClick={() => void fetchAgentConnectInfo(true)}
@@ -532,12 +497,8 @@ const OnboardingModal = React.memo(function OnboardingModal({
                     <div className="mb-2 border border-violet-500/30 bg-violet-950/20 p-3">
                       <div className="flex items-start justify-between gap-3">
                         <div>
-                          <p className="text-[11px] text-violet-200 font-mono font-bold tracking-widest">
-                            TOR REQUIRED FOR REMOTE AGENTS
-                          </p>
-                          <p className="text-[10px] text-[var(--text-muted)] font-mono mt-1 leading-relaxed">
-                            ShadowBroker will install or use Tor locally, then create a private .onion link for this backend.
-                          </p>
+                          <p className="text-[11px] text-violet-200 font-mono font-bold tracking-widest">{t('onboardingModal.torRequired')}</p>
+                          <p className="text-[10px] text-[var(--text-muted)] font-mono mt-1 leading-relaxed">{t('onboardingModal.torDetail')}</p>
                         </div>
                         <button
                           onClick={() => void prepareTorAgentAddress()}
@@ -576,9 +537,7 @@ const OnboardingModal = React.memo(function OnboardingModal({
                   )}
                 </div>
 
-                <p className="text-[11px] text-orange-300/80 font-mono leading-relaxed">
-                  Remote agent access uses the signed HTTP API over Tor. Wormhole uses the same Tor/Arti transport lane when it is available; MLS-native agent transport is still planned.
-                </p>
+                <p className="text-[11px] text-orange-300/80 font-mono leading-relaxed">{t('onboardingModal.remoteDetail')}</p>
               </div>
             )}
 
@@ -588,9 +547,7 @@ const OnboardingModal = React.memo(function OnboardingModal({
                   <div className="flex items-start gap-2">
                     <Key size={14} className="text-yellow-500 mt-0.5 flex-shrink-0" />
                     <div>
-                      <p className="text-[11px] text-yellow-400 font-mono font-bold mb-1">
-                        START HERE
-                      </p>
+                      <p className="text-[11px] text-yellow-400 font-mono font-bold mb-1">{t('onboardingModal.startHere')}</p>
                       <p className="text-sm text-[var(--text-secondary)] font-mono leading-relaxed">
                         OpenSky Network and AIS Stream are the free keys that make ShadowBroker
                         useful immediately: live aircraft and vessel tracking. Optionally add an
@@ -604,13 +561,8 @@ const OnboardingModal = React.memo(function OnboardingModal({
 
                 <div className="border border-cyan-900/40 bg-cyan-950/10 p-4 space-y-3">
                   <div>
-                    <p className="text-[11px] text-cyan-300 font-mono font-bold tracking-widest">
-                      QUICK LOCAL SETUP
-                    </p>
-                    <p className="text-sm text-[var(--text-secondary)] font-mono leading-relaxed mt-1">
-                      Paste keys here once. ShadowBroker stores them server-side only and never
-                      displays the secret back in the browser.
-                    </p>
+                    <p className="text-[11px] text-cyan-300 font-mono font-bold tracking-widest">{t('onboardingModal.quickLocalSetup')}</p>
+                    <p className="text-sm text-[var(--text-secondary)] font-mono leading-relaxed mt-1">{t('onboardingModal.pasteKeys')}</p>
                   </div>
                   {[
                     ['OPENSKY_CLIENT_ID', 'OpenSky Client ID'],
@@ -659,13 +611,9 @@ const OnboardingModal = React.memo(function OnboardingModal({
                         {api.icon}
                         <span className="text-xs font-mono text-white font-bold">{api.name}</span>
                         {api.required ? (
-                          <span className="text-[12px] font-mono px-1.5 py-0.5 border border-yellow-500/30 text-yellow-400 bg-yellow-950/20">
-                            REQUIRED
-                          </span>
+                          <span className="text-[12px] font-mono px-1.5 py-0.5 border border-yellow-500/30 text-yellow-400 bg-yellow-950/20">{t('onboardingModal.required')}</span>
                         ) : (
-                          <span className="text-[12px] font-mono px-1.5 py-0.5 border border-teal-500/30 text-teal-300 bg-teal-950/20">
-                            OPTIONAL
-                          </span>
+                          <span className="text-[12px] font-mono px-1.5 py-0.5 border border-teal-500/30 text-teal-300 bg-teal-950/20">{t('onboardingModal.optional')}</span>
                         )}
                       </div>
                       <a
@@ -673,8 +621,7 @@ const OnboardingModal = React.memo(function OnboardingModal({
                         target="_blank"
                         rel="noopener noreferrer"
                         className={`text-sm font-mono text-${api.color}-400 hover:text-${api.color}-300 flex items-center gap-1 transition-colors`}
-                      >
-                        GET KEY <ExternalLink size={10} />
+                      >{t('onboardingModal.getKey')}<ExternalLink size={10} />
                       </a>
                     </div>
                     <p className="text-sm text-[var(--text-secondary)] font-mono mb-3">
@@ -699,9 +646,7 @@ const OnboardingModal = React.memo(function OnboardingModal({
                   onClick={handleOpenSettings}
                   className="w-full py-3 bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 hover:bg-cyan-500/20 transition-colors text-[11px] font-mono tracking-widest flex items-center justify-center gap-2"
                 >
-                  <Key size={14} />
-                  OPEN SETTINGS TO ENTER KEYS
-                </button>
+                  <Key size={14} />{t('onboardingModal.openSettings')}</button>
               </div>
             )}
 
@@ -742,9 +687,7 @@ const OnboardingModal = React.memo(function OnboardingModal({
                   : 'border-[var(--border-primary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-secondary)]'
               }`}
               disabled={step === 0}
-            >
-              PREV
-            </button>
+            >{t('onboardingModal.prev')}</button>
 
             <div className="flex gap-1.5">
               {[0, 1, 2, 3].map((i) => (
@@ -759,16 +702,12 @@ const OnboardingModal = React.memo(function OnboardingModal({
               <button
                 onClick={() => setStep(step + 1)}
                 className="px-4 py-2 border border-cyan-500/40 text-cyan-400 hover:bg-cyan-500/10 text-sm font-mono tracking-widest transition-all"
-              >
-                NEXT
-              </button>
+              >{t('onboardingModal.next')}</button>
             ) : (
               <button
                 onClick={handleDismiss}
                 className="px-4 py-2 bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 hover:bg-cyan-500/30 text-sm font-mono tracking-widest transition-all"
-              >
-                LAUNCH
-              </button>
+              >{t('onboardingModal.launch')}</button>
             )}
           </div>
         </div>

@@ -271,7 +271,14 @@ export interface CCTVCamera {
   direction_facing?: string;
   source_agency?: string;
   media_url?: string;
-  media_type?: 'image' | 'hls' | 'mjpeg';
+  media_type?: 'image' | 'hls' | 'mjpeg' | 'video' | 'satellite' | 'snapshot';
+  /**
+   * Backend hint: how often (seconds) the source refreshes its snapshot.
+   * Matches the proxy's per-source cache window; the modal uses it as
+   * its auto-reload interval for still-image cameras. Undefined -> use
+   * the modal's own default.
+   */
+  refresh_seconds?: number;
 }
 
 // ─── KIWISDR RECEIVERS ─────────────────────────────────────────────────────
@@ -617,6 +624,14 @@ export interface CorrelationAlert {
 export interface NewsArticle {
   id: number | string;
   title: string;
+  /**
+   * Server-side translation of `title`, present only when the backend ran
+   * with NEWS_TRANSLATE_TARGET set and the headline was not already in that
+   * language. `translate_to` records which language it was translated into,
+   * so the UI only shows it when the active locale matches.
+   */
+  title_translated?: string;
+  translate_to?: string;
   summary: string;
   source: string;
   link: string;

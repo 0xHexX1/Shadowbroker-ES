@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { ExternalLink } from 'lucide-react';
+import { useTranslation } from '@/i18n';
 
 function asRecord(value: unknown): Record<string, unknown> | null {
   return value && typeof value === 'object' && !Array.isArray(value)
@@ -88,12 +89,13 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 }
 
 function GitHubDossier({ data }: { data: Record<string, unknown> }) {
+  const { t } = useTranslation();
   const profile = asRecord(data.profile) || {};
   const repos = asArray(data.repos) as Array<Record<string, unknown>>;
   const displayName = fmt(profile.name) !== '—' ? String(profile.name) : fmt(data.username);
 
   return (
-    <DossierShell title="GITHUB DOSSIER">
+    <DossierShell title={t('reconUi.githubDossier')}>
       <DossierRow label="HANDLE" value={`@${fmt(data.username)}`} highlight="cyan" />
       <DossierRow label="NAME" value={displayName} />
       {profile.bio ? <DossierRow label="BIO" value={fmt(profile.bio)} /> : null}
@@ -112,7 +114,7 @@ function GitHubDossier({ data }: { data: Record<string, unknown> }) {
       ) : null}
       {repos.length > 0 && (
         <>
-          <SectionLabel>RECENT REPOSITORIES</SectionLabel>
+          <SectionLabel>{t('reconUi.recentRepos')}</SectionLabel>
           {repos.slice(0, 6).map((repo) => (
             <DossierRow
               key={String(repo.name)}
@@ -127,13 +129,14 @@ function GitHubDossier({ data }: { data: Record<string, unknown> }) {
 }
 
 function IpDossier({ data }: { data: Record<string, unknown> }) {
+  const { t } = useTranslation();
   const geo = asRecord(data.geo) || {};
   const rep = asRecord(data.reputation) || {};
   const sanctions = asRecord(data.sanctions_match);
   const risk = String(rep.risk_level || 'UNKNOWN');
 
   return (
-    <DossierShell title="IP DOSSIER">
+    <DossierShell title={t('reconUi.ipDossier')}>
       <DossierRow label="TARGET" value={fmt(data.ip)} highlight="cyan" />
       <DossierRow
         label="LOCATION"
@@ -161,9 +164,10 @@ function IpDossier({ data }: { data: Record<string, unknown> }) {
 }
 
 function DnsDossier({ data }: { data: Record<string, unknown> }) {
+  const { t } = useTranslation();
   const summary = asRecord(data.summary) || {};
   return (
-    <DossierShell title="DNS DOSSIER">
+    <DossierShell title={t('reconUi.dnsDossier')}>
       <DossierRow label="DOMAIN" value={fmt(data.domain)} highlight="cyan" />
       <DossierRow label="A RECORDS" value={asArray(summary.ip_addresses).join(', ') || '—'} />
       <DossierRow label="MAIL (MX)" value={asArray(summary.mail_servers).join(', ') || '—'} />
@@ -174,13 +178,14 @@ function DnsDossier({ data }: { data: Record<string, unknown> }) {
 }
 
 function WhoisDossier({ data }: { data: Record<string, unknown> }) {
+  const { t } = useTranslation();
   const rdap = asRecord(data.rdap) || {};
   const http = asRecord(data.http) || {};
   const score = asRecord(data.security_score) || {};
   const entity = asRecord(asArray(rdap.entities)[0]);
 
   return (
-    <DossierShell title="WHOIS / RDAP DOSSIER">
+    <DossierShell title={t('reconUi.whoisDossier')}>
       <DossierRow label="DOMAIN" value={fmt(data.domain)} highlight="cyan" />
       <DossierRow label="REGISTRAR" value={fmt(entity?.org || entity?.name)} />
       <DossierRow label="REGISTERED" value={fmt(data.registration)} />
@@ -198,10 +203,11 @@ function WhoisDossier({ data }: { data: Record<string, unknown> }) {
 }
 
 function CertsDossier({ data }: { data: Record<string, unknown> }) {
+  const { t } = useTranslation();
   const subs = asArray(data.subdomains) as string[];
   const certs = asArray(data.certificates) as Array<Record<string, unknown>>;
   return (
-    <DossierShell title="CERTIFICATE DOSSIER">
+    <DossierShell title={t('reconUi.certDossier')}>
       <DossierRow label="DOMAIN" value={fmt(data.domain)} highlight="cyan" />
       <DossierRow label="CERTS FOUND" value={fmt(data.total_found)} />
       <DossierRow label="SUBDOMAINS" value={subs.length ? `${subs.length} discovered` : '—'} />
@@ -216,9 +222,10 @@ function CertsDossier({ data }: { data: Record<string, unknown> }) {
 }
 
 function SanctionsDossier({ data }: { data: Record<string, unknown> }) {
+  const { t } = useTranslation();
   const matches = asArray(data.matches) as Array<Record<string, unknown>>;
   return (
-    <DossierShell title="SANCTIONS DOSSIER">
+    <DossierShell title={t('reconUi.sanctionsDossier')}>
       <DossierRow label="QUERY" value={fmt(data.query)} highlight="cyan" />
       <DossierRow label="MATCHES" value={fmt(data.total)} highlight={matches.length ? 'red' : 'green'} />
       <DossierRow label="SOURCE" value={fmt(data.source)} />
@@ -235,8 +242,9 @@ function SanctionsDossier({ data }: { data: Record<string, unknown> }) {
 }
 
 function CveDossier({ data }: { data: Record<string, unknown> }) {
+  const { t } = useTranslation();
   return (
-    <DossierShell title="CVE DOSSIER">
+    <DossierShell title={t('reconUi.cveDossier')}>
       <DossierRow label="CVE" value={fmt(data.id)} highlight="cyan" />
       {'cvss' in data ? <DossierRow label="CVSS" value={fmt(data.cvss)} /> : null}
       <div className="pt-1 text-[11px] font-mono text-cyan-200/90 leading-relaxed">
@@ -247,10 +255,11 @@ function CveDossier({ data }: { data: Record<string, unknown> }) {
 }
 
 function LeaksDossier({ data }: { data: Record<string, unknown> }) {
+  const { t } = useTranslation();
   const sources = asArray(data.sources);
   const found = Boolean(data.found);
   return (
-    <DossierShell title="BREACH DOSSIER">
+    <DossierShell title={t('reconUi.breachDossier')}>
       <DossierRow label="EMAIL" value={fmt(data.email)} highlight="cyan" />
       <DossierRow
         label="EXPOSED"
@@ -265,8 +274,9 @@ function LeaksDossier({ data }: { data: Record<string, unknown> }) {
 }
 
 function MacDossier({ data }: { data: Record<string, unknown> }) {
+  const { t } = useTranslation();
   return (
-    <DossierShell title="MAC DOSSIER">
+    <DossierShell title={t('reconUi.macDossier')}>
       <DossierRow label="MAC" value={fmt(data.mac)} highlight="cyan" />
       <DossierRow label="VENDOR" value={fmt(data.vendor)} />
     </DossierShell>
@@ -274,11 +284,12 @@ function MacDossier({ data }: { data: Record<string, unknown> }) {
 }
 
 function ThreatsDossier({ data }: { data: Record<string, unknown> }) {
+  const { t } = useTranslation();
   const otx = asRecord(data.otx) || {};
   const pulses = asArray(data.pulses) as Array<Record<string, unknown>>;
   const level = String(data.threat_level || 'LOW');
   return (
-    <DossierShell title="THREAT INTEL DOSSIER">
+    <DossierShell title={t('reconUi.threatDossier')}>
       <DossierRow
         label="THREAT LEVEL"
         value={level}
@@ -301,11 +312,12 @@ function ThreatsDossier({ data }: { data: Record<string, unknown> }) {
 }
 
 function BgpDossier({ data }: { data: Record<string, unknown> }) {
+  const { t } = useTranslation();
   const asn = asRecord(data.asn) || {};
   const ip = asRecord(data.ip) || {};
   const prefixes = asRecord(data.prefixes) || {};
   return (
-    <DossierShell title="BGP DOSSIER">
+    <DossierShell title={t('reconUi.bgpDossier')}>
       <DossierRow label="QUERY" value={fmt(data.query)} highlight="cyan" />
       {data.type === 'asn' ? (
         <>
@@ -326,10 +338,11 @@ function BgpDossier({ data }: { data: Record<string, unknown> }) {
 }
 
 function SweepDossier({ data }: { data: Record<string, unknown> }) {
+  const { t } = useTranslation();
   const summary = asRecord(data.summary) || {};
   const devices = asArray(data.devices) as Array<Record<string, unknown>>;
   return (
-    <DossierShell title="SWEEP DOSSIER">
+    <DossierShell title={t('reconUi.sweepDossier')}>
       <DossierRow label="SCANNED" value={fmt(summary.total_hosts)} />
       <DossierRow
         label="RESPONSIVE"
@@ -355,9 +368,10 @@ function SweepDossier({ data }: { data: Record<string, unknown> }) {
 }
 
 function GenericDossier({ data }: { data: Record<string, unknown> }) {
+  const { t } = useTranslation();
   const rows = Object.entries(data).filter(([key]) => key !== 'timestamp');
   return (
-    <DossierShell title="RECON DOSSIER">
+    <DossierShell title={t('reconUi.reconDossier')}>
       {rows.slice(0, 12).map(([key, value]) => (
         <DossierRow
           key={key}

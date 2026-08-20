@@ -690,7 +690,7 @@ export default function TopRightControls({
             <button
               onClick={() => navigator.clipboard.writeText(dockerCommands)}
               className="absolute top-1 right-1 p-1 opacity-0 group-hover:opacity-100 transition-opacity text-[var(--text-muted)] hover:text-cyan-400"
-              title="Copy command"
+              title={t('topControls.copyCommand')}
             >
               <Copy size={10} />
             </button>
@@ -763,7 +763,7 @@ export default function TopRightControls({
           <div className="fixed inset-0 z-[1200] flex items-center justify-center p-4">
             <button
               type="button"
-              aria-label="Close node launcher"
+              aria-label={t('topControls.closeNodeLauncher')}
               onClick={closeLauncher}
               className="absolute inset-0 bg-black/70 backdrop-blur-[2px]"
             />
@@ -787,7 +787,7 @@ export default function TopRightControls({
                   type="button"
                   onClick={closeLauncher}
                   className="text-[var(--text-muted)] hover:text-cyan-300 transition-colors"
-                  title="Close node launcher"
+                  title={t('topControls.closeNodeLauncher')}
                 >
                   <X size={13} />
                 </button>
@@ -1041,7 +1041,7 @@ export default function TopRightControls({
           <div className="fixed inset-0 z-[1200] flex items-center justify-center p-4">
             <button
               type="button"
-              aria-label="Close terminal launcher"
+              aria-label={t('topControls.closeTerminalLauncher')}
               onClick={closeTerminalLauncher}
               className="absolute inset-0 bg-black/70 backdrop-blur-[2px]"
             />
@@ -1059,7 +1059,7 @@ export default function TopRightControls({
                   type="button"
                   onClick={closeTerminalLauncher}
                   className="text-[var(--text-muted)] hover:text-cyan-300 transition-colors"
-                  title="Close terminal launcher"
+                  title={t('topControls.closeTerminalLauncher')}
                 >
                   <X size={16} />
                 </button>
@@ -1160,7 +1160,7 @@ export default function TopRightControls({
         type="button"
         onClick={() => void openTerminalLauncher()}
         className={`relative ${btnBase}`}
-        title="Open Mesh Terminal"
+        title={t('topControls.openMeshTerminal')}
       >
         <Terminal size={11} className="text-cyan-400" />
         <span className="tracking-wider">{t('controls.terminal')}</span>

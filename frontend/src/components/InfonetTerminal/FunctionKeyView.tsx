@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { ChevronLeft, KeyRound, ShieldCheck, AlertTriangle, FileKey } from 'lucide-react';
 import { fetchInfonetStatus, type InfonetStatus } from '@/mesh/infonetEconomyClient';
+import { useTranslation } from '@/i18n';
 
 interface FunctionKeyViewProps {
   onBack: () => void;
@@ -16,6 +17,7 @@ const PIECE_STATUS: Record<string, { color: string; label: string }> = {
 };
 
 export default function FunctionKeyView({ onBack }: FunctionKeyViewProps) {
+  const { t } = useTranslation();
   const [status, setStatus] = useState<InfonetStatus | null>(null);
 
   useEffect(() => {
@@ -35,11 +37,9 @@ export default function FunctionKeyView({ onBack }: FunctionKeyViewProps) {
     <div className="h-full flex flex-col overflow-hidden">
       <div className="flex items-center justify-between border-b border-gray-800/50 pb-3 mb-4 shrink-0">
         <button onClick={onBack} className="flex items-center text-cyan-400 hover:text-cyan-300 text-sm">
-          <ChevronLeft size={14} className="mr-1" /> BACK
-        </button>
+          <ChevronLeft size={14} className="mr-1" />{t('infonetUi.back')}</button>
         <div className="text-sm text-purple-400 font-bold uppercase tracking-widest flex items-center gap-2">
-          <KeyRound size={16} /> FUNCTION KEYS — Credential Scaffolding
-        </div>
+          <KeyRound size={16} />{t('infonetUi.functionKeys')}</div>
         <div />
       </div>
 
@@ -54,8 +54,7 @@ export default function FunctionKeyView({ onBack }: FunctionKeyViewProps) {
         {status && (
           <div className="border border-gray-800 bg-black/40 p-3">
             <div className="text-xs uppercase tracking-wider text-purple-400 mb-2 flex items-center gap-1">
-              <ShieldCheck size={12} /> Privacy Primitive Status
-            </div>
+              <ShieldCheck size={12} />{t('infonetUi.privacyPrimitive')}</div>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs">
               {Object.entries(status.privacy_primitive_status).map(([k, v]) => {
                 const style = PIECE_STATUS[v] ?? PIECE_STATUS.not_implemented;
@@ -67,9 +66,7 @@ export default function FunctionKeyView({ onBack }: FunctionKeyViewProps) {
                 );
               })}
             </div>
-            <div className="text-xs text-gray-500 mt-2">
-              Cryptographic primitives are stubbed via the locked Protocol contracts in
-              <span className="font-mono"> services/infonet/privacy/contracts.py</span>.
+            <div className="text-xs text-gray-500 mt-2">{t('infonetUi.primitivesStubbed')}<span className="font-mono"> services/infonet/privacy/contracts.py</span>.
               When the privacy-core Rust binding lands, the scaffolding swaps for the
               production class — no caller changes.
             </div>
@@ -77,16 +74,12 @@ export default function FunctionKeyView({ onBack }: FunctionKeyViewProps) {
         )}
 
         <div className="border border-gray-800 bg-black/40 p-3">
-          <div className="text-xs uppercase tracking-wider text-purple-400 mb-2">
-            The Six Pieces
-          </div>
+          <div className="text-xs uppercase tracking-wider text-purple-400 mb-2">{t('infonetUi.sixPieces')}</div>
           <ol className="text-xs space-y-2 text-gray-300">
             <li>
               <span className="text-amber-400 font-bold">1. Issuance</span>{' '}
               <span className="text-gray-500">(NOT IMPLEMENTED — blind sig / BBS+ / U-Prove / Idemix)</span>
-              <div className="text-gray-400 ml-4">
-                Protocol issues a credential proving citizenship without linking to node_id.
-              </div>
+              <div className="text-gray-400 ml-4">{t('infonetUi.credentialNote')}</div>
             </li>
             <li>
               <span className="text-green-400 font-bold">2. Nullifiers</span>{' '}
@@ -114,7 +107,7 @@ export default function FunctionKeyView({ onBack }: FunctionKeyViewProps) {
                 Phase 1: operator signs a verification receipt (day-bucket date,
                 nullifier prefix only — NO timestamps, NO full nullifiers, NO node_id).
                 Phase 2: citizen counter-signs after service rendered. Both parties hold
-                a copy. <span className="text-purple-400">Receipts NEVER published on-chain.</span>
+                a copy. <span className="text-purple-400">{t('infonetUi.receiptsNever')}</span>
               </div>
             </li>
             <li>
@@ -141,8 +134,7 @@ export default function FunctionKeyView({ onBack }: FunctionKeyViewProps) {
 
         <div className="border border-amber-900/50 bg-amber-900/10 p-3">
           <div className="flex items-center gap-2 text-amber-400 text-xs font-bold uppercase tracking-wider mb-1">
-            <AlertTriangle size={12} /> Production Readiness
-          </div>
+            <AlertTriangle size={12} />{t('infonetUi.productionReadiness')}</div>
           <div className="text-xs text-gray-400 space-y-1">
             <div>
               <FileKey size={11} className="inline mr-1" />
@@ -150,10 +142,7 @@ export default function FunctionKeyView({ onBack }: FunctionKeyViewProps) {
               secret — that is NOT private. Production replaces it with a blind-sig
               scheme that verifies without learning the secret.
             </div>
-            <div>
-              The cryptographic scheme decision (RSA blind sigs vs BBS+ vs U-Prove vs
-              Idemix) is open per IMPLEMENTATION_PLAN §6.4.
-            </div>
+            <div>{t('infonetUi.schemeOpen')}</div>
           </div>
         </div>
       </div>

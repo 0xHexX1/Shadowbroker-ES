@@ -38,16 +38,21 @@ _SOURCE_LANG_LABELS = {
     "he": "Hebrew",
     "zh-cn": "Chinese",
     "fr": "French",
+    "es": "Spanish",
     "de": "German",
     "pl": "Polish",
 }
 
 _CACHE: dict[str, tuple[str, str]] = {}
 _CACHE_LOCK = Lock()
-_CACHE_MAX = 512
+# Shared with news headline translation (services/news_translate.py), which
+# can present ~100 unique titles per fetch cycle. 512 entries thrashed once
+# both consumers were active; 4096 short strings is still trivial memory.
+_CACHE_MAX = 4096
 
 _LOCALE_TO_GOOGLE = {
     "en": "en",
+    "es": "es",
     "fr": "fr",
     "fa": "fa",
     "zh-cn": "zh-CN",

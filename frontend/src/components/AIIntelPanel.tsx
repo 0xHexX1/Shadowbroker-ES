@@ -50,6 +50,7 @@ interface AIIntelPanelProps {
 /* ─── Agent Identity (Ed25519 keypair — future MLS upgrade) ───────── */
 
 function WormholeIdentitySection() {
+  const { t } = useTranslation();
   const [identity, setIdentity] = React.useState<{
     bootstrapped: boolean;
     node_id: string;
@@ -101,9 +102,7 @@ function WormholeIdentitySection() {
     return (
       <div className="bg-cyan-950/20 border border-cyan-700/30 px-4 py-3">
         <div className="text-[11px] font-mono text-gray-500 tracking-widest uppercase flex items-center gap-2">
-          <Link2 size={12} />
-          Agent Identity
-          <span className="text-cyan-400 animate-pulse">loading...</span>
+          <Link2 size={12} />{t('aiUi.agentIdentity')}<span className="text-cyan-400 animate-pulse">loading...</span>
         </div>
       </div>
     );
@@ -112,26 +111,22 @@ function WormholeIdentitySection() {
   return (
     <div className="bg-cyan-950/20 border border-cyan-700/30 px-4 py-3.5">
       <div className="text-[11px] font-mono text-gray-500 tracking-widest uppercase flex items-center gap-2 mb-2.5">
-        <Link2 size={12} />
-        Agent Identity (Ed25519)
-        <span className="ml-auto text-[9px] text-cyan-600 bg-cyan-900/30 px-1.5 py-0.5 border border-cyan-700/30">
-          HMAC AUTH
-        </span>
+        <Link2 size={12} />{t('aiUi.agentIdentityEd')}<span className="ml-auto text-[9px] text-cyan-600 bg-cyan-900/30 px-1.5 py-0.5 border border-cyan-700/30">{t('aiUi.hmacAuth')}</span>
       </div>
 
       {identity?.bootstrapped ? (
         <div className="space-y-2">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-xs font-mono text-emerald-300">Identity Active</span>
+            <span className="text-xs font-mono text-emerald-300">{t('aiUi.identityActive')}</span>
           </div>
           <div className="bg-black/40 border border-cyan-800/30 px-3 py-2 text-xs font-mono text-cyan-300">
             <div className="flex items-center justify-between">
-              <span className="text-gray-500">Node ID:</span>
+              <span className="text-gray-500">{t('aiUi.nodeId')}</span>
               <span className="text-cyan-300 select-all">{identity.node_id}</span>
             </div>
             <div className="flex items-center justify-between mt-1">
-              <span className="text-gray-500">Public Key:</span>
+              <span className="text-gray-500">{t('aiUi.publicKey')}</span>
               <span className="text-cyan-400/60 text-[10px]">
                 {identity.public_key ? identity.public_key.substring(0, 12) + '...' : 'N/A'}
               </span>
@@ -146,18 +141,16 @@ function WormholeIdentitySection() {
               onClick={() => handleBootstrap(true)}
               disabled={bootstrapping}
               className="text-[10px] font-mono px-2.5 py-1 bg-cyan-900/30 border border-cyan-700/40 text-cyan-400 hover:bg-cyan-800/40 hover:text-cyan-300 transition-colors disabled:opacity-50"
-              title="Regenerate agent identity"
+              title={t('aiUi.regenIdentity')}
             >
               {bootstrapping ? 'Regenerating...' : 'Regenerate'}
             </button>
             <button
               onClick={handleRevoke}
               className="text-[10px] font-mono px-2.5 py-1 bg-red-900/20 border border-red-700/40 text-red-400 hover:bg-red-800/30 hover:text-red-300 transition-colors"
-              title="Revoke agent identity"
+              title={t('aiUi.revokeIdentity')}
             >
-              <Trash2 size={10} className="inline mr-1" />
-              Revoke
-            </button>
+              <Trash2 size={10} className="inline mr-1" />{t('aiUi.revoke')}</button>
           </div>
         </div>
       ) : (
@@ -170,7 +163,7 @@ function WormholeIdentitySection() {
             onClick={() => handleBootstrap(false)}
             disabled={bootstrapping}
             className="text-xs font-mono px-3 py-1.5 bg-cyan-600/20 border border-cyan-500/40 text-cyan-400 hover:bg-cyan-600/40 hover:text-cyan-200 transition-colors disabled:opacity-50"
-            title="Bootstrap agent identity"
+            title={t('aiUi.bootstrapIdentity')}
           >
             {bootstrapping ? 'Bootstrapping...' : 'Bootstrap Agent Identity'}
           </button>
@@ -183,6 +176,7 @@ function WormholeIdentitySection() {
 /* ─── Command Channel Status ───────────────────────────────────────── */
 
 function ChannelStatusSection() {
+  const { t } = useTranslation();
   const [channelInfo, setChannelInfo] = React.useState<{
     ok: boolean;
     tier: number;
@@ -236,9 +230,7 @@ function ChannelStatusSection() {
     return (
       <div className="bg-emerald-950/20 border border-emerald-700/30 px-4 py-3">
         <div className="text-[11px] font-mono text-gray-500 tracking-widest uppercase flex items-center gap-2">
-          <Zap size={12} />
-          Command Channel
-          <span className="text-emerald-400 animate-pulse">loading...</span>
+          <Zap size={12} />{t('aiUi.commandChannel')}<span className="text-emerald-400 animate-pulse">loading...</span>
         </div>
       </div>
     );
@@ -251,9 +243,7 @@ function ChannelStatusSection() {
   return (
     <div className="bg-emerald-950/20 border border-emerald-700/30 px-4 py-3.5">
       <div className="text-[11px] font-mono text-gray-500 tracking-widest uppercase flex items-center gap-2 mb-2.5">
-        <Zap size={12} />
-        Command Channel
-        <span className={`ml-auto text-[9px] text-${tierColor}-400 bg-${tierColor}-900/30 px-1.5 py-0.5 border border-${tierColor}-700/30`}>
+        <Zap size={12} />{t('aiUi.commandChannel')}<span className={`ml-auto text-[9px] text-${tierColor}-400 bg-${tierColor}-900/30 px-1.5 py-0.5 border border-${tierColor}-700/30`}>
           TIER {tier}
         </span>
       </div>
@@ -269,33 +259,27 @@ function ChannelStatusSection() {
         {/* Security badges */}
         <div className="flex gap-1.5 flex-wrap">
           {channelInfo?.forward_secrecy && (
-            <span className="text-[9px] font-mono px-1.5 py-0.5 bg-emerald-900/30 border border-emerald-700/30 text-emerald-400">
-              FORWARD SECRECY
-            </span>
+            <span className="text-[9px] font-mono px-1.5 py-0.5 bg-emerald-900/30 border border-emerald-700/30 text-emerald-400">{t('aiUi.forwardSecrecy')}</span>
           )}
           {channelInfo?.sealed_sender && (
-            <span className="text-[9px] font-mono px-1.5 py-0.5 bg-emerald-900/30 border border-emerald-700/30 text-emerald-400">
-              SEALED SENDER
-            </span>
+            <span className="text-[9px] font-mono px-1.5 py-0.5 bg-emerald-900/30 border border-emerald-700/30 text-emerald-400">{t('aiUi.sealedSender')}</span>
           )}
-          <span className="text-[9px] font-mono px-1.5 py-0.5 bg-gray-800/50 border border-gray-700/30 text-gray-400">
-            BIDIRECTIONAL
-          </span>
+          <span className="text-[9px] font-mono px-1.5 py-0.5 bg-gray-800/50 border border-gray-700/30 text-gray-400">{t('aiUi.bidirectional')}</span>
         </div>
 
         {/* Queue stats */}
         <div className="bg-black/40 border border-emerald-800/30 px-3 py-2 text-xs font-mono">
           <div className="grid grid-cols-3 gap-2">
             <div>
-              <span className="text-gray-500 text-[10px]">Pending</span>
+              <span className="text-gray-500 text-[10px]">{t('aiUi.pending')}</span>
               <div className="text-emerald-300">{channelInfo?.pending_commands ?? 0}</div>
             </div>
             <div>
-              <span className="text-gray-500 text-[10px]">Completed</span>
+              <span className="text-gray-500 text-[10px]">{t('aiUi.completed')}</span>
               <div className="text-emerald-300">{channelInfo?.completed_commands ?? 0}</div>
             </div>
             <div>
-              <span className="text-gray-500 text-[10px]">Tasks Queued</span>
+              <span className="text-gray-500 text-[10px]">{t('aiUi.tasksQueued')}</span>
               <div className="text-amber-300">{channelInfo?.pending_tasks ?? 0}</div>
             </div>
           </div>
@@ -308,13 +292,13 @@ function ChannelStatusSection() {
 
         {/* Push task */}
         <div className="border-t border-emerald-800/20 pt-2 mt-1">
-          <div className="text-[10px] font-mono text-gray-500 mb-1.5 uppercase tracking-wider">Push Task to Agent</div>
+          <div className="text-[10px] font-mono text-gray-500 mb-1.5 uppercase tracking-wider">{t('aiUi.pushTaskTitle')}</div>
           <div className="flex gap-1.5">
             <select
               value={taskType}
               onChange={e => setTaskType(e.target.value)}
               className="bg-black/60 border border-emerald-800/40 text-emerald-300 text-[10px] font-mono px-1.5 py-1 w-20"
-              title="Task type"
+              title={t('aiUi.taskType')}
             >
               <option value="alert">alert</option>
               <option value="request">request</option>
@@ -328,13 +312,13 @@ function ChannelStatusSection() {
               placeholder='{"message":"..."} or plain text'
               className="flex-1 bg-black/60 border border-emerald-800/40 text-emerald-200 text-[10px] font-mono px-2 py-1 placeholder:text-gray-600"
               onKeyDown={e => e.key === 'Enter' && handlePushTask()}
-              title="Task payload"
+              title={t('aiUi.taskPayload')}
             />
             <button
               onClick={handlePushTask}
               disabled={pushing || !taskPayload.trim()}
               className="text-[10px] font-mono px-2 py-1 bg-emerald-900/30 border border-emerald-700/40 text-emerald-400 hover:bg-emerald-800/40 hover:text-emerald-300 transition-colors disabled:opacity-50"
-              title="Push task to agent"
+              title={t('aiUi.pushTask')}
             >
               {pushing ? '...' : 'Push'}
             </button>
@@ -354,6 +338,7 @@ interface ConnectModalBodyProps {
 }
 
 function ConnectModalBody({ apiEndpoint, handleCopy, copied }: ConnectModalBodyProps) {
+  const { t } = useTranslation();
   const [riskAccepted, setRiskAccepted] = React.useState(false);
   const [accessTier, setAccessTier] = React.useState<'restricted' | 'full'>('restricted');
   const [connectionMode, setConnectionMode] = React.useState<'local' | 'remote'>('local');
@@ -781,9 +766,7 @@ function ConnectModalBody({ apiEndpoint, handleCopy, copied }: ConnectModalBodyP
           <div className="flex items-start gap-3">
             <AlertTriangle size={18} className="text-amber-400 shrink-0 mt-0.5" />
             <div>
-              <div className="text-xs font-mono text-amber-300 font-bold tracking-wider uppercase mb-1.5">
-                Heads Up
-              </div>
+              <div className="text-xs font-mono text-amber-300 font-bold tracking-wider uppercase mb-1.5">{t('aiUi.headsUp')}</div>
               <p className="text-xs font-mono text-amber-200/80 leading-relaxed">
                 Connecting an AI agent gives it access to your ShadowBroker data.
                 You control what it can do (read-only or full access). You&apos;re
@@ -805,9 +788,7 @@ function ConnectModalBody({ apiEndpoint, handleCopy, copied }: ConnectModalBodyP
         <>
           {/* Step 1: Where is your agent? */}
           <div>
-            <div className="text-[11px] font-mono text-violet-400 tracking-widest mb-2.5 uppercase font-bold">
-              Step 1 &mdash; Where is your agent?
-            </div>
+            <div className="text-[11px] font-mono text-violet-400 tracking-widest mb-2.5 uppercase font-bold">{t('aiUi.step1')}</div>
             <div className="grid grid-cols-2 gap-2">
               <button
                 onClick={() => setConnectionMode('local')}
@@ -816,14 +797,10 @@ function ConnectModalBody({ apiEndpoint, handleCopy, copied }: ConnectModalBodyP
                     ? 'bg-cyan-950/40 border-cyan-500/50'
                     : 'bg-black/30 border-gray-700/40 hover:border-gray-600/60'
                 }`}
-                title="Agent running on this machine"
+                title={t('aiUi.agentThisMachine')}
               >
-                <div className={`text-sm font-mono font-bold ${connectionMode === 'local' ? 'text-cyan-300' : 'text-gray-400'}`}>
-                  Local
-                </div>
-                <p className="text-[10px] font-mono text-gray-500 mt-1">
-                  Same machine as ShadowBroker
-                </p>
+                <div className={`text-sm font-mono font-bold ${connectionMode === 'local' ? 'text-cyan-300' : 'text-gray-400'}`}>{t('aiUi.local')}</div>
+                <p className="text-[10px] font-mono text-gray-500 mt-1">{t('aiUi.sameMachine')}</p>
               </button>
               <button
                 onClick={() => setConnectionMode('remote')}
@@ -832,14 +809,10 @@ function ConnectModalBody({ apiEndpoint, handleCopy, copied }: ConnectModalBodyP
                     ? 'bg-violet-950/40 border-violet-500/50'
                     : 'bg-black/30 border-gray-700/40 hover:border-gray-600/60'
                 }`}
-                title="Agent running on another computer"
+                title={t('aiUi.agentOtherMachine')}
               >
-                <div className={`text-sm font-mono font-bold ${connectionMode === 'remote' ? 'text-violet-300' : 'text-gray-400'}`}>
-                  Remote
-                </div>
-                <p className="text-[10px] font-mono text-gray-500 mt-1">
-                  Different machine over network
-                </p>
+                <div className={`text-sm font-mono font-bold ${connectionMode === 'remote' ? 'text-violet-300' : 'text-gray-400'}`}>{t('aiUi.remote')}</div>
+                <p className="text-[10px] font-mono text-gray-500 mt-1">{t('aiUi.differentMachine')}</p>
               </button>
             </div>
           </div>
@@ -847,21 +820,17 @@ function ConnectModalBody({ apiEndpoint, handleCopy, copied }: ConnectModalBodyP
           {/* Step 2 (Remote): Generate private link — one button does everything */}
           {connectionMode === 'remote' && (
             <div>
-              <div className="text-[11px] font-mono text-violet-400 tracking-widest mb-2.5 uppercase font-bold">
-                Step 2 &mdash; Generate your private link
-              </div>
+              <div className="text-[11px] font-mono text-violet-400 tracking-widest mb-2.5 uppercase font-bold">{t('aiUi.step2')}</div>
 
               {torOnion && remoteReady ? (
                 /* Already have an address — show it */
                 <div className="bg-emerald-950/30 border border-emerald-600/40 px-4 py-3 space-y-2">
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                    <span className="text-xs font-mono text-emerald-300">Private link active</span>
+                    <span className="text-xs font-mono text-emerald-300">{t('aiUi.linkActive')}</span>
                   </div>
                   <div className="text-xs font-mono text-emerald-200 select-all break-all">{torOnion}</div>
-                  <p className="text-[10px] font-mono text-gray-500">
-                    This .onion address is persistent and stays the same across restarts.
-                  </p>
+                  <p className="text-[10px] font-mono text-gray-500">{t('aiUi.onionPersistent')}</p>
                 </div>
               ) : (
                 /* Need to generate */
@@ -870,14 +839,10 @@ function ConnectModalBody({ apiEndpoint, handleCopy, copied }: ConnectModalBodyP
                     <button
                       onClick={handleRemoteSetup}
                       className="w-full py-3 text-sm font-mono tracking-wider border border-emerald-500/50 bg-emerald-600/20 text-emerald-300 hover:bg-emerald-600/40 hover:text-emerald-100 transition-colors"
-                    >
-                      GENERATE PRIVATE LINK
-                    </button>
+                    >{t('aiUi.generateLink')}</button>
                   )}
                   {torStarting && (
-                    <div className="w-full py-3 text-sm font-mono tracking-wider border border-violet-500/50 bg-violet-600/20 text-violet-300 text-center animate-pulse">
-                      SETTING UP SECURE CONNECTION...
-                    </div>
+                    <div className="w-full py-3 text-sm font-mono tracking-wider border border-violet-500/50 bg-violet-600/20 text-violet-300 text-center animate-pulse">{t('aiUi.settingUp')}</div>
                   )}
                   {torError && (
                     <div className="bg-red-950/30 border border-red-700/40 px-4 py-2.5 text-[10px] font-mono text-red-300">
@@ -903,17 +868,13 @@ function ConnectModalBody({ apiEndpoint, handleCopy, copied }: ConnectModalBodyP
                     ? 'bg-emerald-950/40 border-emerald-500/50'
                     : 'bg-black/30 border-gray-700/40 hover:border-gray-600/60'
                 }`}
-                title="Read-only access"
+                title={t('aiUi.readOnlyAccess')}
               >
                 <div className="flex items-center gap-2 mb-1">
                   <Shield size={14} className={accessTier === 'restricted' ? 'text-emerald-400' : 'text-gray-500'} />
-                  <span className={`text-sm font-mono font-bold ${accessTier === 'restricted' ? 'text-emerald-300' : 'text-gray-400'}`}>
-                    Read Only
-                  </span>
+                  <span className={`text-sm font-mono font-bold ${accessTier === 'restricted' ? 'text-emerald-300' : 'text-gray-400'}`}>{t('aiUi.readOnly')}</span>
                 </div>
-                <p className="text-[10px] font-mono text-gray-500 leading-relaxed">
-                  Can see your data but can&apos;t change anything
-                </p>
+                <p className="text-[10px] font-mono text-gray-500 leading-relaxed">{t('aiUi.canSeeOnly')}</p>
               </button>
               <button
                 onClick={() => handleTierChange('full')}
@@ -922,17 +883,13 @@ function ConnectModalBody({ apiEndpoint, handleCopy, copied }: ConnectModalBodyP
                     ? 'bg-red-950/30 border-red-500/50'
                     : 'bg-black/30 border-gray-700/40 hover:border-gray-600/60'
                 }`}
-                title="Full read+write access"
+                title={t('aiUi.fullRw')}
               >
                 <div className="flex items-center gap-2 mb-1">
                   <Zap size={14} className={accessTier === 'full' ? 'text-red-400' : 'text-gray-500'} />
-                  <span className={`text-sm font-mono font-bold ${accessTier === 'full' ? 'text-red-300' : 'text-gray-400'}`}>
-                    Full Access
-                  </span>
+                  <span className={`text-sm font-mono font-bold ${accessTier === 'full' ? 'text-red-300' : 'text-gray-400'}`}>{t('aiUi.fullAccess')}</span>
                 </div>
-                <p className="text-[10px] font-mono text-gray-500 leading-relaxed">
-                  Can place pins, inject data, post to mesh
-                </p>
+                <p className="text-[10px] font-mono text-gray-500 leading-relaxed">{t('aiUi.canPlacePins')}</p>
               </button>
             </div>
           </div>
@@ -945,9 +902,7 @@ function ConnectModalBody({ apiEndpoint, handleCopy, copied }: ConnectModalBodyP
 
             {!remoteReady ? (
               <div className="bg-black/40 border border-amber-700/40 px-4 py-3 text-xs font-mono text-amber-400/80 flex items-center gap-2">
-                <AlertTriangle size={12} />
-                Start the mesh node above first
-              </div>
+                <AlertTriangle size={12} />{t('aiUi.startNodeFirst')}</div>
             ) : (
               <>
                 <p className="text-[10px] font-mono text-gray-500 mb-2">
@@ -962,9 +917,9 @@ function ConnectModalBody({ apiEndpoint, handleCopy, copied }: ConnectModalBodyP
                   <button
                     onClick={handleCopySnippet}
                     className="absolute top-2 right-2 px-2.5 py-1.5 bg-violet-600/40 border border-violet-500/50 text-violet-300 hover:bg-violet-600/60 hover:text-violet-100 transition-colors text-[10px] font-mono tracking-wider flex items-center gap-1.5"
-                    title="Copy connection config (copies real key to clipboard)"
+                    title={t('aiUi.copyConfig')}
                   >
-                    {snippetCopied ? <><Check size={12} /> COPIED</> : <><Copy size={12} /> COPY</>}
+                    {snippetCopied ? <><Check size={12} />{t('aiUi.copied')}</> : <><Copy size={12} />{t('aiUi.copy')}</>}
                   </button>
                 </div>
               </>
@@ -997,9 +952,7 @@ function ConnectModalBody({ apiEndpoint, handleCopy, copied }: ConnectModalBodyP
               <div className="mt-4 space-y-4">
                 {/* HMAC Key Management */}
                 <div>
-                  <div className="text-[11px] font-mono text-gray-500 tracking-widest mb-2 uppercase">
-                    HMAC Key
-                  </div>
+                  <div className="text-[11px] font-mono text-gray-500 tracking-widest mb-2 uppercase">{t('aiUi.hmacKey')}</div>
                   <div className="flex items-center gap-2">
                     <code className="flex-1 bg-black/60 border border-violet-800/40 px-3 py-2 text-xs font-mono text-violet-300 overflow-hidden text-ellipsis">
                       {/* Issue #302: when the operator hasn't clicked
@@ -1034,7 +987,7 @@ function ConnectModalBody({ apiEndpoint, handleCopy, copied }: ConnectModalBodyP
                       }}
                       disabled={revealing}
                       className="p-2 bg-violet-600/20 border border-violet-500/40 text-violet-400 hover:bg-violet-600/40 transition-colors shrink-0 disabled:opacity-50"
-                      title="Copy key"
+                      title={t('aiUi.copyKey')}
                     >
                       {copied ? <Check size={14} /> : <Copy size={14} />}
                     </button>
@@ -1042,21 +995,17 @@ function ConnectModalBody({ apiEndpoint, handleCopy, copied }: ConnectModalBodyP
                       onClick={handleRegenerate}
                       disabled={regenerating}
                       className="p-2 bg-red-900/20 border border-red-700/40 text-red-400 hover:bg-red-800/30 transition-colors disabled:opacity-50 shrink-0"
-                      title="Regenerate (invalidates old key)"
+                      title={t('aiUi.regenerate')}
                     >
                       <RefreshCw size={14} className={regenerating ? 'animate-spin' : ''} />
                     </button>
                   </div>
-                  <p className="text-[10px] font-mono text-gray-600 mt-1">
-                    Regenerating creates a new key and immediately invalidates the old one.
-                  </p>
+                  <p className="text-[10px] font-mono text-gray-600 mt-1">{t('aiUi.regenWarning')}</p>
                 </div>
 
                 {/* Node Control */}
                 <div className="bg-violet-950/20 border border-violet-700/30 px-4 py-3">
-                  <div className="text-[11px] font-mono text-gray-500 tracking-widest mb-2 uppercase">
-                    Mesh Node
-                  </div>
+                  <div className="text-[11px] font-mono text-gray-500 tracking-widest mb-2 uppercase">{t('aiUi.meshNode')}</div>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <span className={`w-2 h-2 rounded-full ${nodeEnabled ? 'bg-emerald-400 animate-pulse' : 'bg-gray-600'}`} />
@@ -1079,8 +1028,7 @@ function ConnectModalBody({ apiEndpoint, handleCopy, copied }: ConnectModalBodyP
                     )}
                   </div>
                   {nodeId && (
-                    <div className="mt-2 text-[10px] font-mono text-gray-500">
-                      Node ID: <span className="text-violet-400/70 select-all">{nodeId}</span>
+                    <div className="mt-2 text-[10px] font-mono text-gray-500">{t('aiUi.nodeId')}<span className="text-violet-400/70 select-all">{nodeId}</span>
                     </div>
                   )}
                 </div>
@@ -1093,7 +1041,7 @@ function ConnectModalBody({ apiEndpoint, handleCopy, copied }: ConnectModalBodyP
 
                 {/* API Endpoint */}
                 <div>
-                  <div className="text-[11px] font-mono text-gray-500 tracking-widest mb-2 uppercase">API Endpoint</div>
+                  <div className="text-[11px] font-mono text-gray-500 tracking-widest mb-2 uppercase">{t('aiUi.apiEndpoint')}</div>
                   <div className="flex items-center gap-2">
                     <code className="flex-1 bg-black/60 border border-violet-800/40 px-3 py-2 text-xs font-mono text-violet-300 select-all">
                       {apiEndpoint}
@@ -1101,7 +1049,7 @@ function ConnectModalBody({ apiEndpoint, handleCopy, copied }: ConnectModalBodyP
                     <button
                       onClick={() => handleCopy(apiEndpoint)}
                       className="p-2 bg-violet-600/20 border border-violet-500/40 text-violet-400 hover:bg-violet-600/40 transition-colors shrink-0"
-                      title="Copy endpoint"
+                      title={t('aiUi.copyEndpoint')}
                     >
                       {copied ? <Check size={14} /> : <Copy size={14} />}
                     </button>
@@ -1117,9 +1065,7 @@ function ConnectModalBody({ apiEndpoint, handleCopy, copied }: ConnectModalBodyP
                   >
                     {resetting ? 'RESETTING...' : 'RESET ALL CREDENTIALS'}
                   </button>
-                  <p className="text-[10px] font-mono text-gray-600 mt-1.5 leading-relaxed">
-                    Generates a new HMAC key, .onion address, and node identity. Your agent will be fully disconnected and will need new credentials.
-                  </p>
+                  <p className="text-[10px] font-mono text-gray-600 mt-1.5 leading-relaxed">{t('aiUi.resetWarning')}</p>
                 </div>
               </div>
             )}
@@ -1128,7 +1074,7 @@ function ConnectModalBody({ apiEndpoint, handleCopy, copied }: ConnectModalBodyP
           {/* Reset confirmation dialog */}
           <ConfirmDialog
             open={showResetConfirm}
-            title="Reset All Agent Credentials"
+            title={t('aiUi.resetAllCreds')}
             message={`This will:\n\n• Generate a new HMAC key (old one dies instantly)\n• Destroy your .onion address and create a new one\n• Revoke the current node identity\n\nYour agent will be completely disconnected. You will need to send it new credentials.\n\nThis cannot be undone.`}
             confirmLabel={resetting ? 'RESETTING...' : 'RESET EVERYTHING'}
             cancelLabel="CANCEL"
@@ -1412,9 +1358,7 @@ export default function AIIntelPanel({
             </span>
           )}
           {error && (
-            <span className="text-[11px] font-mono px-1.5 py-0.5 bg-red-500/20 text-red-400">
-              OFFLINE
-            </span>
+            <span className="text-[11px] font-mono px-1.5 py-0.5 bg-red-500/20 text-red-400">{t('aiUi.offline')}</span>
           )}
         </div>
         <div className="flex items-center gap-2">
@@ -1441,11 +1385,9 @@ export default function AIIntelPanel({
               <button
                 onClick={(e) => { e.stopPropagation(); setShowConnect(true); }}
                 className="w-full flex items-center justify-center gap-2 py-2 text-[12px] font-mono tracking-wider border transition-all bg-violet-600/15 border-violet-500/30 text-violet-400 hover:bg-violet-600/25 hover:text-violet-300 hover:border-violet-500/50"
-                title="Connect your OpenClaw AI agent"
+                title={t('aiUi.connectYourAgent')}
               >
-                <Link2 size={14} />
-                CONNECT OPENCLAW
-              </button>
+                <Link2 size={14} />{t('aiUi.connectOpenclaw')}</button>
 
               {/* ── Pin Placement Button ─────────────────────────── */}
               <button
@@ -1466,9 +1408,7 @@ export default function AIIntelPanel({
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1.5">
                     <MapPin size={12} className="text-violet-400" />
-                    <span className="text-[11px] font-mono text-violet-400 tracking-widest">
-                      PIN LAYERS
-                    </span>
+                    <span className="text-[11px] font-mono text-violet-400 tracking-widest">{t('aiUi.pinLayers')}</span>
                     <span className="text-[10px] font-mono text-[var(--text-muted)]">
                       ({layers.length})
                     </span>
@@ -1478,8 +1418,7 @@ export default function AIIntelPanel({
                     onClick={() => setShowNewLayer(!showNewLayer)}
                     className="text-[10px] font-mono text-violet-400/70 hover:text-violet-300 transition-colors flex items-center gap-1"
                   >
-                    <Plus size={10} /> NEW
-                  </button>
+                    <Plus size={10} />{t('aiUi.new')}</button>
                 </div>
 
                 {/* New layer form */}
@@ -1491,7 +1430,7 @@ export default function AIIntelPanel({
                         value={newLayerName}
                         onChange={(e) => setNewLayerName(e.target.value)}
                         onKeyDown={(e) => e.key === 'Enter' && handleCreateLayer()}
-                        placeholder="Layer name..."
+                        placeholder={t('aiUi.layerName')}
                         autoFocus
                         className="flex-1 px-2 py-1.5 text-[12px] font-mono bg-[var(--bg-primary)] border border-violet-500/30 text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-violet-500/50 outline-none"
                       />
@@ -1500,9 +1439,7 @@ export default function AIIntelPanel({
                         onClick={handleCreateLayer}
                         disabled={busy || !newLayerName.trim()}
                         className="px-3 py-1.5 text-[11px] font-mono bg-violet-600/30 border border-violet-500/50 text-violet-300 hover:bg-violet-600/50 transition-colors disabled:opacity-40"
-                      >
-                        ADD
-                      </button>
+                      >{t('aiUi.add')}</button>
                     </div>
                     <div className="flex items-center gap-1">
                       <Rss size={10} className="text-emerald-400/50 flex-shrink-0" />
@@ -1511,7 +1448,7 @@ export default function AIIntelPanel({
                         value={newLayerFeedUrl}
                         onChange={(e) => setNewLayerFeedUrl(e.target.value)}
                         onKeyDown={(e) => e.key === 'Enter' && handleCreateLayer()}
-                        placeholder="Feed URL (optional GeoJSON/JSON)..."
+                        placeholder={t('aiUi.feedUrl')}
                         className="flex-1 px-2 py-1 text-[11px] font-mono bg-[var(--bg-primary)] border border-emerald-500/20 text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-emerald-500/40 outline-none"
                       />
                     </div>
@@ -1520,9 +1457,7 @@ export default function AIIntelPanel({
 
                 {/* Layer list */}
                 {layers.length === 0 && !showNewLayer && (
-                  <div className="text-[11px] font-mono text-[var(--text-muted)] px-2 py-3 text-center border border-dashed border-[var(--border-primary)]">
-                    No layers yet. Create one or let OpenClaw add them.
-                  </div>
+                  <div className="text-[11px] font-mono text-[var(--text-muted)] px-2 py-3 text-center border border-dashed border-[var(--border-primary)]">{t('aiUi.noLayers')}</div>
                 )}
 
                 <div className="space-y-0.5">
@@ -1576,14 +1511,12 @@ export default function AIIntelPanel({
                                 className="text-[11px] font-mono text-emerald-400/60 px-1 border border-emerald-500/20 rounded-sm flex items-center gap-0.5"
                                 title={`Feed: ${layer.feed_url}\nInterval: ${layer.feed_interval}s${layer.feed_last_fetched ? `\nLast: ${new Date(layer.feed_last_fetched * 1000).toLocaleTimeString()}` : ''}`}
                               >
-                                <Rss size={8} />
-                                FEED
-                              </span>
+                                <Rss size={8} />{t('aiUi.feed')}</span>
                               <button
                                 type="button"
                                 onClick={(e) => { e.stopPropagation(); handleRefreshFeed(layer.id); }}
                                 className="text-emerald-400/40 hover:text-emerald-400 transition-colors"
-                                title="Refresh feed now"
+                                title={t('aiUi.refreshFeed')}
                               >
                                 <RefreshCw size={10} />
                               </button>
@@ -1605,7 +1538,7 @@ export default function AIIntelPanel({
                             type="button"
                             onClick={() => handleDeleteLayer(layer.id)}
                             className="text-red-400/40 hover:text-red-400 transition-colors"
-                            title="Delete layer and all its pins"
+                            title={t('aiUi.deleteLayer')}
                           >
                             <Trash2 size={10} />
                           </button>
@@ -1629,9 +1562,7 @@ export default function AIIntelPanel({
                                     {pin.label}
                                   </span>
                                   {pin.entity_attachment && (
-                                    <span className="text-[11px] font-mono text-cyan-400/60 px-1 border border-cyan-500/20 rounded-sm">
-                                      TRACKING
-                                    </span>
+                                    <span className="text-[11px] font-mono text-cyan-400/60 px-1 border border-cyan-500/20 rounded-sm">{t('aiUi.tracking')}</span>
                                   )}
                                   {pin.source === 'openclaw' && (
                                     <span className="text-[11px] font-mono text-violet-400/50">AI</span>
@@ -1644,7 +1575,7 @@ export default function AIIntelPanel({
                                     deletePin(pin.id);
                                   }}
                                   className="opacity-0 group-hover:opacity-100 text-red-400/50 hover:text-red-400 transition-all"
-                                  title="Delete pin"
+                                  title={t('aiUi.deletePin')}
                                 >
                                   <X size={10} />
                                 </button>
@@ -1659,9 +1590,7 @@ export default function AIIntelPanel({
                         )}
                         {isExpanded && layerPins.length === 0 && (
                           <div className="border-t border-[var(--border-primary)] bg-black/20 px-3 py-2">
-                            <span className="text-[10px] font-mono text-[var(--text-muted)]">
-                              No pins in this layer
-                            </span>
+                            <span className="text-[10px] font-mono text-[var(--text-muted)]">{t('aiUi.noPins')}</span>
                           </div>
                         )}
                       </div>
@@ -1695,7 +1624,7 @@ export default function AIIntelPanel({
                             type="button"
                             onClick={(e) => { e.stopPropagation(); deletePin(pin.id); }}
                             className="opacity-0 group-hover:opacity-100 text-red-400/50 hover:text-red-400 transition-all"
-                            title="Delete pin"
+                            title={t('aiUi.deletePin')}
                           >
                             <X size={10} />
                           </button>
@@ -1710,7 +1639,7 @@ export default function AIIntelPanel({
               <div className="space-y-1.5">
                 <div className="flex items-center gap-1.5">
                   <Navigation size={12} className="text-emerald-400" />
-                  <span className="text-[11px] font-mono text-emerald-400 tracking-widest">NEAR ME</span>
+                  <span className="text-[11px] font-mono text-emerald-400 tracking-widest">{t('aiUi.nearMe')}</span>
                 </div>
                 <div className="flex gap-1">
                   {[50, 100, 500, 1000].map((r) => (
@@ -1762,7 +1691,7 @@ export default function AIIntelPanel({
               <div className="space-y-1.5">
                 <div className="flex items-center gap-1.5">
                   <Globe size={12} className="text-sky-400" />
-                  <span className="text-[11px] font-mono text-sky-400 tracking-widest">SATELLITE IMAGERY</span>
+                  <span className="text-[11px] font-mono text-sky-400 tracking-widest">{t('aiUi.satelliteImagery')}</span>
                 </div>
                 {/* Location lookup (place name) */}
                 <div className="flex gap-1">
@@ -1771,7 +1700,7 @@ export default function AIIntelPanel({
                     value={satLocationQuery}
                     onChange={(e) => setSatLocationQuery(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && handleLocationLookup()}
-                    placeholder="Search location (e.g. Tehran, Kyiv)..."
+                    placeholder={t('aiUi.searchLocation')}
                     className="flex-1 px-2 py-1.5 text-[11px] font-mono bg-[var(--bg-primary)] border border-sky-500/20 text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-sky-500/50 outline-none"
                   />
                   <button
@@ -1779,7 +1708,7 @@ export default function AIIntelPanel({
                     onClick={handleLocationLookup}
                     disabled={satGeocoding || !satLocationQuery.trim()}
                     className="px-2 py-1.5 text-[11px] font-mono bg-sky-600/20 border border-sky-500/40 text-sky-300 hover:bg-sky-600/40 transition-colors disabled:opacity-40"
-                    title="Look up location and search imagery"
+                    title={t('aiUi.lookupLocation')}
                   >
                     {satGeocoding ? '...' : 'GO'}
                   </button>
@@ -1792,7 +1721,7 @@ export default function AIIntelPanel({
                     type="text"
                     value={satLat}
                     onChange={(e) => setSatLat(e.target.value)}
-                    placeholder="Lat"
+                    placeholder={t('aiUi.lat')}
                     className="flex-1 px-2 py-1.5 text-[11px] font-mono bg-[var(--bg-primary)] border border-sky-500/20 text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-sky-500/50 outline-none"
                   />
                   <input
@@ -1800,7 +1729,7 @@ export default function AIIntelPanel({
                     value={satLng}
                     onChange={(e) => setSatLng(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && handleSatSearch()}
-                    placeholder="Lng"
+                    placeholder={t('aiUi.lng')}
                     className="flex-1 px-2 py-1.5 text-[11px] font-mono bg-[var(--bg-primary)] border border-sky-500/20 text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-sky-500/50 outline-none"
                   />
                 </div>
@@ -1860,9 +1789,7 @@ export default function AIIntelPanel({
                                   onFlyTo?.(centerLat, centerLng);
                                 }}
                                 className="px-2 py-0.5 text-[9px] font-mono bg-sky-600/30 border border-sky-500/40 text-sky-300 hover:bg-sky-600/50 transition-colors"
-                              >
-                                SHOW ON MAP
-                              </button>
+                              >{t('aiUi.showOnMap')}</button>
                             )}
                             {scene.fullres_url && (
                               <a
@@ -1870,9 +1797,7 @@ export default function AIIntelPanel({
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="px-2 py-0.5 text-[9px] font-mono bg-violet-600/20 border border-violet-500/30 text-violet-300 hover:bg-violet-600/40 transition-colors"
-                              >
-                                FULL RES
-                              </a>
+                              >{t('aiUi.fullRes')}</a>
                             )}
                           </div>
                         </div>
@@ -1887,10 +1812,9 @@ export default function AIIntelPanel({
                 type="button"
                 onClick={refreshData}
                 className="w-full py-1.5 text-[10px] font-mono tracking-wider border border-[var(--border-primary)] text-[var(--text-muted)] hover:text-violet-400 hover:border-violet-500/40 transition-colors flex items-center justify-center gap-1"
-                title="Refresh AI Intel"
+                title={t('aiUi.refreshAi')}
               >
-                <RefreshCw size={10} /> REFRESH
-              </button>
+                <RefreshCw size={10} />{t('aiUi.refresh')}</button>
             </div>
           </motion.div>
         )}
@@ -1914,12 +1838,12 @@ export default function AIIntelPanel({
             <div className="flex items-center justify-between px-6 py-4 border-b border-violet-500/30 bg-violet-950/20 sticky top-0 z-10">
               <div className="flex items-center gap-3">
                 <Link2 size={18} className="text-violet-400" />
-                <span className="text-sm font-mono text-violet-400 tracking-widest font-bold uppercase">Connect OpenClaw Agent</span>
+                <span className="text-sm font-mono text-violet-400 tracking-widest font-bold uppercase">{t('aiUi.connectAgentTitle')}</span>
               </div>
               <button
                 onClick={() => setShowConnect(false)}
                 className="text-gray-500 hover:text-white transition-colors p-1"
-                title="Close"
+                title={t('aiUi.close')}
               >
                 <X size={18} />
               </button>

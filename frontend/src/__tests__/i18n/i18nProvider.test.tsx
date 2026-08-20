@@ -118,6 +118,20 @@ describe('I18nProvider', () => {
     expect(screen.getByTestId('translated').textContent).toBe('设置');
   });
 
+  it('falls back to English when a key is missing from the active locale', () => {
+    // Translation bundles land incrementally: a key can exist in en.json
+    // (and es.json) before it reaches fr/fa/zh-CN. Those locales must show
+    // real English text, never a raw "some.key.path" string.
+    Object.defineProperty(navigator, 'language', { value: 'zh-CN', configurable: true });
+    render(
+      <I18nProvider>
+        <Probe keyToRender="warmup.continue" />
+      </I18nProvider>,
+    );
+    expect(screen.getByTestId('locale').textContent).toBe('zh-CN');
+    expect(screen.getByTestId('translated').textContent).toBe('CONTINUE');
+  });
+
   it('falls back to the key when a translation is missing', () => {
     render(
       <I18nProvider>

@@ -4,6 +4,7 @@ import React, { useState, useMemo } from 'react';
 import { ChevronLeft, ArrowRightLeft, TrendingUp, TrendingDown, Activity, Wallet, ArrowDownToLine, ArrowUpFromLine, Copy, X } from 'lucide-react';
 import { useDataKeys } from '@/hooks/useDataStore';
 import type { DashboardData, StockTicker } from '@/types/dashboard';
+import { useTranslation } from '@/i18n';
 
 interface ExchangeViewProps {
   onBack: () => void;
@@ -47,6 +48,7 @@ const ORDER_BOOK_ASKS = [
 ];
 
 export default function ExchangeView({ onBack }: ExchangeViewProps) {
+  const { t } = useTranslation();
   const data = useDataKeys(DATA_KEYS) as DataSlice;
   const stocks = data?.stocks;
 
@@ -132,14 +134,10 @@ export default function ExchangeView({ onBack }: ExchangeViewProps) {
           onClick={onBack}
           className="flex items-center text-cyan-500 hover:text-cyan-400 transition-all uppercase text-xs tracking-widest border border-cyan-900/50 px-3 py-1 bg-cyan-900/10 hover:bg-cyan-900/30 hover:border-cyan-500/50 mb-4"
         >
-          <ChevronLeft size={14} className="mr-1" />
-          RETURN TO MAIN
-        </button>
+          <ChevronLeft size={14} className="mr-1" />{t('infonetUi.returnMain')}</button>
         <h1 className="text-2xl font-bold text-cyan-400 uppercase tracking-widest flex items-center">
-          <ArrowRightLeft className="mr-2 text-cyan-400" />
-          DECENTRALIZED EXCHANGE
-        </h1>
-        <p className="text-gray-500 text-sm mt-1">Trade crypto assets against Credits. Zero KYC. Zero logs.</p>
+          <ArrowRightLeft className="mr-2 text-cyan-400" />{t('infonetUi.dex')}</h1>
+        <p className="text-gray-500 text-sm mt-1">{t('infonetUi.dexIntro')}</p>
       </div>
 
       {/* Navigation Tabs */}
@@ -148,14 +146,12 @@ export default function ExchangeView({ onBack }: ExchangeViewProps) {
           onClick={() => setActiveTab('trade')}
           className={`flex items-center px-4 py-2 uppercase text-xs tracking-widest transition-colors whitespace-nowrap ${activeTab === 'trade' ? 'bg-gray-800/50 text-gray-300 border-b-2 border-cyan-400' : 'text-gray-500 hover:text-gray-400'}`}
         >
-          <ArrowRightLeft size={14} className="mr-2" /> TRADE
-        </button>
+          <ArrowRightLeft size={14} className="mr-2" />{t('infonetUi.trade')}</button>
         <button
           onClick={() => setActiveTab('funds')}
           className={`flex items-center px-4 py-2 uppercase text-xs tracking-widest transition-colors whitespace-nowrap ${activeTab === 'funds' ? 'bg-gray-800/50 text-gray-300 border-b-2 border-cyan-400' : 'text-gray-500 hover:text-gray-400'}`}
         >
-          <Wallet size={14} className="mr-2" /> FUNDS
-        </button>
+          <Wallet size={14} className="mr-2" />{t('infonetUi.funds')}</button>
       </div>
 
       <div className="flex-1 overflow-y-auto pr-2 flex flex-col md:flex-row gap-4 pb-4">
@@ -168,8 +164,7 @@ export default function ExchangeView({ onBack }: ExchangeViewProps) {
               {/* Pairs List */}
               <div className="border border-gray-800 bg-gray-900/20 p-4">
                 <h2 className="text-cyan-400 font-bold mb-4 border-b border-gray-800 pb-2 flex items-center">
-                  <Activity size={16} className="mr-2" /> TRADING PAIRS (vs CREDITS)
-                </h2>
+                  <Activity size={16} className="mr-2" />{t('infonetUi.tradingPairs')}</h2>
                 <div className="space-y-2">
                   {PAIRS.map(pair => (
                     <div
@@ -236,7 +231,7 @@ export default function ExchangeView({ onBack }: ExchangeViewProps) {
 
                 <div className="space-y-4">
                   <div>
-                    <label className="text-xs text-gray-500 uppercase tracking-widest mb-1 block">Price (Credits)</label>
+                    <label className="text-xs text-gray-500 uppercase tracking-widest mb-1 block">{t('infonetUi.priceCredits')}</label>
                     <input
                       type="text"
                       value={price}
@@ -255,7 +250,7 @@ export default function ExchangeView({ onBack }: ExchangeViewProps) {
                     />
                   </div>
                   <div className="pt-2 border-t border-gray-800 flex justify-between items-center">
-                    <span className="text-xs text-gray-500 uppercase tracking-widest">Total</span>
+                    <span className="text-xs text-gray-500 uppercase tracking-widest">{t('infonetUi.total')}</span>
                     <span className="font-mono text-gray-300 font-bold">
                       {amount && price && !isNaN(Number(amount)) && !isNaN(Number(price))
                         ? (Number(amount) * Number(price)).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })
@@ -270,11 +265,11 @@ export default function ExchangeView({ onBack }: ExchangeViewProps) {
 
               {/* Order Book */}
               <div className="border border-gray-800 bg-gray-900/20 p-4 flex-1">
-                <h2 className="text-cyan-400 font-bold mb-4 border-b border-gray-800 pb-2">ORDER BOOK</h2>
+                <h2 className="text-cyan-400 font-bold mb-4 border-b border-gray-800 pb-2">{t('infonetUi.orderBook')}</h2>
                 <div className="flex justify-between text-xs text-gray-500 uppercase tracking-widest mb-2 px-1">
-                  <span>Price(CREDITS)</span>
+                  <span>{t('infonetUi.priceCreditsShort')}</span>
                   <span>Amt({selectedPair.symbol})</span>
-                  <span>Total</span>
+                  <span>{t('infonetUi.total')}</span>
                 </div>
 
                 <div className="space-y-1 mb-4">
@@ -310,8 +305,7 @@ export default function ExchangeView({ onBack }: ExchangeViewProps) {
           <div className="flex-1 flex flex-col gap-4">
             <div className="border border-gray-800 bg-gray-900/20 p-4">
               <h2 className="text-cyan-400 font-bold mb-4 border-b border-gray-800 pb-2 flex items-center">
-                <Wallet size={16} className="mr-2" /> ASSET BALANCES
-              </h2>
+                <Wallet size={16} className="mr-2" />{t('infonetUi.assetBalances')}</h2>
               <div className="space-y-2">
                 {MOCK_BALANCES.map(asset => (
                   <div key={asset.symbol} className="flex flex-col sm:flex-row justify-between items-start sm:items-center p-3 border border-gray-800 bg-[#0a0a0a] hover:border-gray-700 transition-colors gap-4">
@@ -330,11 +324,9 @@ export default function ExchangeView({ onBack }: ExchangeViewProps) {
                     </div>
                     <div className="flex gap-2 w-full sm:w-auto mt-2 sm:mt-0">
                       <button onClick={() => setDepositAsset(asset)} className="flex-1 sm:flex-none flex items-center justify-center px-3 py-1.5 bg-cyan-900/20 border border-cyan-900/50 text-cyan-400 hover:bg-cyan-900/40 transition-colors text-xs uppercase tracking-widest">
-                        <ArrowDownToLine size={14} className="mr-1" /> RECEIVE
-                      </button>
+                        <ArrowDownToLine size={14} className="mr-1" />{t('infonetUi.receive')}</button>
                       <button onClick={() => handleWithdrawClick(asset)} className="flex-1 sm:flex-none flex items-center justify-center px-3 py-1.5 bg-gray-800/50 border border-gray-700 text-gray-300 hover:bg-gray-700 transition-colors text-xs uppercase tracking-widest">
-                        <ArrowUpFromLine size={14} className="mr-1" /> SEND
-                      </button>
+                        <ArrowUpFromLine size={14} className="mr-1" />{t('infonetUi.send')}</button>
                     </div>
                   </div>
                 ))}
@@ -362,7 +354,7 @@ export default function ExchangeView({ onBack }: ExchangeViewProps) {
                   ))}
                 </div>
               </div>
-              <p className="text-xs text-gray-500 uppercase tracking-widest mb-2 text-center">Scan QR code or copy address below</p>
+              <p className="text-xs text-gray-500 uppercase tracking-widest mb-2 text-center">{t('infonetUi.scanQr')}</p>
               <div className="w-full flex items-center bg-black border border-gray-800 p-2">
                 <span className="flex-1 font-mono text-xs text-gray-300 truncate select-all">
                   {generateMockAddress(depositAsset.symbol)}
@@ -388,16 +380,16 @@ export default function ExchangeView({ onBack }: ExchangeViewProps) {
             <div className="space-y-4 py-2">
               <div>
                 <div className="flex justify-between mb-1">
-                  <label className="text-xs text-gray-500 uppercase tracking-widest">Available Balance</label>
+                  <label className="text-xs text-gray-500 uppercase tracking-widest">{t('infonetUi.availableBalance')}</label>
                   <span className="text-xs font-mono text-cyan-400">{withdrawAsset.balance} {withdrawAsset.symbol}</span>
                 </div>
               </div>
               <div>
-                <label className="text-xs text-gray-500 uppercase tracking-widest mb-1 block">Destination Address</label>
+                <label className="text-xs text-gray-500 uppercase tracking-widest mb-1 block">{t('infonetUi.destAddress')}</label>
                 <input type="text" placeholder={`Enter ${withdrawAsset.symbol} address`} className="w-full bg-black border border-gray-800 p-2 text-gray-300 font-mono outline-none focus:border-cyan-400 text-sm" spellCheck={false} />
               </div>
               <div>
-                <label className="text-xs text-gray-500 uppercase tracking-widest mb-1 block">Amount</label>
+                <label className="text-xs text-gray-500 uppercase tracking-widest mb-1 block">{t('infonetUi.amount')}</label>
                 <div className="relative">
                   <input
                     type="text"
@@ -417,11 +409,11 @@ export default function ExchangeView({ onBack }: ExchangeViewProps) {
 
               <div className="bg-gray-900/30 border border-gray-800 p-3 mt-2">
                 <div className="flex justify-between items-center mb-1">
-                  <span className="text-xs text-gray-500 uppercase tracking-widest">Network Fee</span>
+                  <span className="text-xs text-gray-500 uppercase tracking-widest">{t('infonetUi.networkFee')}</span>
                   <span className="text-xs font-mono text-gray-400">{getNetworkFee(withdrawAsset.symbol)} {withdrawAsset.symbol}</span>
                 </div>
                 <div className="flex justify-between items-center border-t border-gray-800 pt-1 mt-1">
-                  <span className="text-xs text-gray-500 uppercase tracking-widest">Total Deduction</span>
+                  <span className="text-xs text-gray-500 uppercase tracking-widest">{t('infonetUi.totalDeduction')}</span>
                   <span className="text-xs font-mono text-white font-bold">
                     {withdrawAmount && !isNaN(Number(withdrawAmount))
                       ? (Number(withdrawAmount) + getNetworkFee(withdrawAsset.symbol)).toFixed(withdrawAsset.symbol === 'CREDITS' ? 2 : 6)
@@ -431,9 +423,7 @@ export default function ExchangeView({ onBack }: ExchangeViewProps) {
               </div>
 
               <div className="pt-4">
-                <button className="w-full py-3 bg-cyan-900/50 border border-cyan-500 text-cyan-400 hover:bg-cyan-800 transition-colors font-bold uppercase tracking-widest">
-                  CONFIRM SEND
-                </button>
+                <button className="w-full py-3 bg-cyan-900/50 border border-cyan-500 text-cyan-400 hover:bg-cyan-800 transition-colors font-bold uppercase tracking-widest">{t('infonetUi.confirmSend')}</button>
               </div>
             </div>
           </div>

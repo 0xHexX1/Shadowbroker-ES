@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { ChevronLeft, Briefcase, CheckCircle, Clock } from 'lucide-react';
+import { useTranslation } from '@/i18n';
 
 interface Job {
   id: string;
@@ -48,6 +49,7 @@ const MOCK_JOBS: Job[] = [
 ];
 
 export default function WorkView({ onBack }: { onBack: () => void }) {
+  const { t } = useTranslation();
   const [jobs, setJobs] = useState<Job[]>(MOCK_JOBS);
 
   const handleAccept = (id: string) => {
@@ -62,14 +64,10 @@ export default function WorkView({ onBack }: { onBack: () => void }) {
           onClick={onBack}
           className="flex items-center text-cyan-500 hover:text-cyan-400 transition-all uppercase text-xs tracking-widest border border-cyan-900/50 px-3 py-1 bg-cyan-900/10 hover:bg-cyan-900/30 hover:border-cyan-500/50 mb-4"
         >
-          <ChevronLeft size={14} className="mr-1" />
-          RETURN TO MAIN
-        </button>
+          <ChevronLeft size={14} className="mr-1" />{t('infonetUi.returnMain')}</button>
         <h1 className="text-2xl font-bold text-cyan-400 uppercase tracking-widest flex items-center">
-          <Briefcase className="mr-2 text-cyan-400" />
-          NETWORK WORK & BOUNTIES
-        </h1>
-        <p className="text-gray-500 text-sm mt-1">Earn Credits and Common Rep by fulfilling network contracts.</p>
+          <Briefcase className="mr-2 text-cyan-400" />{t('infonetUi.networkWork')}</h1>
+        <p className="text-gray-500 text-sm mt-1">{t('infonetUi.earnCredits')}</p>
       </div>
 
       {/* Jobs List */}
@@ -92,8 +90,7 @@ export default function WorkView({ onBack }: { onBack: () => void }) {
 
             <div className="flex items-center justify-between border-t border-gray-800 pt-3 mt-2">
               <div className="flex gap-4 text-sm">
-                <span className="text-gray-300 font-bold flex items-center">
-                  REWARD: <span className="text-green-400 ml-2">{job.reward} CREDITS</span>
+                <span className="text-gray-300 font-bold flex items-center">{t('infonetUi.reward')}<span className="text-green-400 ml-2">{job.reward} CREDITS</span>
                 </span>
                 <span className="text-gray-500 flex items-center">
                   <Clock size={14} className="mr-1" /> {job.timeLimit}
@@ -104,8 +101,7 @@ export default function WorkView({ onBack }: { onBack: () => void }) {
                   onClick={() => handleAccept(job.id)}
                   className="flex items-center px-4 py-2 bg-gray-900/50 border border-gray-800 text-cyan-400 hover:bg-gray-800 hover:text-cyan-300 transition-colors text-xs uppercase tracking-widest"
                 >
-                  <CheckCircle size={14} className="mr-2" /> ACCEPT CONTRACT
-                </button>
+                  <CheckCircle size={14} className="mr-2" />{t('infonetUi.acceptContract')}</button>
               )}
             </div>
           </div>

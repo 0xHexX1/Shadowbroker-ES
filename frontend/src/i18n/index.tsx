@@ -2,11 +2,12 @@
 
 import { createContext, useContext, useState, useCallback, useEffect, type ReactNode } from 'react';
 import en from './translations/en.json';
+import es from './translations/es.json';
 import zhCN from './translations/zh-CN.json';
 import fr from './translations/fr.json';
 import fa from './translations/fa.json';
 
-export type Locale = 'en' | 'zh-CN' | 'fr' | 'fa';
+export type Locale = 'en' | 'es' | 'zh-CN' | 'fr' | 'fa';
 
 /** Locales that read right-to-left. Used to set <html dir> and lang. */
 const RTL_LOCALES: ReadonlySet<Locale> = new Set(['fa']);
@@ -36,6 +37,7 @@ const RTL_LOCALES: ReadonlySet<Locale> = new Set(['fa']);
  */
 export const LOCALES: ReadonlyArray<{ code: Locale; label: string }> = [
   { code: 'en', label: 'English' },
+  { code: 'es', label: 'Español' },
   { code: 'zh-CN', label: '中文 (简体)' },
   { code: 'fr', label: 'Français' },
   { code: 'fa', label: 'فارسی' },
@@ -43,6 +45,7 @@ export const LOCALES: ReadonlyArray<{ code: Locale; label: string }> = [
 
 const translations: Record<Locale, Record<string, Record<string, string>>> = {
   en,
+  es,
   'zh-CN': zhCN,
   fr,
   fa,
@@ -52,17 +55,34 @@ function isLocale(value: unknown): value is Locale {
   return typeof value === 'string' && LOCALES.some((entry) => entry.code === value);
 }
 
-function resolve(obj: Record<string, unknown>, path: string): string {
+function resolve(obj: Record<string, unknown>, path: string): string | undefined {
   const parts = path.split('.');
   let current: unknown = obj;
   for (const part of parts) {
     if (current && typeof current === 'object' && part in (current as Record<string, unknown>)) {
       current = (current as Record<string, unknown>)[part];
     } else {
-      return path; // fallback to key
+      return undefined; // not present in this dictionary
     }
   }
-  return typeof current === 'string' ? current : path;
+  return typeof current === 'string' ? current : undefined;
+}
+
+/**
+ * Resolve a key against a locale, falling back to English, then to the
+ * literal key.
+ *
+ * The English fallback matters: translation files are large and land
+ * incrementally, so a key added to en.json + es.json but not yet to
+ * fr/fa/zh-CN would otherwise render as a raw "some.key.path" string in
+ * those locales. Falling back to English degrades gracefully instead.
+ */
+function translate(dict: Record<string, unknown>, path: string): string {
+  return (
+    resolve(dict, path) ??
+    resolve(en as unknown as Record<string, unknown>, path) ??
+    path
+  );
 }
 
 interface I18nContextValue {
@@ -88,7 +108,7 @@ interface I18nContextValue {
 const I18nContext = createContext<I18nContextValue>({
   locale: 'en',
   setLocale: () => {},
-  t: (key: string) => resolve(en as unknown as Record<string, unknown>, key),
+  t: (key: string) => translate(en as unknown as Record<string, unknown>, key),
 });
 
 export function I18nProvider({ children }: { children: ReactNode }) {
@@ -123,8 +143,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const t = useCallback(
     (key: string): string => {
       const dict = translations[locale] ?? translations.en;
-      const value = resolve(dict as unknown as Record<string, unknown>, key);
-      return value;
+      return translate(dict as unknown as Record<string, unknown>, key);
     },
     [locale],
   );

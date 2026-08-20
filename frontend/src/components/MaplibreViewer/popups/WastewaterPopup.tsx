@@ -3,6 +3,7 @@
 import React from 'react';
 import { Popup } from 'react-map-gl/maplibre';
 import type { WastewaterPlant } from '@/types/dashboard';
+import { useTranslation } from '@/i18n';
 
 export interface WastewaterPopupProps {
   plant: WastewaterPlant;
@@ -20,6 +21,7 @@ const ACTIVITY_COLORS: Record<string, string> = {
 };
 
 export function WastewaterPopup({ plant, onClose }: WastewaterPopupProps) {
+  const { t } = useTranslation();
   const hasAlerts = plant.alert_count > 0;
   const borderColor = hasAlerts ? 'border-red-500/50' : 'border-cyan-500/40';
 
@@ -48,29 +50,25 @@ export function WastewaterPopup({ plant, onClose }: WastewaterPopupProps) {
         </div>
 
         {/* Site info */}
-        <div className="map-popup-row text-[#8899aa] mb-1">
-          SITE: <span className="text-white">{plant.name || plant.site_name}</span>
+        <div className="map-popup-row text-[#8899aa] mb-1">{t('commonUi.siteColon')}<span className="text-white">{plant.name || plant.site_name}</span>
         </div>
         {plant.city && (
-          <div className="map-popup-row text-[#8899aa] mb-1">
-            LOCATION: <span className="text-white">{plant.city}, {plant.state}</span>
+          <div className="map-popup-row text-[#8899aa] mb-1">{t('commonUi.locationColon')}<span className="text-white">{plant.city}, {plant.state}</span>
           </div>
         )}
         {plant.population && (
-          <div className="map-popup-row text-[#8899aa] mb-1">
-            POP SERVED: <span className="text-white">{plant.population.toLocaleString()}</span>
+          <div className="map-popup-row text-[#8899aa] mb-1">{t('commonUi.popServed')}<span className="text-white">{plant.population.toLocaleString()}</span>
           </div>
         )}
         {plant.collection_date && (
-          <div className="map-popup-row text-[#8899aa] mb-2">
-            SAMPLED: <span className="text-white">{plant.collection_date}</span>
+          <div className="map-popup-row text-[#8899aa] mb-2">{t('commonUi.sampledColon')}<span className="text-white">{plant.collection_date}</span>
           </div>
         )}
 
         {/* Pathogen levels */}
         {plant.pathogens && plant.pathogens.length > 0 ? (
           <div className="mt-2 pt-2 border-t border-cyan-500/20">
-            <div className="text-[11px] font-mono tracking-widest text-cyan-400/60 mb-1.5">PATHOGEN DETECTIONS</div>
+            <div className="text-[11px] font-mono tracking-widest text-cyan-400/60 mb-1.5">{t('commonUi.pathogenDetections')}</div>
             {plant.pathogens.map((p, i) => (
               <div
                 key={i}
@@ -89,15 +87,13 @@ export function WastewaterPopup({ plant, onClose }: WastewaterPopupProps) {
           </div>
         ) : (
           <div className="mt-2 pt-2 border-t border-gray-600/20">
-            <div className="text-[9px] text-gray-500 text-center">No recent pathogen data available</div>
+            <div className="text-[9px] text-gray-500 text-center">{t('commonUi.noPathogen')}</div>
           </div>
         )}
 
         {/* Source attribution */}
         <div className="mt-2 pt-1.5 border-t border-[var(--border-primary)]/10">
-          <div className="text-[10px] text-[#667788] text-center leading-tight">
-            SOURCE: WastewaterSCAN (Stanford / Emory)
-          </div>
+          <div className="text-[10px] text-[#667788] text-center leading-tight">{t('commonUi.wastewaterSource')}</div>
         </div>
       </div>
     </Popup>

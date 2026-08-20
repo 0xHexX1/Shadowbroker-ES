@@ -3,6 +3,8 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from '@/lib/motion';
 import type { ToastItem } from '@/hooks/useAlertToasts';
+import { useTranslation } from '@/i18n';
+import { localizedTitle } from '@/lib/localizedText';
 
 const TOAST_LIFETIME_MS = 5_000;
 
@@ -37,6 +39,7 @@ function ToastCard({
   onDismiss: (id: string) => void;
   onFlyTo?: (lat: number, lng: number) => void;
 }) {
+  const { locale } = useTranslation();
   const [isPaused, setIsPaused] = useState(false);
   const color = getRiskColor(toast.risk_score);
   const label = getRiskLabel(toast.risk_score);
@@ -111,7 +114,7 @@ function ToastCard({
             className="text-[11px] text-[var(--text-primary)] leading-tight mb-1"
             style={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}
           >
-            {toast.title}
+            {localizedTitle(toast, locale)}
           </div>
 
           {/* Source */}

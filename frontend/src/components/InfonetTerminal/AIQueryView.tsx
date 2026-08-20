@@ -3,6 +3,7 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { ArrowLeft, Send, MapPin, Loader2, Brain, Trash2, Sparkles, Link2, Copy, Check, X } from 'lucide-react';
 import { getBackendEndpoint } from '@/lib/backendEndpoint';
+import { useTranslation } from '@/i18n';
 
 interface AIMessage {
   role: 'user' | 'ai' | 'system';
@@ -29,6 +30,7 @@ const EXAMPLE_QUERIES = [
 ];
 
 export default function AIQueryView({ onBack }: AIQueryViewProps) {
+  const { t } = useTranslation();
   const [messages, setMessages] = useState<AIMessage[]>([
     {
       role: 'system',
@@ -381,14 +383,12 @@ Make sure the ShadowBroker backend is running on localhost:8000.`,
           <button
             onClick={onBack}
             className="text-gray-500 hover:text-gray-300 transition-colors"
-            title="Back to terminal"
+            title={t('infonetUi.backToTerminalLower')}
           >
             <ArrowLeft size={18} />
           </button>
           <Brain size={18} className="text-purple-400" />
-          <span className="text-sm tracking-[0.2em] text-purple-400 uppercase font-bold">
-            AI Co-Pilot
-          </span>
+          <span className="text-sm tracking-[0.2em] text-purple-400 uppercase font-bold">{t('infonetUi.aiCopilot')}</span>
           <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse shadow-[0_0_6px_rgba(34,197,94,0.6)]" />
         </div>
         <div className="flex items-center gap-2">
@@ -399,11 +399,9 @@ Make sure the ShadowBroker backend is running on localhost:8000.`,
                 ? 'bg-purple-900/40 border border-purple-500/50 text-purple-300'
                 : 'bg-purple-900/20 border border-purple-800/30 text-purple-500 hover:bg-purple-900/30 hover:text-purple-300 hover:border-purple-600/40'
             }`}
-            title="Connect your OpenClaw agent"
+            title={t('infonetUi.connectAgent')}
           >
-            <Link2 size={13} />
-            Connect OpenClaw
-          </button>
+            <Link2 size={13} />{t('infonetUi.connectOpenclaw')}</button>
           <button
             onClick={() => setMessages([{
               role: 'system',
@@ -411,7 +409,7 @@ Make sure the ShadowBroker backend is running on localhost:8000.`,
               timestamp: Date.now(),
             }])}
             className="text-gray-600 hover:text-red-400 transition-colors"
-            title="Clear chat"
+            title={t('infonetUi.clearChat')}
           >
             <Trash2 size={14} />
           </button>
@@ -424,7 +422,7 @@ Make sure the ShadowBroker backend is running on localhost:8000.`,
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2">
               <Link2 size={14} className="text-purple-400" />
-              <span className="text-sm font-bold tracking-wider text-purple-400 uppercase">Connect Your OpenClaw Agent</span>
+              <span className="text-sm font-bold tracking-wider text-purple-400 uppercase">{t('infonetUi.connectAgentTitle')}</span>
             </div>
             <button onClick={() => setShowConnect(false)} className="text-gray-600 hover:text-gray-300 transition-colors">
               <X size={14} />
@@ -434,7 +432,7 @@ Make sure the ShadowBroker backend is running on localhost:8000.`,
           <div className="space-y-3 text-sm font-mono">
             {/* API Endpoint */}
             <div>
-              <div className="text-[11px] text-gray-500 uppercase tracking-widest mb-1">Your ShadowBroker API Endpoint</div>
+              <div className="text-[11px] text-gray-500 uppercase tracking-widest mb-1">{t('infonetUi.yourEndpoint')}</div>
               <div className="flex items-center gap-2">
                 <code className="flex-1 bg-black/60 border border-purple-800/40 px-3 py-2 text-purple-300 text-sm rounded-sm select-all">
                   {apiEndpoint}
@@ -442,7 +440,7 @@ Make sure the ShadowBroker backend is running on localhost:8000.`,
                 <button
                   onClick={() => handleCopy(apiEndpoint)}
                   className="p-2 bg-purple-900/30 border border-purple-800/40 text-purple-400 hover:bg-purple-900/50 hover:text-purple-200 transition-colors rounded-sm"
-                  title="Copy endpoint"
+                  title={t('infonetUi.copyEndpoint')}
                 >
                   {copied ? <Check size={14} /> : <Copy size={14} />}
                 </button>
@@ -451,18 +449,18 @@ Make sure the ShadowBroker backend is running on localhost:8000.`,
 
             {/* Setup Instructions */}
             <div>
-              <div className="text-[11px] text-gray-500 uppercase tracking-widest mb-1">Setup Instructions</div>
+              <div className="text-[11px] text-gray-500 uppercase tracking-widest mb-1">{t('infonetUi.setupInstructions')}</div>
               <div className="bg-black/60 border border-gray-800/40 rounded-sm p-3 space-y-2 text-[13px] leading-relaxed">
-                <p className="text-cyan-400 font-bold">Step 1: Install the ShadowBroker Skill</p>
-                <p className="text-gray-400">Copy the <code className="text-purple-300 bg-purple-900/30 px-1">openclaw-skills/shadowbroker/</code> folder into your OpenClaw&apos;s skills directory.</p>
+                <p className="text-cyan-400 font-bold">{t('infonetUi.setupStep1')}</p>
+                <p className="text-gray-400">{t('infonetUi.copyThe')}<code className="text-purple-300 bg-purple-900/30 px-1">openclaw-skills/shadowbroker/</code> folder into your OpenClaw&apos;s skills directory.</p>
 
-                <p className="text-cyan-400 font-bold mt-2">Step 2: Configure the API Endpoint</p>
-                <p className="text-gray-400">Tell your OpenClaw agent to connect to:</p>
+                <p className="text-cyan-400 font-bold mt-2">{t('infonetUi.setupStep2')}</p>
+                <p className="text-gray-400">{t('infonetUi.tellAgent')}</p>
                 <code className="block bg-purple-950/40 border border-purple-800/30 px-2 py-1 text-purple-300 text-[13px] rounded-sm">
                   SHADOWBROKER_URL={apiEndpoint}
                 </code>
 
-                <p className="text-cyan-400 font-bold mt-2">Step 3: Tell Your Agent</p>
+                <p className="text-cyan-400 font-bold mt-2">{t('infonetUi.setupStep3')}</p>
                 <p className="text-gray-400">Paste this into your OpenClaw&apos;s system prompt or instructions:</p>
                 <div className="relative">
                   <pre className="bg-purple-950/40 border border-purple-800/30 px-2 py-2 text-[12px] text-purple-200 rounded-sm overflow-x-auto whitespace-pre-wrap">{`You have a skill called "shadowbroker" that connects you to a real-time global OSINT intelligence platform. Use it to:
@@ -479,7 +477,7 @@ Skill docs: openclaw-skills/shadowbroker/SKILL.md`}</pre>
                   <button
                     onClick={() => handleCopy(`You have a skill called "shadowbroker" that connects you to a real-time global OSINT intelligence platform. Use it to:\n- Query military flights, ships, satellites, SIGINT, earthquakes, and 30+ data layers\n- Place intelligence pins on a live map\n- Fetch satellite imagery from Sentinel-2\n- Aggregate news by region via GDELT\n- Take telemetry snapshots (Time Machine)\n- Participate in the Wormhole encrypted mesh network\n- Send/receive InfoNet messages via decentralized feed\n\nAPI: ${apiEndpoint}\nSkill docs: openclaw-skills/shadowbroker/SKILL.md`)}
                     className="absolute top-1 right-1 p-1 bg-purple-900/50 text-purple-400 hover:text-purple-200 transition-colors rounded-sm"
-                    title="Copy instructions"
+                    title={t('infonetUi.copyInstructions')}
                   >
                     {copied ? <Check size={12} /> : <Copy size={12} />}
                   </button>
@@ -489,7 +487,7 @@ Skill docs: openclaw-skills/shadowbroker/SKILL.md`}</pre>
 
             {/* Available Capabilities */}
             <div>
-              <div className="text-[11px] text-gray-500 uppercase tracking-widest mb-1">Available Capabilities</div>
+              <div className="text-[11px] text-gray-500 uppercase tracking-widest mb-1">{t('infonetUi.availableCapabilities')}</div>
               <div className="grid grid-cols-2 gap-1">
                 {[
                   ['📡', 'Telemetry Queries'],
@@ -544,7 +542,7 @@ Skill docs: openclaw-skills/shadowbroker/SKILL.md`}</pre>
           <div className="flex justify-start">
             <div className="bg-gray-900/40 border border-gray-800/40 px-3 py-2.5 flex items-center gap-2 text-sm text-gray-500">
               <Loader2 size={14} className="animate-spin" />
-              <span>Processing query...</span>
+              <span>{t('infonetUi.processingQuery')}</span>
             </div>
           </div>
         )}

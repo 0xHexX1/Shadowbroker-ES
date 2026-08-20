@@ -4,6 +4,7 @@ import React from 'react';
 import { Popup } from 'react-map-gl/maplibre';
 import WikiImage from '@/components/WikiImage';
 import type { Satellite, SatManeuverAlert } from '@/types/dashboard';
+import { useTranslation } from '@/i18n';
 
 export interface SatellitePopupProps {
   sat: Satellite;
@@ -27,6 +28,7 @@ const MISSION_LABELS: Record<string, string> = {
 };
 
 export function SatellitePopup({ sat, maneuverAlert, onClose }: SatellitePopupProps) {
+  const { t } = useTranslation();
   const isISS = sat.mission === 'space_station' && sat.name?.includes('ISS');
 
   return (
@@ -46,20 +48,18 @@ export function SatellitePopup({ sat, maneuverAlert, onClose }: SatellitePopupPr
             🛰️ {sat.name}
           </div>
           {isISS && (
-            <span className="text-[11px] font-mono tracking-widest text-yellow-500/80 border border-yellow-500/30 px-1 rounded">LIVE</span>
+            <span className="text-[11px] font-mono tracking-widest text-yellow-500/80 border border-yellow-500/30 px-1 rounded">{t('commonUi.live')}</span>
           )}
         </div>
         <div className="map-popup-row text-[#8899aa]">
           NORAD ID: <span className="text-white">{sat.id}</span>
         </div>
         {sat.sat_type && (
-          <div className="map-popup-row">
-            Type: <span className="text-[#ffcc00]">{sat.sat_type}</span>
+          <div className="map-popup-row">{t('commonUi.typeColon')}<span className="text-[#ffcc00]">{sat.sat_type}</span>
           </div>
         )}
         {sat.country && (
-          <div className="map-popup-row">
-            Country: <span className="text-white">{sat.country}</span>
+          <div className="map-popup-row">{t('commonUi.country')}<span className="text-white">{sat.country}</span>
           </div>
         )}
         {sat.mission && (
@@ -73,20 +73,19 @@ export function SatellitePopup({ sat, maneuverAlert, onClose }: SatellitePopupPr
         </div>
         {maneuverAlert && (
           <div className="mt-1.5 p-1.5 rounded bg-red-900/30 border border-red-500/40">
-            <div className="text-[11px] font-mono tracking-widest text-red-400 mb-0.5">MANEUVER DETECTED</div>
+            <div className="text-[11px] font-mono tracking-widest text-red-400 mb-0.5">{t('commonUi.maneuverDetected')}</div>
             {maneuverAlert.reasons.map((r, i) => (
               <div key={i} className="text-[9px] text-red-300/80 font-mono">{r}</div>
             ))}
           </div>
         )}
         {isISS && (
-          <div className="map-popup-row text-[#8899aa]">
-            Speed: <span className="text-white">{sat.speed_knots ? `${Math.round(sat.speed_knots * 1.852).toLocaleString()} km/h` : '~28,000 km/h'}</span>
+          <div className="map-popup-row text-[#8899aa]">{t('commonUi.speed')}<span className="text-white">{sat.speed_knots ? `${Math.round(sat.speed_knots * 1.852).toLocaleString()} km/h` : '~28,000 km/h'}</span>
           </div>
         )}
         {isISS && (
           <div className="mt-2 pt-2 border-t border-yellow-500/20">
-            <div className="text-[11px] font-mono tracking-widest text-yellow-500/60 mb-1.5">NASA EHDC LIVE FEED</div>
+            <div className="text-[11px] font-mono tracking-widest text-yellow-500/60 mb-1.5">{t('commonUi.nasaFeed')}</div>
             <div className="relative w-full rounded overflow-hidden bg-black/60" style={{ paddingBottom: '56.25%' }}>
               <iframe
                 src="https://video.ibm.com/embed/17074538?autoplay=0&html5ui"
@@ -96,9 +95,7 @@ export function SatellitePopup({ sat, maneuverAlert, onClose }: SatellitePopupPr
                 style={{ border: 'none' }}
               />
             </div>
-            <div className="text-[10px] text-[#8899aa] mt-1 text-center">
-              Earth view from ISS external cameras • Dark = nightside pass
-            </div>
+            <div className="text-[10px] text-[#8899aa] mt-1 text-center">{t('commonUi.issNote')}</div>
           </div>
         )}
         {sat.wiki && !isISS && (
@@ -115,9 +112,7 @@ export function SatellitePopup({ sat, maneuverAlert, onClose }: SatellitePopupPr
           <div className="mt-1.5">
             <a href={sat.wiki} target="_blank" rel="noopener noreferrer"
               className="block text-center px-2 py-1 rounded bg-yellow-900/30 border border-yellow-500/20
-                hover:bg-yellow-800/40 hover:border-yellow-400/40 text-yellow-300 text-[9px] font-mono tracking-widest">
-              WIKIPEDIA ↗
-            </a>
+                hover:bg-yellow-800/40 hover:border-yellow-400/40 text-yellow-300 text-[9px] font-mono tracking-widest">{t('commonUi.wikipediaLink')}</a>
           </div>
         )}
       </div>

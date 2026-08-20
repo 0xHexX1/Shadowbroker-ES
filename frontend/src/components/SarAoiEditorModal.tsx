@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from '@/lib/motion';
 import { X, Radar, Plus, Trash2, MapPin, Crosshair } from 'lucide-react';
 import { API_BASE } from '@/lib/api';
 import type { SarAoi } from '@/types/dashboard';
+import { useTranslation } from '@/i18n';
 
 interface SarAoiEditorModalProps {
   onClose: () => void;
@@ -46,6 +47,7 @@ const SarAoiEditorModal = React.memo(function SarAoiEditorModal({
   onAoiListChanged,
   dropModeActive,
 }: SarAoiEditorModalProps) {
+  const { t } = useTranslation();
   const [mounted, setMounted] = useState(false);
   useEffect(() => { setMounted(true); }, []);
 
@@ -177,14 +179,12 @@ const SarAoiEditorModal = React.memo(function SarAoiEditorModal({
         style={{ direction: 'ltr' }}
       >
         <Crosshair size={16} className="text-cyan-400 animate-pulse" />
-        <span className="text-xs font-mono tracking-wide">CLICK THE MAP TO PLACE AOI CENTER</span>
+        <span className="text-xs font-mono tracking-wide">{t('commonUi.clickToPlaceAoi')}</span>
         <button
           type="button"
           onClick={onClose}
           className="ml-2 text-cyan-400 hover:text-cyan-200 text-xs underline"
-        >
-          Cancel
-        </button>
+        >{t('commonUi.cancel')}</button>
       </motion.div>,
       document.body,
     );
@@ -228,9 +228,9 @@ const SarAoiEditorModal = React.memo(function SarAoiEditorModal({
           <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-cyan-500/30 bg-zinc-950/95 px-5 py-3">
             <div className="flex items-center gap-2">
               <Radar size={18} className="text-cyan-400" />
-              <span className="text-sm font-semibold tracking-wide">SAR AREAS OF INTEREST</span>
+              <span className="text-sm font-semibold tracking-wide">{t('commonUi.sarAois')}</span>
             </div>
-            <button type="button" onClick={onClose} aria-label="Close" className="rounded p-1 text-cyan-300 hover:bg-cyan-500/10">
+            <button type="button" onClick={onClose} aria-label={t('commonUi.close')} className="rounded p-1 text-cyan-300 hover:bg-cyan-500/10">
               <X size={16} />
             </button>
           </div>
@@ -255,8 +255,7 @@ const SarAoiEditorModal = React.memo(function SarAoiEditorModal({
                     onClick={() => setShowForm(true)}
                     className="flex items-center gap-1 text-xs text-cyan-400 hover:text-cyan-200 transition"
                   >
-                    <Plus size={12} /> Add AOI
-                  </button>
+                    <Plus size={12} />{t('commonUi.addAoi')}</button>
                 )}
               </div>
 
@@ -283,7 +282,7 @@ const SarAoiEditorModal = React.memo(function SarAoiEditorModal({
                         type="button"
                         onClick={() => handleDelete(aoi.id)}
                         className="text-red-400/60 hover:text-red-400 opacity-0 group-hover:opacity-100 transition p-1"
-                        title="Delete AOI"
+                        title={t('commonUi.deleteAoi')}
                       >
                         <Trash2 size={14} />
                       </button>
@@ -303,19 +302,17 @@ const SarAoiEditorModal = React.memo(function SarAoiEditorModal({
             {showForm && (
               <div className="border border-cyan-500/30 rounded-lg p-4 space-y-3 bg-cyan-500/5">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold tracking-wide text-cyan-200">NEW AOI</span>
+                  <span className="text-xs font-semibold tracking-wide text-cyan-200">{t('commonUi.newAoi')}</span>
                   <button
                     type="button"
                     onClick={() => { setShowForm(false); resetForm(); }}
                     className="text-xs text-cyan-400/60 hover:text-cyan-300"
-                  >
-                    Cancel
-                  </button>
+                  >{t('commonUi.cancel')}</button>
                 </div>
 
                 {/* Name */}
                 <div>
-                  <label className="text-[10px] text-cyan-300/70 block mb-1">NAME</label>
+                  <label className="text-[10px] text-cyan-300/70 block mb-1">{t('commonUi.name')}</label>
                   <input
                     type="text"
                     value={name}
@@ -328,12 +325,12 @@ const SarAoiEditorModal = React.memo(function SarAoiEditorModal({
 
                 {/* Description */}
                 <div>
-                  <label className="text-[10px] text-cyan-300/70 block mb-1">DESCRIPTION (optional)</label>
+                  <label className="text-[10px] text-cyan-300/70 block mb-1">{t('commonUi.descriptionOptional')}</label>
                   <input
                     type="text"
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
-                    placeholder="Brief description"
+                    placeholder={t('commonUi.briefDescription')}
                     className="w-full bg-zinc-900 border border-cyan-500/30 rounded px-3 py-1.5 text-xs text-cyan-100 placeholder:text-cyan-500/30 focus:outline-none focus:border-cyan-400/60"
                     autoComplete="off"
                   />
@@ -342,7 +339,7 @@ const SarAoiEditorModal = React.memo(function SarAoiEditorModal({
                 {/* Center coordinates + pick button */}
                 <div className="flex gap-2 items-end">
                   <div className="flex-1">
-                    <label className="text-[10px] text-cyan-300/70 block mb-1">LATITUDE</label>
+                    <label className="text-[10px] text-cyan-300/70 block mb-1">{t('commonUi.latitude')}</label>
                     <input
                       type="text"
                       value={centerLat}
@@ -353,7 +350,7 @@ const SarAoiEditorModal = React.memo(function SarAoiEditorModal({
                     />
                   </div>
                   <div className="flex-1">
-                    <label className="text-[10px] text-cyan-300/70 block mb-1">LONGITUDE</label>
+                    <label className="text-[10px] text-cyan-300/70 block mb-1">{t('commonUi.longitude')}</label>
                     <input
                       type="text"
                       value={centerLon}
@@ -366,7 +363,7 @@ const SarAoiEditorModal = React.memo(function SarAoiEditorModal({
                   <button
                     type="button"
                     onClick={onRequestMapPick}
-                    title="Pick from map"
+                    title={t('commonUi.pickFromMap')}
                     className="flex-shrink-0 p-2 rounded border border-cyan-500/40 bg-cyan-500/10 text-cyan-300 hover:bg-cyan-500/20 hover:text-cyan-100 transition"
                   >
                     <Crosshair size={14} />
@@ -376,7 +373,7 @@ const SarAoiEditorModal = React.memo(function SarAoiEditorModal({
                 {/* Radius + Category */}
                 <div className="flex gap-2">
                   <div className="w-24">
-                    <label className="text-[10px] text-cyan-300/70 block mb-1">RADIUS (km)</label>
+                    <label className="text-[10px] text-cyan-300/70 block mb-1">{t('commonUi.radiusKm')}</label>
                     <input
                       type="text"
                       value={radiusKm}
@@ -387,7 +384,7 @@ const SarAoiEditorModal = React.memo(function SarAoiEditorModal({
                     />
                   </div>
                   <div className="flex-1">
-                    <label className="text-[10px] text-cyan-300/70 block mb-1">CATEGORY</label>
+                    <label className="text-[10px] text-cyan-300/70 block mb-1">{t('commonUi.categoryUpper')}</label>
                     <select
                       value={category}
                       onChange={(e) => setCategory(e.target.value)}

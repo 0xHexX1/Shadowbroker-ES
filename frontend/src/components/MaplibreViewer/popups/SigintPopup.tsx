@@ -5,6 +5,7 @@ import { Popup } from 'react-map-gl/maplibre';
 import { AlertTriangle, Radio, Play } from 'lucide-react';
 import { SigintSendForm, MeshtasticChannelFeed } from '@/components/map/panels/SigintPanels';
 import type { KiwiSDR, SigintSignal } from '@/types/dashboard';
+import { useTranslation } from '@/i18n';
 
 type GeoExtras = {
   lat?: number;
@@ -89,6 +90,7 @@ function findNearestSdr(
 }
 
 export function SigintPopup({ data: d, lat, lng, kiwisdrs, setTrackedSdr, onClose }: SigintPopupProps) {
+  const { t } = useTranslation();
   const src = d.source || 'unknown';
   const isEmergency = d.emergency === true;
   const color = isEmergency ? '#ef4444' : SOURCE_COLORS[src] || '#94a3b8';
@@ -143,9 +145,7 @@ export function SigintPopup({ data: d, lat, lng, kiwisdrs, setTrackedSdr, onClos
           </span>
           <span className="text-[var(--text-muted)]">{stationType}</span>
           {isEmergency && (
-            <span className="font-mono text-[11px] px-1.5 py-0.5 rounded bg-red-900/60 text-red-400 animate-pulse tracking-wider">
-              EMERGENCY
-            </span>
+            <span className="font-mono text-[11px] px-1.5 py-0.5 rounded bg-red-900/60 text-red-400 animate-pulse tracking-wider">{t('commonUi.emergency')}</span>
           )}
           {src === 'meshtastic' && d.channel && (
             <span className="font-mono text-[11px] px-1.5 py-0.5 rounded bg-green-900/50 text-green-300 border border-green-500/30">
@@ -182,8 +182,7 @@ export function SigintPopup({ data: d, lat, lng, kiwisdrs, setTrackedSdr, onClos
         {/* Position age */}
         {posAge && (
           <div className="map-popup-row mt-0.5">
-            <span className="text-[12px] text-[var(--text-muted)]">
-              Last heard: <span className="text-slate-300">{posAge}</span>
+            <span className="text-[12px] text-[var(--text-muted)]">{t('commonUi.lastHeard')}<span className="text-slate-300">{posAge}</span>
             </span>
           </div>
         )}
@@ -202,8 +201,7 @@ export function SigintPopup({ data: d, lat, lng, kiwisdrs, setTrackedSdr, onClos
         {/* Key telemetry */}
         <div className="grid grid-cols-2 gap-x-3 gap-y-0.5 mt-1">
           {d.frequency && (
-            <div className="map-popup-row">
-              Freq: <span className="text-cyan-400">{d.frequency}</span>
+            <div className="map-popup-row">{t('commonUi.freq')}<span className="text-cyan-400">{d.frequency}</span>
             </div>
           )}
           {(d.altitude_ft ?? 0) > 0 && (
@@ -223,23 +221,19 @@ export function SigintPopup({ data: d, lat, lng, kiwisdrs, setTrackedSdr, onClos
             </div>
           )}
           {(d.power_watts ?? 0) > 0 && (
-            <div className="map-popup-row">
-              TX Power: <span className="text-amber-400">{d.power_watts}W</span>
+            <div className="map-popup-row">{t('commonUi.txPower')}<span className="text-amber-400">{d.power_watts}W</span>
             </div>
           )}
           {(d.battery_v ?? 0) > 0 && (
-            <div className="map-popup-row">
-              Battery: <span className="text-white">{d.battery_v}V</span>
+            <div className="map-popup-row">{t('commonUi.battery')}<span className="text-white">{d.battery_v}V</span>
             </div>
           )}
           {!d.battery_v && d.battery_level != null && d.battery_level <= 100 && (
-            <div className="map-popup-row">
-              Battery: <span className="text-white">{d.battery_level}%</span>
+            <div className="map-popup-row">{t('commonUi.battery')}<span className="text-white">{d.battery_level}%</span>
             </div>
           )}
           {d.snr != null && (
-            <div className="map-popup-row">
-              SNR: <span className="text-white">{d.snr} dB</span>
+            <div className="map-popup-row">{t('commonUi.snr')}<span className="text-white">{d.snr} dB</span>
             </div>
           )}
         </div>
@@ -268,8 +262,7 @@ export function SigintPopup({ data: d, lat, lng, kiwisdrs, setTrackedSdr, onClos
               className="flex-1 text-center px-2 py-1.5 rounded bg-cyan-950/40 border border-cyan-500/30 hover:bg-cyan-900/60 hover:border-cyan-400 text-cyan-400 text-[12px] font-mono tracking-widest transition-colors flex justify-center items-center gap-1.5"
               title={`Listen via ${nearestSdr.name}`}
             >
-              <Play size={10} className="fill-cyan-400/20" /> TUNE IN
-            </button>
+              <Play size={10} className="fill-cyan-400/20" />{t('commonUi.tuneIn')}</button>
           )}
           <span className="text-[#666] text-[12px]">
             {Number(lat).toFixed(4)}, {Number(lng).toFixed(4)}
@@ -300,9 +293,7 @@ export function SigintPopup({ data: d, lat, lng, kiwisdrs, setTrackedSdr, onClos
           />
         )}
         {src === 'aprs' && (
-          <div className="mt-2 pt-1.5 border-t border-[var(--border-primary)]/30 text-[11px] text-[#555] italic">
-            APRS is receive-only — transmitting requires a ham radio license
-          </div>
+          <div className="mt-2 pt-1.5 border-t border-[var(--border-primary)]/30 text-[11px] text-[#555] italic">{t('commonUi.aprsNote')}</div>
         )}
       </div>
     </Popup>

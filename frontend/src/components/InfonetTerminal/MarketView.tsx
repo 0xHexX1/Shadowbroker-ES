@@ -5,6 +5,7 @@ import { ChevronLeft, Search, Activity, Shield, Crosshair, DollarSign, Newspaper
 import { useDataKeys } from '@/hooks/useDataStore';
 import { API_BASE } from '@/lib/api';
 import type { DashboardData, StockTicker } from '@/types/dashboard';
+import { useTranslation } from '@/i18n';
 
 function formatVolume(vol: number | null | undefined): string {
   if (!vol || vol <= 0) return '';
@@ -78,6 +79,7 @@ type DataSlice = Pick<DashboardData, 'trending_markets' | 'stocks'>;
 const DATA_KEYS = ['trending_markets', 'stocks'] as const;
 
 export default function MarketView({ onBack }: MarketViewProps) {
+  const { t } = useTranslation();
   const [category, setCategory] = useState<Category>('ALL');
   const [searchInput, setSearchInput] = useState('');
   const [searchResults, setSearchResults] = useState<PredictionMarket[]>([]);
@@ -233,13 +235,9 @@ export default function MarketView({ onBack }: MarketViewProps) {
           onClick={onBack}
           className="flex items-center text-cyan-500 hover:text-cyan-400 transition-all uppercase text-xs tracking-widest border border-cyan-900/50 px-3 py-1 bg-cyan-900/10 hover:bg-cyan-900/30 hover:border-cyan-500/50 mb-4"
         >
-          <ChevronLeft size={14} className="mr-1" />
-          RETURN TO MAIN
-        </button>
+          <ChevronLeft size={14} className="mr-1" />{t('infonetUi.returnMain')}</button>
         <h1 className="text-2xl font-bold text-cyan-400 uppercase tracking-widest flex items-center">
-          <Activity className="mr-2 text-cyan-400 animate-pulse" />
-          PREDICTION MARKETS
-        </h1>
+          <Activity className="mr-2 text-cyan-400 animate-pulse" />{t('infonetUi.predictionMarkets')}</h1>
         <p className="text-gray-500 text-sm mt-1">
           Live Polymarket + Kalshi feeds. Search anything — all markets from both platforms.
           {' '}{allMarkets.length > 0 && `${allMarkets.length} cached markets.`}
@@ -280,7 +278,7 @@ export default function MarketView({ onBack }: MarketViewProps) {
             type="text"
             value={searchInput}
             onChange={(e) => handleSearchInput(e.target.value)}
-            placeholder="Search ALL Polymarket + Kalshi markets (e.g. avalanche, bitcoin, trump, war)..."
+            placeholder={t('infonetUi.searchAllMarkets')}
             className="bg-transparent border-none outline-none text-white w-full text-sm placeholder-gray-700"
             spellCheck={false}
           />
@@ -329,7 +327,7 @@ export default function MarketView({ onBack }: MarketViewProps) {
                   ) : (
                     <>
                       <div className="text-2xl font-bold text-emerald-400 font-mono">{pct}%</div>
-                      <div className="text-[13px] text-gray-500 uppercase">CONSENSUS</div>
+                      <div className="text-[13px] text-gray-500 uppercase">{t('infonetUi.consensus')}</div>
                     </>
                   )}
                 </div>
@@ -420,7 +418,7 @@ export default function MarketView({ onBack }: MarketViewProps) {
         }) : (
           <div className="text-center text-gray-600 py-8">
             {isSearching ? (
-              <p className="text-sm">Searching Polymarket + Kalshi...</p>
+              <p className="text-sm">{t('infonetUi.searchingMarkets')}</p>
             ) : (
               <p className="text-sm italic">No markets found{searchInput ? ` for "${searchInput}"` : ''}.</p>
             )}

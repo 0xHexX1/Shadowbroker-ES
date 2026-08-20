@@ -188,7 +188,7 @@ function TelegramPostCard({ post }: { post: TelegramOsintPost }) {
     >
       <div className="flex items-center justify-between text-[12px] text-[var(--text-secondary)] uppercase tracking-widest">
         <span className="font-bold flex items-center gap-1 text-white">
-          {isHigh && <span className="text-red-400 mr-1">BREAKING</span>}
+          {isHigh && <span className="text-red-400 mr-1">{t('commonUi.breaking')}</span>}
           &gt;_ {post.source || 'TELEGRAM'}
         </span>
         <span>[{formatTime(post.published)}]</span>
@@ -310,13 +310,9 @@ export function TelegramOsintPopup({ posts, lat, lng, onClose }: TelegramOsintPo
         >
           <div className="flex items-center gap-2">
             <Radio size={16} className={header.threatColor} />
-            <span className={`text-[13px] tracking-[0.25em] font-bold ${header.threatColor}`}>
-              TELEGRAM INTERCEPT
-            </span>
+            <span className={`text-[13px] tracking-[0.25em] font-bold ${header.threatColor}`}>{t('commonUi.telegramIntercept')}</span>
             {maxRisk >= 8 && (
-              <span className="text-[9px] bg-red-500 text-white px-2 py-0.5 rounded-sm font-bold animate-pulse">
-                LIVE
-              </span>
+              <span className="text-[9px] bg-red-500 text-white px-2 py-0.5 rounded-sm font-bold animate-pulse">{t('commonUi.live')}</span>
             )}
           </div>
           <div className="flex items-center gap-3">
@@ -327,7 +323,7 @@ export function TelegramOsintPopup({ posts, lat, lng, onClose }: TelegramOsintPo
               type="button"
               onClick={onClose}
               className="text-[var(--text-secondary)] hover:text-white text-lg leading-none px-1 hover:bg-white/10 rounded transition-colors"
-              aria-label="Close"
+              aria-label={t('commonUi.close')}
             >
               ✕
             </button>

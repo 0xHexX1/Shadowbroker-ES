@@ -15,6 +15,7 @@ import {
   type PetitionState,
 } from '@/mesh/infonetEconomyClient';
 import { useSignAndAppend } from '@/hooks/useSignAndAppend';
+import { useTranslation } from '@/i18n';
 
 interface PetitionsViewProps {
   onBack: () => void;
@@ -50,17 +51,17 @@ function formatRelative(ts: number, now: number): string {
 }
 
 function PayloadSummary({ payload }: { payload: PetitionPayload | Record<string, unknown> }) {
-  const t = (payload as { type?: string }).type;
-  if (t === 'UPDATE_PARAM') {
+  const { t } = useTranslation();
+  const payloadType = (payload as { type?: string }).type;
+  if (payloadType === 'UPDATE_PARAM') {
     const p = payload as Extract<PetitionPayload, { type: 'UPDATE_PARAM' }>;
     return (
-      <span className="text-gray-300">
-        Set <span className="text-cyan-400 font-bold">{p.key}</span> = {' '}
+      <span className="text-gray-300">{t('infonetUi.set')}<span className="text-cyan-400 font-bold">{p.key}</span> = {' '}
         <span className="text-white font-bold">{String(p.value)}</span>
       </span>
     );
   }
-  if (t === 'BATCH_UPDATE_PARAMS') {
+  if (payloadType === 'BATCH_UPDATE_PARAMS') {
     const p = payload as Extract<PetitionPayload, { type: 'BATCH_UPDATE_PARAMS' }>;
     return (
       <span className="text-gray-300">
@@ -68,15 +69,15 @@ function PayloadSummary({ payload }: { payload: PetitionPayload | Record<string,
       </span>
     );
   }
-  if (t === 'ENABLE_FEATURE') {
+  if (payloadType === 'ENABLE_FEATURE') {
     const p = payload as Extract<PetitionPayload, { type: 'ENABLE_FEATURE' }>;
-    return <span className="text-gray-300">Enable feature <span className="text-green-400">{p.feature}</span></span>;
+    return <span className="text-gray-300">{t('infonetUi.enableFeature')}<span className="text-green-400">{p.feature}</span></span>;
   }
-  if (t === 'DISABLE_FEATURE') {
+  if (payloadType === 'DISABLE_FEATURE') {
     const p = payload as Extract<PetitionPayload, { type: 'DISABLE_FEATURE' }>;
-    return <span className="text-gray-300">Disable feature <span className="text-red-400">{p.feature}</span></span>;
+    return <span className="text-gray-300">{t('infonetUi.disableFeature')}<span className="text-red-400">{p.feature}</span></span>;
   }
-  return <span className="text-gray-500">Unknown payload type</span>;
+  return <span className="text-gray-500">{t('infonetUi.unknownPayload')}</span>;
 }
 
 function PetitionRow({
@@ -88,6 +89,7 @@ function PetitionRow({
   now: number;
   onAction: () => void;
 }) {
+  const { t } = useTranslation();
   const style = STATUS_STYLE[petition.status] ?? STATUS_STYLE.not_found;
   const Icon = style.icon;
   const sigPct = petition.signature_threshold_at_filing > 0
@@ -148,13 +150,13 @@ function PetitionRow({
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs">
         <div>
-          <div className="text-gray-500">Filer</div>
+          <div className="text-gray-500">{t('infonetUi.filer')}</div>
           <div className="text-gray-300 font-mono truncate" title={petition.filer_id}>
             {petition.filer_id.slice(0, 12)}…
           </div>
         </div>
         <div>
-          <div className="text-gray-500">Filed</div>
+          <div className="text-gray-500">{t('infonetUi.filed')}</div>
           <div className="text-gray-300">{formatRelative(petition.filed_at, now)}</div>
         </div>
         {petition.status === 'signatures' && (
@@ -238,7 +240,7 @@ function PetitionRow({
             onClick={challenge}
             disabled={busy}
             className="px-2 py-0.5 text-xs uppercase tracking-wider border border-amber-700/50 bg-amber-900/20 text-amber-400 hover:bg-amber-900/40 disabled:opacity-30"
-            title="File a constitutional challenge against this passed petition"
+            title={t('infonetUi.fileChallenge')}
           >
             {busy ? '…' : 'Challenge'}
           </button>
@@ -256,6 +258,7 @@ function PetitionRow({
 }
 
 function FilePetitionForm({ onFiled }: { onFiled?: () => void }) {
+  const { t } = useTranslation();
   const [paramKey, setParamKey] = useState('');
   const [paramValue, setParamValue] = useState('');
   const [previewing, setPreviewing] = useState(false);
@@ -358,12 +361,10 @@ function FilePetitionForm({ onFiled }: { onFiled?: () => void }) {
     <div className="border border-cyan-900/50 bg-cyan-900/5 p-3">
       <div className="flex items-center gap-2 mb-3">
         <FileText size={14} className="text-cyan-400" />
-        <span className="text-xs font-bold uppercase tracking-wider text-cyan-400">
-          File or Preview a Petition
-        </span>
+        <span className="text-xs font-bold uppercase tracking-wider text-cyan-400">{t('infonetUi.fileOrPreview')}</span>
       </div>
       <div className="text-xs text-gray-500 mb-3">
-        <span className="text-cyan-400 font-bold">Preview</span> runs the
+        <span className="text-cyan-400 font-bold">{t('infonetUi.preview')}</span> runs the
         governance DSL executor without touching the chain — the diagnostic
         on failure is shown verbatim.
         {' '}<span className="text-amber-400 font-bold">File</span> signs the
@@ -375,7 +376,7 @@ function FilePetitionForm({ onFiled }: { onFiled?: () => void }) {
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-2 mb-2">
         <div>
-          <label className="text-xs text-gray-500 mb-1 block">CONFIG key</label>
+          <label className="text-xs text-gray-500 mb-1 block">{t('infonetUi.configKey')}</label>
           <input
             type="text"
             value={paramKey}
@@ -386,7 +387,7 @@ function FilePetitionForm({ onFiled }: { onFiled?: () => void }) {
           />
         </div>
         <div>
-          <label className="text-xs text-gray-500 mb-1 block">New value</label>
+          <label className="text-xs text-gray-500 mb-1 block">{t('infonetUi.newValue')}</label>
           <input
             type="text"
             value={paramValue}
@@ -420,14 +421,11 @@ function FilePetitionForm({ onFiled }: { onFiled?: () => void }) {
       {fileResult && fileResult.ok && (
         <div className="mt-3 border border-green-900/50 bg-green-900/10 p-2 text-xs">
           <div className="text-green-400 font-bold uppercase tracking-wider mb-1 flex items-center gap-1">
-            <CheckCircle2 size={12} /> PETITION FILED
-          </div>
+            <CheckCircle2 size={12} />{t('infonetUi.petitionFiled')}</div>
           <div className="text-gray-300 font-mono break-all">
             event_id: {fileResult.eventId}
           </div>
-          <div className="text-gray-500 mt-1">
-            The petition is now in the SIGNATURES phase. Other nodes can
-            sign with <span className="font-mono">petition_sign</span>;
+          <div className="text-gray-500 mt-1">{t('infonetUi.petitionSignPhase')}<span className="font-mono">petition_sign</span>;
             voting opens once 25% oracle_rep_active worth of signatures land.
           </div>
         </div>
@@ -435,8 +433,7 @@ function FilePetitionForm({ onFiled }: { onFiled?: () => void }) {
       {fileResult && !fileResult.ok && (
         <div className="mt-3 border border-red-900/50 bg-red-900/10 p-2 text-xs">
           <div className="text-red-400 font-bold uppercase tracking-wider mb-1 flex items-center gap-1">
-            <AlertCircle size={12} /> FILING REJECTED
-          </div>
+            <AlertCircle size={12} />{t('infonetUi.filingRejected')}</div>
           <div className="text-gray-300 font-mono break-all">{fileResult.reason}</div>
           <div className="text-gray-500 mt-1">
             Common causes: local identity not initialized
@@ -449,9 +446,7 @@ function FilePetitionForm({ onFiled }: { onFiled?: () => void }) {
 
       {previewResult && previewResult.ok && (
         <div className="mt-3 border border-green-900/50 bg-green-900/10 p-2 text-xs">
-          <div className="text-green-400 font-bold uppercase tracking-wider mb-1">
-            VALIDATION PASSED
-          </div>
+          <div className="text-green-400 font-bold uppercase tracking-wider mb-1">{t('infonetUi.validationPassed')}</div>
           <div className="text-gray-300">
             Would change keys: {previewResult.changedKeys.map((k) => (
               <span key={k} className="text-cyan-400 font-mono mr-2">{k}</span>
@@ -466,8 +461,7 @@ function FilePetitionForm({ onFiled }: { onFiled?: () => void }) {
       {previewResult && !previewResult.ok && (
         <div className="mt-3 border border-red-900/50 bg-red-900/10 p-2 text-xs">
           <div className="text-red-400 font-bold uppercase tracking-wider mb-1 flex items-center gap-1">
-            <AlertCircle size={12} /> VALIDATION REJECTED
-          </div>
+            <AlertCircle size={12} />{t('infonetUi.validationRejected')}</div>
           <div className="text-gray-300 font-mono">{previewResult.reason}</div>
         </div>
       )}
@@ -476,6 +470,7 @@ function FilePetitionForm({ onFiled }: { onFiled?: () => void }) {
 }
 
 export default function PetitionsView({ onBack }: PetitionsViewProps) {
+  const { t } = useTranslation();
   const [petitions, setPetitions] = useState<PetitionState[] | null>(null);
   const [now, setNow] = useState(Date.now() / 1000);
   const [error, setError] = useState<string | null>(null);
@@ -526,13 +521,9 @@ export default function PetitionsView({ onBack }: PetitionsViewProps) {
           onClick={onBack}
           className="flex items-center text-cyan-400 hover:text-cyan-300 transition-colors text-sm"
         >
-          <ChevronLeft size={14} className="mr-1" />
-          BACK TO TERMINAL
-        </button>
+          <ChevronLeft size={14} className="mr-1" />{t('infonetUi.backToTerminal')}</button>
         <div className="text-sm text-cyan-400 font-bold uppercase tracking-widest flex items-center gap-2">
-          <Vote size={16} />
-          BALLOT — Governance Petitions
-        </div>
+          <Vote size={16} />{t('infonetUi.ballot')}</div>
         <button
           onClick={() => void reload()}
           disabled={loading}
@@ -543,12 +534,10 @@ export default function PetitionsView({ onBack }: PetitionsViewProps) {
       </div>
 
       <div className="flex-1 overflow-y-auto pr-3 space-y-6">
-        <div className="text-xs text-gray-500 leading-relaxed">
-          Petitions amend protocol parameters via the type-safe governance DSL.
-          Lifecycle: <span className="text-cyan-400">SIGNATURES</span> (14d, 25% oracle_rep_active threshold)
-          → <span className="text-blue-400">VOTING</span> (7d, 67% supermajority + 30% quorum)
-          → <span className="text-amber-400">CHALLENGE</span> (48h constitutional challenge window)
-          → <span className="text-green-400">EXECUTED</span>.
+        <div className="text-xs text-gray-500 leading-relaxed">{t('infonetUi.petitionsAmend')}<span className="text-cyan-400">{t('infonetUi.signatures')}</span> (14d, 25% oracle_rep_active threshold)
+          → <span className="text-blue-400">{t('infonetUi.voting')}</span> (7d, 67% supermajority + 30% quorum)
+          → <span className="text-amber-400">{t('infonetUi.challenge')}</span> (48h constitutional challenge window)
+          → <span className="text-green-400">{t('infonetUi.executed')}</span>.
           The DSL executor rejects unknown CONFIG keys, type mismatches, out-of-bounds
           values, and IMMUTABLE_PRINCIPLES writes — see the validation preview below.
         </div>
@@ -559,7 +548,7 @@ export default function PetitionsView({ onBack }: PetitionsViewProps) {
           <div className="border border-red-900/50 bg-red-900/10 p-3 text-xs text-red-400">
             <div className="flex items-center gap-2">
               <AlertCircle size={12} />
-              <span className="font-bold">Failed to load petitions</span>
+              <span className="font-bold">{t('infonetUi.failedPetitions')}</span>
             </div>
             <div className="text-gray-400 mt-1 font-mono">{error}</div>
           </div>
@@ -606,10 +595,8 @@ export default function PetitionsView({ onBack }: PetitionsViewProps) {
 
         {grouped && petitions && petitions.length === 0 && !loading && (
           <div className="border border-gray-800 bg-black/40 p-6 text-center">
-            <div className="text-gray-500 text-sm mb-1">No petitions on the chain yet.</div>
-            <div className="text-gray-600 text-xs">
-              File one with the Preview tool above to see the lifecycle in action.
-            </div>
+            <div className="text-gray-500 text-sm mb-1">{t('infonetUi.noPetitions')}</div>
+            <div className="text-gray-600 text-xs">{t('infonetUi.fileOneHint')}</div>
           </div>
         )}
       </div>

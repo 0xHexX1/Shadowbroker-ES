@@ -76,6 +76,7 @@ import {
   type NodeIdentity,
 } from '@/mesh/meshIdentity';
 import { connectDeliveryMeta, ensureDmOutboxReleased } from '@/mesh/dmConnectDelivery';
+import { useTranslation } from '@/i18n';
 import {
   getSenderRecoveryState,
   recoverSenderSealWithFallback,
@@ -745,6 +746,7 @@ async function decryptKnownContactMessage(
 }
 
 export default function MessagesView({ onBack, onOpenDeadDrop }: MessagesViewProps) {
+  const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState<ViewTab>('mailbox');
   const [selectedFolder, setSelectedFolder] = useState<MailFolder>('inbox');
   const [selectedMailId, setSelectedMailId] = useState<string>('');
@@ -2749,25 +2751,17 @@ export default function MessagesView({ onBack, onOpenDeadDrop }: MessagesViewPro
             onClick={onBack}
             className="flex items-center text-cyan-500 hover:text-cyan-400 transition-all uppercase text-xs tracking-widest border border-cyan-900/50 px-3 py-1 bg-cyan-900/10 hover:bg-cyan-900/30 hover:border-cyan-500/50"
           >
-            <ChevronLeft size={14} className="mr-1" />
-            RETURN TO MAIN
-          </button>
+            <ChevronLeft size={14} className="mr-1" />{t('infonetUi.returnMain')}</button>
           <button
             onClick={() => void refreshMailbox()}
             className="flex items-center text-cyan-400 hover:text-cyan-300 uppercase text-sm tracking-[0.2em] border border-cyan-900/50 px-3 py-1 bg-cyan-900/10 disabled:opacity-50"
             disabled={!identity || syncing || !dmLaneReady}
           >
-            <RefreshCcw size={13} className={`mr-2 ${syncing ? 'animate-spin' : ''}`} />
-            REFRESH
-          </button>
+            <RefreshCcw size={13} className={`mr-2 ${syncing ? 'animate-spin' : ''}`} />{t('infonetUi.refreshUpper')}</button>
         </div>
         <h1 className="text-2xl font-bold text-cyan-400 uppercase tracking-widest mt-4 flex items-center">
-          <Mail size={24} className="mr-3" />
-          SECURE MESSAGES
-        </h1>
-        <p className="text-gray-500 text-sm mt-1">
-          Copy your short address and send it to someone. They paste it here and tap Send Request — you tap Accept. No terminal required.
-        </p>
+          <Mail size={24} className="mr-3" />{t('infonetUi.secureMessages')}</h1>
+        <p className="text-gray-500 text-sm mt-1">{t('infonetUi.quickConnectHow')}</p>
       </div>
 
       <div className="border border-cyan-900/30 bg-cyan-950/10 px-4 py-3 text-[11px] tracking-[0.16em] uppercase text-cyan-300 mb-4 shrink-0">
@@ -2778,16 +2772,14 @@ export default function MessagesView({ onBack, onOpenDeadDrop }: MessagesViewPro
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="min-w-0 flex-1">
             <div className="text-[11px] tracking-[0.2em] uppercase text-emerald-300 flex items-center">
-              <KeyRound size={14} className="mr-2" />
-              My Contact Address
-            </div>
+              <KeyRound size={14} className="mr-2" />{t('infonetUi.myAddress')}</div>
             <div className="mt-2 text-sm text-gray-300">
               {primaryDmAddress ? (
                 <>
                   <div className="text-white">{primaryDmAddress.label || 'Default address'}</div>
                   <div className="mt-2 grid grid-cols-1 sm:grid-cols-3 gap-2">
                     <div className="border border-emerald-500/20 bg-black/40 p-3">
-                      <div className="text-[10px] tracking-[0.18em] uppercase text-gray-500">Short Address</div>
+                      <div className="text-[10px] tracking-[0.18em] uppercase text-gray-500">{t('infonetUi.shortAddress')}</div>
                       <div className="mt-1 font-mono text-[12px] text-emerald-200 break-all">
                         {dmAddressShortShareText(primaryDmAddress)}
                       </div>
@@ -2799,7 +2791,7 @@ export default function MessagesView({ onBack, onOpenDeadDrop }: MessagesViewPro
                       </div>
                     </div>
                     <div className="border border-emerald-500/20 bg-black/40 p-3">
-                      <div className="text-[10px] tracking-[0.18em] uppercase text-gray-500">Expires</div>
+                      <div className="text-[10px] tracking-[0.18em] uppercase text-gray-500">{t('infonetUi.expires')}</div>
                       <div className="mt-1 text-[12px] text-emerald-200">
                         {primaryDmAddress.expiresAt ? formatDmAddressDate(primaryDmAddress.expiresAt) : 'Rolling'}
                       </div>
@@ -2819,17 +2811,13 @@ export default function MessagesView({ onBack, onOpenDeadDrop }: MessagesViewPro
                   onClick={() => void handleCopyDmShortAddress(primaryDmAddress)}
                   className="px-4 py-2 border border-cyan-500/30 text-cyan-300 text-xs tracking-[0.18em] uppercase"
                 >
-                  <Copy size={13} className="inline mr-1" />
-                  Copy Short Address
-                </button>
+                  <Copy size={13} className="inline mr-1" />{t('infonetUi.copyShort')}</button>
                 <button
                   type="button"
                   onClick={() => void handleCopyDmAddress(primaryDmAddress)}
                   className="px-4 py-2 border border-gray-700 bg-gray-950/20 text-gray-300 text-xs tracking-[0.18em] uppercase"
                 >
-                  <Copy size={13} className="inline mr-1" />
-                  Copy Full Address
-                </button>
+                  <Copy size={13} className="inline mr-1" />{t('infonetUi.copyFull')}</button>
               </>
             )}
             <button
@@ -2847,9 +2835,7 @@ export default function MessagesView({ onBack, onOpenDeadDrop }: MessagesViewPro
                 setDmAddressCopyStatus('Manage addresses below. Revoke an address to stop new first-contact through it.');
               }}
               className="px-4 py-2 border border-gray-700 bg-gray-950/20 text-gray-300 text-xs tracking-[0.18em] uppercase"
-            >
-              Manage
-            </button>
+            >{t('infonetUi.manage')}</button>
           </div>
         </div>
         {dmAddressCopyStatus && (
@@ -2937,7 +2923,7 @@ export default function MessagesView({ onBack, onOpenDeadDrop }: MessagesViewPro
 
             <div className="border border-gray-800/80 overflow-y-auto">
               {folderMessages.length === 0 ? (
-                <div className="p-6 text-sm text-gray-500">This folder is empty.</div>
+                <div className="p-6 text-sm text-gray-500">{t('infonetUi.folderEmpty')}</div>
               ) : (
                 folderMessages.map((mail) => (
                   <button
@@ -2998,17 +2984,13 @@ export default function MessagesView({ onBack, onOpenDeadDrop }: MessagesViewPro
                         disabled={busy || selectedMessage.requestStatus !== 'pending'}
                         className="px-4 py-2 border border-emerald-500/40 bg-emerald-950/20 text-emerald-300 text-xs tracking-[0.18em] uppercase disabled:opacity-50 flex items-center"
                       >
-                        <Check size={14} className="mr-2" />
-                        Accept
-                      </button>
+                        <Check size={14} className="mr-2" />{t('infonetUi.accept')}</button>
                       <button
                         onClick={() => void handleDenyRequest(selectedMessage)}
                         disabled={busy || selectedMessage.requestStatus === 'denied'}
                         className="px-4 py-2 border border-red-500/40 bg-red-950/20 text-red-300 text-xs tracking-[0.18em] uppercase disabled:opacity-50 flex items-center"
                       >
-                        <X size={14} className="mr-2" />
-                        Deny
-                      </button>
+                        <X size={14} className="mr-2" />{t('infonetUi.deny')}</button>
                     </div>
                   )}
 
@@ -3018,53 +3000,41 @@ export default function MessagesView({ onBack, onOpenDeadDrop }: MessagesViewPro
                         onClick={() => handleReply(selectedMessage)}
                         className="px-4 py-2 border border-cyan-500/40 bg-cyan-950/20 text-cyan-300 text-xs tracking-[0.18em] uppercase flex items-center"
                       >
-                        <Reply size={14} className="mr-2" />
-                        Reply
-                      </button>
+                        <Reply size={14} className="mr-2" />{t('infonetUi.reply')}</button>
                     )}
                     {selectedFolder !== 'junk' && (
                       <button
                         onClick={() => moveMessageToFolder(selectedMessage.id, 'junk')}
                         className="px-4 py-2 border border-gray-700 bg-gray-950/20 text-gray-300 text-xs tracking-[0.18em] uppercase"
-                      >
-                        Move to Junk
-                      </button>
+                      >{t('infonetUi.moveJunk')}</button>
                     )}
                     {selectedFolder !== 'spam' && (
                       <button
                         onClick={() => moveMessageToFolder(selectedMessage.id, 'spam')}
                         className="px-4 py-2 border border-gray-700 bg-gray-950/20 text-gray-300 text-xs tracking-[0.18em] uppercase"
-                      >
-                        Move to Spam
-                      </button>
+                      >{t('infonetUi.moveSpam')}</button>
                     )}
                     {selectedFolder !== 'trash' ? (
                       <button
                         onClick={() => moveMessageToFolder(selectedMessage.id, 'trash')}
                         className="px-4 py-2 border border-red-500/40 bg-red-950/20 text-red-300 text-xs tracking-[0.18em] uppercase"
-                      >
-                        Move to Trash
-                      </button>
+                      >{t('infonetUi.moveTrash')}</button>
                     ) : (
                       <button
                         onClick={() => deleteMessageForever(selectedMessage.id)}
                         className="px-4 py-2 border border-red-500/40 bg-red-950/20 text-red-300 text-xs tracking-[0.18em] uppercase"
-                      >
-                        Delete Forever
-                      </button>
+                      >{t('infonetUi.deleteForever')}</button>
                     )}
                     {selectedFolder !== 'inbox' && selectedFolder !== 'trash' && (
                       <button
                         onClick={() => moveMessageToFolder(selectedMessage.id, 'inbox')}
                         className="px-4 py-2 border border-cyan-900/50 bg-cyan-950/10 text-cyan-300 text-xs tracking-[0.18em] uppercase"
-                      >
-                        Move to Inbox
-                      </button>
+                      >{t('infonetUi.moveInbox')}</button>
                     )}
                   </div>
                 </div>
               ) : (
-                <div className="p-6 text-sm text-gray-500">Select a message to read it.</div>
+                <div className="p-6 text-sm text-gray-500">{t('infonetUi.selectMessage')}</div>
               )}
             </div>
           </div>
@@ -3074,9 +3044,7 @@ export default function MessagesView({ onBack, onOpenDeadDrop }: MessagesViewPro
           <div className="h-full overflow-y-auto pt-4">
             <div className="border border-gray-800/80 p-6 max-w-4xl">
               <div className="grid grid-cols-1 gap-4">
-                <label className="text-xs tracking-[0.18em] uppercase text-gray-500">
-                  Recipient agent ID
-                  <input
+                <label className="text-xs tracking-[0.18em] uppercase text-gray-500">{t('infonetUi.recipientAgent')}<input
                     value={draft.recipient}
                     onChange={(event) => setDraft((prev) => ({ ...prev, recipient: event.target.value }))}
                     className="mt-2 w-full bg-transparent border border-gray-800 px-4 py-3 text-sm text-white outline-none focus:border-cyan-500/40"
@@ -3084,13 +3052,11 @@ export default function MessagesView({ onBack, onOpenDeadDrop }: MessagesViewPro
                     spellCheck={false}
                   />
                 </label>
-                <label className="text-xs tracking-[0.18em] uppercase text-gray-500">
-                  Subject
-                  <input
+                <label className="text-xs tracking-[0.18em] uppercase text-gray-500">{t('infonetUi.subject')}<input
                     value={draft.subject}
                     onChange={(event) => setDraft((prev) => ({ ...prev, subject: event.target.value }))}
                     className="mt-2 w-full bg-transparent border border-gray-800 px-4 py-3 text-sm text-white outline-none focus:border-cyan-500/40"
-                    placeholder="Secure Message"
+                    placeholder={t('infonetUi.secureMessage')}
                     spellCheck={false}
                   />
                 </label>
@@ -3100,7 +3066,7 @@ export default function MessagesView({ onBack, onOpenDeadDrop }: MessagesViewPro
                     value={draft.body}
                     onChange={(event) => setDraft((prev) => ({ ...prev, body: event.target.value }))}
                     className="mt-2 w-full min-h-[220px] bg-transparent border border-gray-800 px-4 py-3 text-sm text-white outline-none focus:border-cyan-500/40"
-                    placeholder="Write the message body here..."
+                    placeholder={t('infonetUi.writeBody')}
                     spellCheck={false}
                   />
                 </label>
@@ -3144,17 +3110,13 @@ export default function MessagesView({ onBack, onOpenDeadDrop }: MessagesViewPro
                               onClick={() => handlePrivateDeliveryAction(item.id, 'wait')}
                               disabled={busy}
                               className="border border-cyan-500/40 bg-cyan-950/20 px-4 py-2 text-[11px] uppercase tracking-[0.16em] text-cyan-200 disabled:opacity-60"
-                            >
-                              Keep waiting
-                            </button>
+                            >{t('infonetUi.keepWaiting')}</button>
                             <button
                               type="button"
                               onClick={() => handlePrivateDeliveryAction(item.id, 'relay')}
                               disabled={busy}
                               className="border border-gray-700 bg-transparent px-4 py-2 text-[11px] uppercase tracking-[0.16em] text-gray-200 disabled:opacity-60"
-                            >
-                              Send via relay
-                            </button>
+                            >{t('infonetUi.sendViaRelay')}</button>
                           </div>
                         )}
                       </div>
@@ -3165,9 +3127,7 @@ export default function MessagesView({ onBack, onOpenDeadDrop }: MessagesViewPro
 
               {composeRecipient && composeNeedsVerifiedFirstContact && (
                 <div className="mt-4 border border-red-500/30 bg-red-950/20 px-4 py-4 text-sm text-red-200">
-                  <div className="text-xs tracking-[0.18em] uppercase text-red-300">
-                    Verified First Contact Required
-                  </div>
+                  <div className="text-xs tracking-[0.18em] uppercase text-red-300">{t('infonetUi.verifiedFirstContact')}</div>
                   <div className="mt-2 leading-[1.65]">
                     This recipient has no imported signed invite or other verified first-contact
                     anchor yet. Secure request bootstrap is blocked until you import a signed invite
@@ -3184,9 +3144,7 @@ export default function MessagesView({ onBack, onOpenDeadDrop }: MessagesViewPro
                         setComposeError('');
                       }}
                       className="px-4 py-2 border border-emerald-500/40 bg-emerald-950/20 text-emerald-300 text-xs tracking-[0.18em] uppercase"
-                    >
-                      Import Signed Invite
-                    </button>
+                    >{t('infonetUi.importSigned')}</button>
                   </div>
                 </div>
               )}
@@ -3254,9 +3212,7 @@ export default function MessagesView({ onBack, onOpenDeadDrop }: MessagesViewPro
                     setDraft({ recipient: '', subject: '', body: '' });
                   }}
                   className="px-5 py-3 border border-gray-700 bg-gray-950/20 text-gray-300 text-xs tracking-[0.18em] uppercase"
-                >
-                  Clear Draft
-                </button>
+                >{t('infonetUi.clearDraft')}</button>
               </div>
             </div>
           </div>
@@ -3267,15 +3223,13 @@ export default function MessagesView({ onBack, onOpenDeadDrop }: MessagesViewPro
             <div className="border border-gray-800/80 p-6">
               <div className="flex items-center justify-between gap-4 mb-5">
                 <div className="text-xs tracking-[0.2em] uppercase text-emerald-300 flex items-center">
-                  <UserPlus size={14} className="mr-2" />
-                  Contact Requests
-                </div>
+                  <UserPlus size={14} className="mr-2" />{t('infonetUi.contactRequests')}</div>
                 <div className="text-[11px] text-gray-500">
                   {pendingContactRequests.length} pending
                 </div>
               </div>
               {pendingContactRequests.length === 0 ? (
-                <div className="text-sm text-gray-500">No pending contact requests.</div>
+                <div className="text-sm text-gray-500">{t('infonetUi.noPending')}</div>
               ) : (
                 <div className="space-y-3">
                   {pendingContactRequests.map((request) => {
@@ -3315,9 +3269,7 @@ export default function MessagesView({ onBack, onOpenDeadDrop }: MessagesViewPro
                               onClick={() => void handleAcceptRequest(request)}
                               disabled={busy || unresolved}
                               className="px-3 py-2 border border-emerald-500/40 bg-emerald-950/20 text-emerald-300 text-xs tracking-[0.18em] uppercase disabled:opacity-40"
-                            >
-                              Approve
-                            </button>
+                            >{t('infonetUi.approve')}</button>
                             <button
                               type="button"
                               onClick={() => void handleDenyRequest(request)}
@@ -3347,21 +3299,17 @@ export default function MessagesView({ onBack, onOpenDeadDrop }: MessagesViewPro
           <div className="h-full overflow-y-auto pt-4 grid grid-cols-[1.2fr_1fr] gap-6">
             <div className="border border-gray-800/80 p-6">
               <div className="text-xs tracking-[0.2em] uppercase text-cyan-300 mb-4 flex items-center">
-                <Users size={14} className="mr-2" />
-                Contacts
-              </div>
+                <Users size={14} className="mr-2" />{t('infonetUi.contacts')}</div>
               <div className="space-y-6">
                 <section className="space-y-3">
                   <div className="flex items-center justify-between gap-3">
-                    <div className="text-[11px] tracking-[0.18em] uppercase text-emerald-300">
-                      Contact Requests
-                    </div>
+                    <div className="text-[11px] tracking-[0.18em] uppercase text-emerald-300">{t('infonetUi.contactRequests')}</div>
                     <div className="text-[11px] text-gray-500">
                       {pendingContactRequests.length} pending
                     </div>
                   </div>
                   {pendingContactRequests.length === 0 ? (
-                    <div className="text-sm text-gray-500">No pending contact requests.</div>
+                    <div className="text-sm text-gray-500">{t('infonetUi.noPending')}</div>
                   ) : (
                     pendingContactRequests.map((request) => {
                       const unresolved = request.requestStatus === 'unresolved';
@@ -3400,9 +3348,7 @@ export default function MessagesView({ onBack, onOpenDeadDrop }: MessagesViewPro
                                 onClick={() => void handleAcceptRequest(request)}
                                 disabled={busy || unresolved}
                                 className="px-3 py-2 border border-emerald-500/40 bg-emerald-950/20 text-emerald-300 text-xs tracking-[0.18em] uppercase disabled:opacity-40"
-                              >
-                                Approve
-                              </button>
+                              >{t('infonetUi.approve')}</button>
                               <button
                                 type="button"
                                 onClick={() => void handleDenyRequest(request)}
@@ -3426,16 +3372,14 @@ export default function MessagesView({ onBack, onOpenDeadDrop }: MessagesViewPro
                 </section>
 
                 <section className="space-y-3">
-                  <div className="text-[11px] tracking-[0.18em] uppercase text-cyan-300">
-                    Approved Contacts
-                  </div>
+                  <div className="text-[11px] tracking-[0.18em] uppercase text-cyan-300">{t('infonetUi.approvedContacts')}</div>
                 {contactsHydrationError && (
                   <div className="border border-red-500/35 bg-red-950/20 px-3 py-2 text-xs text-red-200">
                     {contactsHydrationError}
                   </div>
                 )}
                 {activeContacts.length === 0 ? (
-                  <div className="text-sm text-gray-500">No approved secure contacts yet.</div>
+                  <div className="text-sm text-gray-500">{t('infonetUi.noApproved')}</div>
                 ) : (
                   activeContacts.map(([peerId, contact]) => {
                     const deliveryPending = isDeliveryPendingContact(contact);
@@ -3470,18 +3414,12 @@ export default function MessagesView({ onBack, onOpenDeadDrop }: MessagesViewPro
                             )}
                             {deliveryPending && (
                               <>
-                                <div className="inline-flex mt-2 px-2 py-1 border border-amber-500/40 text-amber-300 bg-amber-950/20 text-[11px] tracking-[0.16em] uppercase">
-                                  Saved Contact
-                                </div>
-                                <div className="text-[11px] text-amber-200/80 mt-2">
-                                  Contact is saved. Messages can be addressed to this person from this device.
-                                </div>
+                                <div className="inline-flex mt-2 px-2 py-1 border border-amber-500/40 text-amber-300 bg-amber-950/20 text-[11px] tracking-[0.16em] uppercase">{t('infonetUi.savedContact')}</div>
+                                <div className="text-[11px] text-amber-200/80 mt-2">{t('infonetUi.contactSaved')}</div>
                               </>
                             )}
                             {contact.sharedAlias && (
-                              <div className="text-[11px] text-emerald-300 mt-2">
-                                Shared lane open — you can exchange secure mail.
-                              </div>
+                              <div className="text-[11px] text-emerald-300 mt-2">{t('infonetUi.laneOpen')}</div>
                             )}
                           </div>
                           <div className="flex flex-wrap justify-end gap-2">
@@ -3491,9 +3429,7 @@ export default function MessagesView({ onBack, onOpenDeadDrop }: MessagesViewPro
                                 setActiveTab('compose');
                               }}
                               className="px-3 py-2 border border-cyan-500/30 text-cyan-300 text-sm tracking-[0.18em] uppercase disabled:opacity-50"
-                            >
-                              Compose
-                            </button>
+                            >{t('infonetUi.compose')}</button>
                             {nextStep?.action === 'import_invite' && (
                               <button
                                 onClick={() => {
@@ -3504,9 +3440,7 @@ export default function MessagesView({ onBack, onOpenDeadDrop }: MessagesViewPro
                                   setComposeError('');
                                 }}
                                 className="px-3 py-2 border border-emerald-500/30 text-emerald-300 text-sm tracking-[0.18em] uppercase"
-                              >
-                                Import Invite
-                              </button>
+                              >{t('infonetUi.importInvite')}</button>
                             )}
                             {nextStep?.action === 'dead_drop' && onOpenDeadDrop && (
                               <button
@@ -3522,12 +3456,10 @@ export default function MessagesView({ onBack, onOpenDeadDrop }: MessagesViewPro
                               <button
                                 onClick={() => void handleSeverContact(peerId)}
                                 className="px-3 py-2 border border-violet-500/30 text-violet-200 text-sm tracking-[0.18em] uppercase"
-                                title="Close the shared lane. A fresh contact request and approval will be required to message again."
+                                title={t('infonetUi.closeLane')}
                               >
                                 <span className="inline-flex items-center gap-1.5">
-                                  <ShieldOff size={14} />
-                                  End Contact
-                                </span>
+                                  <ShieldOff size={14} />{t('infonetUi.endContact')}</span>
                               </button>
                             )}
                             <button
@@ -3536,9 +3468,7 @@ export default function MessagesView({ onBack, onOpenDeadDrop }: MessagesViewPro
                                 setContacts(getContacts());
                               }}
                               className="px-3 py-2 border border-amber-500/30 text-amber-300 text-sm tracking-[0.18em] uppercase"
-                            >
-                              Restrict
-                            </button>
+                            >{t('infonetUi.restrict')}</button>
                             <button
                               onClick={() => {
                                 removedContactIdsRef.current.add(peerId);
@@ -3553,9 +3483,7 @@ export default function MessagesView({ onBack, onOpenDeadDrop }: MessagesViewPro
                                 setComposeStatus(`Removed contact: ${displayNameForPeer(peerId, contacts)}.`);
                               }}
                               className="px-3 py-2 border border-red-500/30 text-red-300 text-sm tracking-[0.18em] uppercase"
-                            >
-                              Remove
-                            </button>
+                            >{t('infonetUi.remove')}</button>
                           </div>
                         </div>
                       </div>
@@ -3569,9 +3497,7 @@ export default function MessagesView({ onBack, onOpenDeadDrop }: MessagesViewPro
             <div className="space-y-6">
               <div className="border border-emerald-500/25 p-6 bg-emerald-950/5">
                 <div className="text-xs tracking-[0.2em] uppercase text-emerald-300 mb-4 flex items-center">
-                  <KeyRound size={14} className="mr-2" />
-                  Your Share Addresses
-                </div>
+                  <KeyRound size={14} className="mr-2" />{t('infonetUi.yourShareAddresses')}</div>
                 <div className="text-sm text-gray-400 leading-[1.65] mb-4">
                   This is what you give someone so they can message you. Generate more than one
                   if you want separate labels, then revoke any address you no longer want to accept
@@ -3582,7 +3508,7 @@ export default function MessagesView({ onBack, onOpenDeadDrop }: MessagesViewPro
                     value={dmAddressLabel}
                     onChange={(event) => setDmAddressLabel(event.target.value)}
                     className="flex-1 bg-transparent border border-gray-800 px-4 py-3 text-sm text-white outline-none focus:border-emerald-500/40"
-                    placeholder="Label, e.g. Signal test, conference, one-off"
+                    placeholder={t('infonetUi.labelExample')}
                     spellCheck={false}
                   />
                   <button
@@ -3598,7 +3524,7 @@ export default function MessagesView({ onBack, onOpenDeadDrop }: MessagesViewPro
                 )}
                 <div className="mt-4 space-y-3">
                   {managedDmAddresses.length === 0 ? (
-                    <div className="text-sm text-gray-500">Preparing your first contact address...</div>
+                    <div className="text-sm text-gray-500">{t('infonetUi.preparingAddress')}</div>
                   ) : (
                     managedDmAddresses.map((address) => {
                       const server = remoteDmHandles[address.handle];
@@ -3628,20 +3554,16 @@ export default function MessagesView({ onBack, onOpenDeadDrop }: MessagesViewPro
                                   onClick={() => void handleCopyDmShortAddress(address)}
                                   disabled={!dmAddressShortShareText(address)}
                                   className="px-3 py-2 border border-cyan-500/30 text-cyan-300 text-xs tracking-[0.18em] uppercase disabled:opacity-40"
-                                  title="Copy short address"
+                                  title={t('infonetUi.copyShortLower')}
                                 >
-                                  <Copy size={13} className="inline mr-1" />
-                                  Copy Short
-                                </button>
+                                  <Copy size={13} className="inline mr-1" />{t('infonetUi.copyShortBtn')}</button>
                                 <button
                                   onClick={() => void handleCopyDmAddress(address)}
                                   disabled={!shareText}
                                   className="px-3 py-2 border border-gray-700 text-gray-300 text-xs tracking-[0.18em] uppercase disabled:opacity-40"
-                                  title="Copy full contact address"
+                                  title={t('infonetUi.copyFullLower')}
                                 >
-                                  <Copy size={13} className="inline mr-1" />
-                                  Copy Full
-                                </button>
+                                  <Copy size={13} className="inline mr-1" />{t('infonetUi.copyFullBtn')}</button>
                                 <button
                                   onClick={() => void handleRevokeDmAddress(address)}
                                   disabled={inactive || dmAddressBusy === `revoke:${address.handle}`}
@@ -3653,9 +3575,7 @@ export default function MessagesView({ onBack, onOpenDeadDrop }: MessagesViewPro
                                   <button
                                     onClick={() => handleForgetDmAddress(address)}
                                     className="px-3 py-2 border border-gray-700 text-gray-300 text-xs tracking-[0.18em] uppercase"
-                                  >
-                                    Forget
-                                  </button>
+                                  >{t('infonetUi.forget')}</button>
                                 )}
                               </div>
                             </div>
@@ -3669,7 +3589,7 @@ export default function MessagesView({ onBack, onOpenDeadDrop }: MessagesViewPro
                                   }))
                                 }
                                 className="bg-transparent border border-gray-800 px-3 py-2 text-xs text-white outline-none focus:border-emerald-500/40"
-                                placeholder="Address label"
+                                placeholder={t('infonetUi.addressLabel')}
                                 spellCheck={false}
                               />
                               <button
@@ -3685,7 +3605,7 @@ export default function MessagesView({ onBack, onOpenDeadDrop }: MessagesViewPro
                             </div>
                             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                               <div className="border border-gray-800 bg-black/40 p-3">
-                                <div className="text-[10px] tracking-[0.18em] uppercase text-gray-500">Short Address</div>
+                                <div className="text-[10px] tracking-[0.18em] uppercase text-gray-500">{t('infonetUi.shortAddress')}</div>
                                 <div className="mt-1 text-[11px] text-emerald-200 font-mono break-all">
                                   {dmAddressShortShareText(address)}
                                 </div>
@@ -3697,7 +3617,7 @@ export default function MessagesView({ onBack, onOpenDeadDrop }: MessagesViewPro
                                 </div>
                               </div>
                               <div className="border border-gray-800 bg-black/40 p-3">
-                                <div className="text-[10px] tracking-[0.18em] uppercase text-gray-500">Share</div>
+                                <div className="text-[10px] tracking-[0.18em] uppercase text-gray-500">{t('infonetUi.share')}</div>
                                 <div className="mt-1 text-[11px] text-emerald-200">
                                   {shareText ? 'Short address requests approval. Full address saves directly.' : 'Generate a new address.'}
                                 </div>
@@ -3720,25 +3640,18 @@ export default function MessagesView({ onBack, onOpenDeadDrop }: MessagesViewPro
                   <UserPlus size={14} className="mr-2" />
                   Paste Someone&apos;s Address
                 </div>
-                <div className="text-sm text-gray-400 leading-[1.65]">
-                  Paste a short address to request contact access, or paste a full address to save
-                  the person directly as a contact.
-                </div>
+                <div className="text-sm text-gray-400 leading-[1.65]">{t('infonetUi.pasteAddressHelp')}</div>
 
               <div className="mt-6">
-                <label className="text-xs tracking-[0.18em] uppercase text-gray-500">
-                  Local Alias
-                  <input
+                <label className="text-xs tracking-[0.18em] uppercase text-gray-500">{t('infonetUi.localAlias')}<input
                     value={inviteImportAlias}
                     onChange={(event) => setInviteImportAlias(event.target.value)}
                     className="mt-2 w-full bg-transparent border border-gray-800 px-4 py-3 text-sm text-white outline-none focus:border-emerald-500/40"
-                    placeholder="Optional label, e.g. Jordan, field laptop"
+                    placeholder={t('infonetUi.optionalLabel')}
                     spellCheck={false}
                   />
                 </label>
-                <label className="text-xs tracking-[0.18em] uppercase text-gray-500 block mt-4">
-                  Copied Contact Address
-                  <textarea
+                <label className="text-xs tracking-[0.18em] uppercase text-gray-500 block mt-4">{t('infonetUi.copiedAddress')}<textarea
                     value={inviteImportFieldValue}
                     onPaste={(event) => {
                       const pasted = event.clipboardData.getData('text');
@@ -3759,7 +3672,7 @@ export default function MessagesView({ onBack, onOpenDeadDrop }: MessagesViewPro
                       applyInviteImportText(nextValue);
                     }}
                     className="mt-2 w-full min-h-[96px] bg-transparent border border-gray-800 px-4 py-3 text-sm text-white outline-none focus:border-emerald-500/40"
-                    placeholder="Paste a short address, or paste the full text copied by Copy Full Address."
+                    placeholder={t('infonetUi.pasteAddressHelp2')}
                     spellCheck={false}
                   />
                 </label>
@@ -3786,9 +3699,7 @@ export default function MessagesView({ onBack, onOpenDeadDrop }: MessagesViewPro
                       type="button"
                       onClick={() => applyInviteImportText('')}
                       className="px-3 py-2 border border-gray-700 bg-gray-950/20 text-gray-400 text-xs tracking-[0.18em] uppercase"
-                    >
-                      Clear
-                    </button>
+                    >{t('infonetUi.clear')}</button>
                   </div>
                 )}
                 {inviteImportDetailsOpen && inviteImportBlob && (
@@ -3797,7 +3708,7 @@ export default function MessagesView({ onBack, onOpenDeadDrop }: MessagesViewPro
                     readOnly
                     className="mt-3 w-full min-h-[160px] bg-black/40 border border-gray-800 px-4 py-3 text-[11px] text-gray-400 outline-none font-mono"
                     spellCheck={false}
-                    aria-label="Raw copied contact address"
+                    aria-label={t('infonetUi.rawCopied')}
                   />
                 )}
                 {(inviteScanOpen || inviteScanStatus) && (
@@ -3818,9 +3729,7 @@ export default function MessagesView({ onBack, onOpenDeadDrop }: MessagesViewPro
                         <button
                           onClick={() => setInviteScanOpen(false)}
                           className="px-3 py-2 border border-gray-700 bg-gray-950/20 text-gray-300 text-xs tracking-[0.18em] uppercase"
-                        >
-                          Stop Scan
-                        </button>
+                        >{t('infonetUi.stopScan')}</button>
                       </div>
                     )}
                   </div>
@@ -3840,9 +3749,7 @@ export default function MessagesView({ onBack, onOpenDeadDrop }: MessagesViewPro
                   <button
                     onClick={() => handleStartInviteScan()}
                     className="px-4 py-3 border border-gray-700 bg-gray-950/20 text-gray-400 text-xs tracking-[0.18em] uppercase disabled:opacity-50"
-                  >
-                    Camera Scan
-                  </button>
+                  >{t('infonetUi.cameraScan')}</button>
                 </div>
               </div>
             </div>
@@ -3854,18 +3761,16 @@ export default function MessagesView({ onBack, onOpenDeadDrop }: MessagesViewPro
           <div className="h-full overflow-y-auto pt-4">
             <div className="border border-gray-800/80 p-6">
               <div className="text-xs tracking-[0.2em] uppercase text-cyan-300 mb-4 flex items-center">
-                <ShieldOff size={14} className="mr-2" />
-                Restricted Contacts
-              </div>
+                <ShieldOff size={14} className="mr-2" />{t('infonetUi.restrictedContacts')}</div>
               {blockedContacts.length === 0 ? (
-                <div className="text-sm text-gray-500">No restricted contacts on this install.</div>
+                <div className="text-sm text-gray-500">{t('infonetUi.noRestricted')}</div>
               ) : (
                 <div className="space-y-3">
                   {blockedContacts.map(([peerId]) => (
                     <div key={peerId} className="border border-gray-800/60 p-4 flex items-center justify-between gap-4">
                       <div>
                         <div className="text-gray-300 font-semibold">{peerId}</div>
-                        <div className="text-xs text-gray-500 mt-1">Mail from this peer is locally restricted.</div>
+                        <div className="text-xs text-gray-500 mt-1">{t('infonetUi.mailRestricted')}</div>
                       </div>
                       <button
                         onClick={() => {
@@ -3873,9 +3778,7 @@ export default function MessagesView({ onBack, onOpenDeadDrop }: MessagesViewPro
                           setContacts(getContacts());
                         }}
                         className="px-4 py-2 border border-cyan-500/40 bg-cyan-950/20 text-cyan-300 text-sm tracking-[0.18em] uppercase"
-                      >
-                        Restore
-                      </button>
+                      >{t('infonetUi.restore')}</button>
                     </div>
                   ))}
                 </div>
